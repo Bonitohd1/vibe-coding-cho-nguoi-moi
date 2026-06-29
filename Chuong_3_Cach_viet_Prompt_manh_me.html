@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Chương 3 — Cách viết Prompt mạnh mẽ</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 25mm 20mm 25mm 30mm; /* trên, phải, dưới, trái */
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f0f2f5;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    .page-a4 {
+      width: 794px;
+      min-height: 1123px;
+      margin: 20px auto;
+      padding: 40px 60px 40px 80px; /* tương ứng lề in */
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+      .page-a4 {
+        margin: 0;
+        box-shadow: none;
+        padding: 0;
+        width: 100%;
+        min-height: auto;
+      }
+    }
+
+    p {
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      text-align: justify;
+      margin-top: 6pt;
+      margin-bottom: 6pt;
+      text-indent: 1.27cm; /* Thụt lề đầu dòng chuẩn văn bản */
+    }
+
+    p.image-container {
+      text-indent: 0;
+      text-align: center;
+      margin-top: 12pt;
+      margin-bottom: 12pt;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 6pt auto;
+    }
+
+    em.caption {
+      font-size: 11pt;
+      font-style: italic;
+      color: #555555;
+      display: block;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 16pt;
+      font-weight: bold;
+      text-align: center;
+      margin: 24pt 0 12pt 0;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 14pt;
+      font-weight: bold;
+      color: #2f5597;
+      border-bottom: 2px solid #2f5597;
+      padding-bottom: 4px;
+      margin-top: 24pt;
+      margin-bottom: 12pt;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    ul, ol {
+      margin-top: 6pt;
+      margin-bottom: 6pt;
+      padding-left: 20px;
+    }
+
+    li {
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      text-align: justify;
+      margin-bottom: 4pt;
+    }
+
+    pre {
+      background-color: #f5f5f5;
+      border: 1px solid #cccccc;
+      padding: 10px;
+      margin: 12pt 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11pt;
+      background-color: #f5f5f5;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    pre code {
+      background-color: transparent;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    strong {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-a4">
+    <h1>CHƯƠNG 3 — CÁCH VIẾT PROMPT MẠNH MẼ</h1>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/07-prompt-anatomy.png" alt="7 thành phần của một prompt">
+      <em class="caption">Một prompt mạnh mẽ không cần những câu chữ hoa mỹ. Nó cần một khung xương đủ vững chắc để AI bám vào.</em>
+    </p>
+
+    <p>Sau khi đọc lại hàng ngàn prompt của chính mình, tôi nhận ra rằng những prompt mạnh mẽ không có bí mật nào cả. Chúng không phải là những câu thần chú ma thuật. Viết tiếng Anh dài dòng không làm cho chúng tốt hơn. Đóng vai (roleplay) phức tạp cũng không làm cho chúng trở nên tuyệt vời.</p>
+
+    <p>Các prompt mạnh mẽ đều chia sẻ chung một khung xương:</p>
+
+    <ol>
+      <li><strong>Role (Vai trò)</strong> — AI đang đóng vai trò gì?</li>
+      <li><strong>Task (Nhiệm vụ)</strong> — Công việc cụ thể nào cần phải hoàn thành?</li>
+      <li><strong>Target (Mục tiêu)</strong> — Tệp, màn hình, mô-đun hoặc sản phẩm nào?</li>
+      <li><strong>Context (Ngữ cảnh)</strong> — Trạng thái hiện tại là gì, và tại sao cần thay đổi?</li>
+      <li><strong>Constraints (Ràng buộc)</strong> — Những gì tuyệt đối không được chạm vào?</li>
+      <li><strong>Output (Kết quả đầu ra)</strong> — Định dạng kết quả bạn muốn nhận lại là gì?</li>
+      <li><strong>Verification (Kiểm chứng)</strong> — Làm thế nào để biết kết quả là chính xác?</li>
+    </ol>
+
+    <p>Không phải mọi prompt đều cần cả 7 phần này. Việc thay đổi một từ trên nút bấm không cần một mô tả dài dòng. Nhưng khi một nhiệm vụ chạm vào mã nguồn thực tế, ảnh hưởng đến nhiều tệp, hoặc hành vi hiển thị với người dùng, việc thiếu một trong các phần trên thường sẽ xuất hiện dưới dạng lỗi sau đó.</p>
+
+    <h2>PROMPT YẾU KHÔNG PHẢI VÌ CHÚNG NGẮN</h2>
+
+    <p>Một prompt ngắn vẫn có thể rất mạnh mẽ:</p>
+
+    <pre><code>Sửa lỗi chính tả "Singup" -> "Signup" trong `src/app/login/page.tsx`. Không thay đổi bố cục (layout).</code></pre>
+
+    <p>Prompt này ngắn nhưng có đầy đủ: nhiệm vụ (task), mục tiêu (target), và ràng buộc (constraint).</p>
+
+    <p>Một prompt dài dòng vẫn có thể rất yếu:</p>
+
+    <pre><code>Tôi đang xây dựng một ứng dụng kiểu như Notion nhưng đơn giản hơn, có bảng điều khiển (dashboard), thanh bên (sidebar), trình soạn thảo (editor), cài đặt (settings), và có thể là không gian làm việc nhóm sau này. Bạn có thể xem qua phần này được không, cảm giác nó hơi sai sai, tôi muốn nó chuyên nghiệp và gọn gàng hơn.</code></pre>
+
+    <p>Nó có rất nhiều từ ngữ, nhưng không có mục tiêu (target) cụ thể, không có trạng thái hiện tại/mong muốn (current/desired), không có phạm vi và không có kiểm chứng. AI phải tự đoán xem "phần này" nghĩa là gì và thế nào là "chuyên nghiệp".</p>
+
+    <p>Đừng tự hỏi xem prompt của bạn dài hay ngắn. Hãy tự hỏi xem nó có đủ thông tin để AI hành động chính xác hay không.</p>
+
+    <h2>ROLE (VAI TRÒ): THIẾT LẬP LĂNG KÍNH CHO AI</h2>
+
+    <p>Vai trò không phải để làm cảnh. Nó thay đổi cách AI tiếp cận nhiệm vụ.</p>
+
+    <p>Hãy so sánh:</p>
+
+    <pre><code>Cải thiện API này.</code></pre>
+
+    <p>với:</p>
+
+    <pre><code>Bạn đang đánh giá API này với tư cách là một kỹ sư backend tập trung vào độ tin cậy (reliability). Hãy tìm các trường hợp biên (edge cases) trước, sau đó đưa ra bản vá nhỏ nhất có thể.</code></pre>
+
+    <p>Câu thứ hai không chỉ nói "làm tốt hơn". Nó yêu cầu AI nhìn qua lăng kính của độ tin cậy, phân tích trước, vá lỗi sau. Đối với các tác vụ phức tạp, vai trò giúp AI chọn lựa tiêu chí để đưa ra quyết định.</p>
+
+    <p>Vai trò hữu ích nhất khi bạn cần:</p>
+
+    <ul>
+      <li>Đánh giá kiến trúc hệ thống (architecture review).</li>
+      <li>Tìm nguyên nhân gốc rễ của lỗi (root cause debugging).</li>
+      <li>Kiểm tra bảo mật (security audit).</li>
+      <li>Tái cấu trúc mã nguồn (refactoring) nhưng vẫn giữ nguyên hành vi.</li>
+      <li>Thiết kế giao diện (UI) theo một phong cách cụ thể.</li>
+    </ul>
+
+    <p>Vai trò không cần dài dòng. Một dòng là đủ:</p>
+
+    <pre><code>Bạn là một người kiểm duyệt mã nguồn nghiêm khắc (strict code reviewer).</code></pre>
+
+    <p>hoặc:</p>
+
+    <pre><code>Bạn đang đánh giá VÀ VÁ LỖI cho luồng thanh toán (checkout flow) này.</code></pre>
+
+    <h2>TASK (NHIỆM VỤ) VÀ TARGET (MỤC TIÊU): ĐỪNG ĐỂ AI PHẢI ĐOÁN "CÁI NÀY"</h2>
+
+    <p>Prompt tệ nhất trong bộ dữ liệu của tôi không phải là một lỗi ngữ pháp. Đó là:</p>
+
+    <pre><code>sửa chúng đi</code></pre>
+
+    <p>"sửa" là một hành động. "chúng" không đại diện cho cái gì cả.</p>
+
+    <p>AI không biết "chúng" là các bài kiểm thử (tests), lỗi (bugs), bố cục (layout), cảnh báo (warnings) hay phản hồi của người dùng. Nếu ngữ cảnh trước đó có nhiều thứ, AI sẽ tự chọn một thứ có vẻ hợp lý. Có thể đúng, có thể sai.</p>
+
+    <p>Một mục tiêu rõ ràng thường là:</p>
+
+    <ul>
+      <li>Tệp/Đường dẫn: <code>src/components/Sidebar.tsx</code></li>
+      <li>Đường dẫn URL (Route): <code>/settings/billing</code></li>
+      <li>Thành phần giao diện (Component): <code>CheckoutSummary</code></li>
+      <li>Bài kiểm thử (Test): <code>auth.redirect.test.ts</code></li>
+      <li>Một khối log/lỗi cụ thể</li>
+      <li>Một ảnh chụp màn hình kèm theo mô tả</li>
+    </ul>
+
+    <p>Một prompt với mục tiêu rõ ràng giúp AI không phải mò mẫm tìm kiếm trong bóng tối trên toàn bộ dự án.</p>
+
+    <h2>CONTEXT (NGỮ CẢNH): TRẠNG THÁI HIỆN TẠI SO VỚI TRẠNG THÁI MONG MUỐN</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/04-anatomy-b.png" alt="Hiện tại so với Mong muốn">
+      <em class="caption">Hai dòng "Hiện tại/Mong muốn" thường giúp bạn tiết kiệm nhiều thời gian hơn một mô tả dài dòng.</em>
+    </p>
+
+    <p>Một trong những cách nhanh nhất để cải thiện prompt là viết hai dòng:</p>
+
+    <pre><code>Hiện tại:
+- Menu trên di động mở ra được, nhưng không thể đóng lại sau khi chọn một liên kết.
+
+Mong muốn:
+- Sau khi chọn một liên kết, menu tự động đóng và chuyển trang bình thường.</code></pre>
+
+    <p>Phương pháp "Hiện tại/Mong muốn" nghe có vẻ đơn giản, nhưng nó buộc bạn phải làm rõ vấn đề. Đôi khi trong lúc viết hai dòng này, bạn mới nhận ra bản thân mình còn chưa hiểu rõ lỗi đó là gì.</p>
+
+    <p>Nếu bạn chưa biết trạng thái hiện tại, hãy yêu cầu AI khảo sát trước:</p>
+
+    <pre><code>Trước tiên hãy kiểm tra hành vi hiện tại và giải thích những gì đang xảy ra. Đừng vá lỗi vội.</code></pre>
+
+    <p>Đây là một prompt cực kỳ hiệu quả. Nó ngăn chặn thói quen "sửa trước, hiểu sau".</p>
+
+    <h2>CONSTRAINTS (RÀNG BUỘC): PHẦN HAY BỊ LÃNG QUÊN NHẤT</h2>
+
+    <p>AI luôn có xu hướng muốn giúp đỡ. Nó thấy mã nguồn xấu gần chỗ có lỗi, nó sẽ sửa. Nó thấy một component có thể tối ưu, nó sẽ tối ưu. Nó thấy một thư viện cũ, nó sẽ nâng cấp. Đôi khi những việc đó đúng về mặt kỹ thuật, nhưng lại sai đối với nhiệm vụ hiện tại.</p>
+
+    <p>Đó là lý do tại sao các prompt tốt nên có phần <code>Nằm ngoài phạm vi (Out of scope)</code>.</p>
+
+    <pre><code>Nằm ngoài phạm vi (Out of scope):
+- Không thay đổi logic tính giá.
+- Không chạm vào cấu trúc cơ sở dữ liệu (database schema).
+- Không tối ưu hóa các component không liên quan.
+- Không thêm thư viện phụ thuộc mới.</code></pre>
+
+    <p>Đây chính là cái phanh. Không có phanh, AI có thể chạy rất nhanh nhưng sai hướng.</p>
+
+    <p>Trong dữ liệu của tôi, các phiên làm việc hiệu quả thường có ngữ cảnh và ràng buộc rõ ràng hơn. Đường dẫn tệp giúp AI bắt đầu, nhưng chính các ràng buộc mới giữ cho nó không làm hỏng những phần khác.</p>
+
+    <h2>OUTPUT (KẾT QUẢ ĐẦU RA): HÃY NÓI RÕ NHỮNG GÌ BẠN MUỐN NHẬN LẠI</h2>
+
+    <p>Kết quả đầu ra không chỉ là "mã nguồn". Đôi khi bạn cần một kế hoạch trước. Đôi khi là các phát hiện lỗi. Đôi khi là một bản vá trực tiếp. Hoặc đôi khi chỉ là một danh sách kiểm tra (checklist).</p>
+
+    <p>Ví dụ:</p>
+
+    <pre><code>Kết quả trả về:
+1. Nguyên nhân gốc rễ trong khoảng 5-8 dòng.
+2. Các tệp bạn sẽ thay đổi.
+3. Bản vá (patch).
+4. Kết quả kiểm chứng.</code></pre>
+
+    <p>Đối với các tác vụ đánh giá (review):</p>
+
+    <pre><code>Đưa ra các phát hiện trước, sắp xếp theo mức độ nghiêm trọng, kèm theo đường dẫn tệp/dòng cụ thể. Chỉ vá lỗi sau khi đã liệt kê xong các phát hiện.</code></pre>
+
+    <p>Chỉ định rõ định dạng đầu ra giúp bạn đánh giá dễ dàng hơn. Nếu không, AI sẽ chọn một định dạng ngẫu nhiên: vừa giải thích, vừa code, vừa xin lỗi, vừa gợi ý thêm — tất cả cùng một lúc.</p>
+
+    <h2>VERIFICATION (KIỂM CHỨNG): PHẦN NHỎ NHƯNG ĐẮT GIÁ</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/08-scorecard.png" alt="Đánh giá prompt bằng scorecard">
+      <em class="caption">Trước khi nhấn Enter, hãy chấm điểm nhanh prompt của bạn. Không cần cầu kỳ, chỉ cần tỉnh táo.</em>
+    </p>
+
+    <p>Chỉ có 15,1% prompt của tôi có yêu cầu kiểm chứng. Đây chính là lỗ hổng lớn nhất.</p>
+
+    <p>Không yêu cầu kiểm chứng đồng nghĩa với việc bạn tin tưởng vào từ "xong rồi" của AI. Nhưng trong lập trình, "xong rồi" không phải là bằng chứng. Bằng chứng phải là các bài kiểm thử vượt qua, ứng dụng build thành công, lỗi được tái hiện và sửa thành công, giao diện hiển thị đúng trên trình duyệt, hoặc ít nhất là phần thay đổi (diff) nằm đúng trong phạm vi cho phép.</p>
+
+    <p>Prompt yêu cầu kiểm chứng có thể rất đơn giản:</p>
+
+    <pre><code>Sau khi vá lỗi, hãy chạy bài kiểm thử liên quan nếu có. Nếu không có bài kiểm thử, hãy mô tả chi tiết các bước kiểm chứng thủ công.</code></pre>
+
+    <p>Hoặc:</p>
+
+    <pre><code>Hãy kiểm tra trên giao diện máy tính (1280px) và di động (375px).</code></pre>
+
+    <p>Hoặc:</p>
+
+    <pre><code>Đừng tuyên bố đã sửa xong trừ khi bạn đã chạy lại đúng quy trình tái hiện lỗi trước đó.</code></pre>
+
+    <p>Một dòng yêu cầu kiểm chứng sẽ thay đổi thái độ của toàn bộ phiên làm việc. AI sẽ không chỉ "sửa cho xong chuyện" — nó phải suy nghĩ về việc chứng minh giải pháp của mình hoạt động.</p>
+
+    <h2>BẢNG ĐIỂM 10 TIÊU CHÍ TRƯỚC KHI GỬI</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/05-score-b.png" alt="8 tiêu chí trên bảng điểm">
+      <em class="caption">Bảng điểm không phải để đi thi. Nó là cái phanh 20 giây trước khi bạn gửi prompt đi.</em>
+    </p>
+
+    <p>Khung xương 7 thành phần giúp bạn viết prompt. Bảng điểm dưới đây giúp bạn nhanh chóng tự chấm điểm trước khi nhấn Enter. Chúng không khớp hoàn toàn 1-1, nhưng cùng phục vụ một mục tiêu: giảm thiểu sự mơ hồ.</p>
+
+    <p>Trước khi gửi một prompt quan trọng, hãy tự hỏi:</p>
+
+    <ul>
+      <li><strong>Hành động có rõ ràng không?</strong> AI có biết mình cần đánh giá, sửa lỗi, tìm lỗi, tối ưu hay thiết kế không?</li>
+      <li><strong>Mục tiêu có rõ ràng không?</strong> Có tệp/đường dẫn, component, log hay ảnh chụp màn hình cụ thể không?</li>
+      <li><strong>Ngữ cảnh có đủ không?</strong> Đã có trạng thái Hiện tại và Mong muốn chưa?</li>
+      <li><strong>Có ràng buộc không?</strong> Bạn đã nói rõ những gì không được thay đổi chưa?</li>
+      <li><strong>Có bằng chứng thực tế không?</strong> Có lỗi thật, đầu ra thật, hay quy trình tái hiện cụ thể không?</li>
+      <li><strong>Đã chỉ định định dạng đầu ra chưa?</strong> Bạn có yêu cầu danh sách phát hiện, bản vá, hay tóm tắt không?</li>
+      <li><strong>Có yêu cầu kiểm chứng không?</strong> Có cách nào để chứng minh nó hoạt động đúng không?</li>
+      <li><strong>Phạm vi có hợp lý không?</strong> Prompt này có đang ôm đồm ba việc không liên quan cùng lúc không?</li>
+    </ul>
+
+    <p>Nếu prompt đạt từ 8/10 điểm trở lên, hãy gửi. Nếu đạt 5-7 điểm, hãy sửa lại thêm một chút. Nếu dưới 5 điểm, đừng vội gửi. Bạn không tiết kiệm được thời gian bằng cách gửi một prompt mơ hồ. Bạn chỉ đang chuyển chi phí đó sang việc đi sửa những thứ đáng ra không nên chạm vào.</p>
+
+    <h2>MẪU PROMPT MẠNH MẼ</h2>
+
+    <p>Dưới đây là mẫu prompt tôi thường dùng cho các tác vụ quan trọng:</p>
+
+    <pre><code>Bạn là &lt;vai trò&gt; cho &lt;dự án/ngữ cảnh&gt;.
+
+Nhiệm vụ (Task):
+&lt;những gì cần làm&gt;
+
+Mục tiêu (Target):
+- `&lt;đường_dẫn_tệp_1&gt;` — &lt;lý do liên quan&gt;
+- `&lt;đường_dẫn_tệp_2&gt;` — &lt;lý do liên quan&gt;
+
+Hiện tại:
+- &lt;hành vi hiện tại&gt;
+
+Mong muốn:
+- &lt;hành vi mong muốn&gt;
+
+Nằm ngoài phạm vi (Out of scope):
+- &lt;những gì không được chạm vào&gt;
+- &lt;những gì không cần làm trong tác vụ này&gt;
+
+Kết quả trả về (Return):
+1. Chẩn đoán hoặc kế hoạch ngắn gọn.
+2. Bản vá (patch).
+3. Kết quả kiểm chứng.</code></pre>
+
+    <p>Đừng sao chép mẫu này như một thủ tục bắt buộc. Hãy xóa những gì không cần thiết và giữ lại những gì cần. Một prompt tốt không phải là prompt dài nhất. Một prompt tốt là prompt cung cấp đủ thông tin để AI không tự ý đoán mò những phần nguy hiểm.</p>
+
+    <h2>VÍ DỤ TRƯỚC/SAU</h2>
+
+    <p>Trước:</p>
+
+    <pre><code>sửa thanh bên trên di động</code></pre>
+
+    <p>Sau:</p>
+
+    <pre><code>Sửa hành vi đóng thanh bên (sidebar) trên di động.
+
+Mục tiêu (Target):
+- `src/components/Sidebar.tsx`
+- `src/components/MobileNav.tsx`
+
+Hiện tại:
+- Ở chiều rộng màn hình 375px, thanh bên mở ra chính xác.
+- Sau khi nhấn vào một liên kết điều hướng, trang chuyển hướng nhưng thanh bên vẫn mở.
+
+Mong muốn:
+- Thanh bên tự động đóng lại sau khi nhấn liên kết.
+- Hành vi thanh bên trên máy tính (desktop) không thay đổi.
+
+Nằm ngoài phạm vi (Out of scope):
+- Không thiết kế lại thanh bên.
+- Không thay đổi cấu trúc định tuyến (routing).
+- Không thêm thư viện phụ thuộc mới.
+
+Kiểm chứng (Verify):
+- Kiểm tra ở chiều rộng di động 375px.
+- Xác nhận chiều rộng máy tính 1280px hoạt động bình thường.</code></pre>
+
+    <p>Prompt thứ hai dài hơn, nhưng không phải dài vì lan man. Nó dài hơn vì nó làm rõ các điểm mà AI dễ đoán sai nhất.</p>
+
+    <p>Chương này chỉ có một nhiệm vụ duy nhất: giúp bạn chậm lại 20 giây trước khi nhấn Enter. 20 giây đó luôn rẻ hơn rất nhiều so với 2 giờ đồng hồ đi sửa một bản vá nằm ngoài phạm vi yêu cầu.</p>
+
+    <p>Hãy xem prompt tiếp theo của bạn đang thiếu phần nào: mục tiêu, ngữ cảnh, ràng buộc hay kiểm chứng?</p>
+  </div>
+</body>
+</html>

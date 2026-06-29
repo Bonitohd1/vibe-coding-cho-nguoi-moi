@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Chương 8 — Toolbox và Lời kết</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 25mm 20mm 25mm 30mm; /* trên, phải, dưới, trái */
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f0f2f5;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    .page-a4 {
+      width: 794px;
+      min-height: 1123px;
+      margin: 20px auto;
+      padding: 40px 60px 40px 80px; /* tương ứng lề in */
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+      .page-a4 {
+        margin: 0;
+        box-shadow: none;
+        padding: 0;
+        width: 100%;
+        min-height: auto;
+      }
+    }
+
+    p {
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      text-align: justify;
+      margin-top: 6pt;
+      margin-bottom: 6pt;
+      text-indent: 1.27cm; /* Thụt lề đầu dòng chuẩn văn bản */
+    }
+
+    /* Paragraph containing images shouldn't have indent */
+    p.image-container {
+      text-indent: 0;
+      text-align: center;
+      margin-top: 12pt;
+      margin-bottom: 12pt;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 6pt auto;
+    }
+
+    em.caption {
+      font-size: 11pt;
+      font-style: italic;
+      color: #555555;
+      display: block;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 16pt;
+      font-weight: bold;
+      text-align: center;
+      margin: 24pt 0 12pt 0;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 14pt;
+      font-weight: bold;
+      color: #2f5597;
+      border-bottom: 2px solid #2f5597;
+      padding-bottom: 4px;
+      margin-top: 24pt;
+      margin-bottom: 12pt;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-size: 12pt;
+      font-weight: bold;
+      color: #2f5597;
+      margin-top: 18pt;
+      margin-bottom: 8pt;
+      line-height: 1.3;
+    }
+
+    ul, ol {
+      margin-top: 6pt;
+      margin-bottom: 6pt;
+      padding-left: 20px;
+    }
+
+    li {
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      text-align: justify;
+      margin-bottom: 4pt;
+    }
+
+    pre {
+      background-color: #f5f5f5;
+      border: 1px solid #cccccc;
+      padding: 10px;
+      margin: 12pt 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11pt;
+      background-color: #f5f5f5;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    pre code {
+      background-color: transparent;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    strong {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-a4">
+    <h1>CHƯƠNG 8 — TOOLBOX VÀ LỜI KẾT</h1>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/18-balance.png" alt="Cân nhắc hai mặt vibe coding">
+      <em class="caption">Vibe coding có mặt sáng và mặt tối. Đi xa được hay không phụ thuộc vào cách bạn giữ cân bằng.</em>
+    </p>
+<p>Nếu bảy chương trước là cách nghĩ và cách làm, chương này là hộp đồ nghề.</p>
+<p>Tôi gom vào đây những thứ bạn có thể sao chép ra dùng ngay: cheat sheet, template, Reviewer/Patcher frame, các recipe thành công, và cả các anti-recipe nên tránh. Cuối chương là phần tôi muốn nói thẳng về hai mặt của vibe coding, vì nếu chỉ kể mặt sáng thì không công bằng.</p>
+<p>Đừng cố dùng tất cả template cùng lúc. Hãy chọn 2-3 cái phù hợp với workflow hiện tại, dùng thật, sửa thật, rồi mới thêm.</p>
+<h2 id="cheat-sheet-truoc-khi-gui-prompt">CHEAT SHEET TRƯỚC KHI GỬI PROMPT</h2>
+<p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/19-cheatsheet.png" alt="Cheat sheet trên 1 tờ giấy">
+      <em class="caption">Một trang là đủ để kéo prompt từ mơ hồ về rõ ràng.</em>
+    </p>
+<p>Trước khi bấm Enter cho một prompt quan trọng, hỏi nhanh:</p>
+<ol>
+<li><p><strong>Action rõ chưa?</strong>
+AI cần review, fix, debug, refactor, design, deploy, hay summarize?</p>
+</li>
+<li><p><strong>Target rõ chưa?</strong>
+Có file/path, route, component, log, screenshot, hoặc artifact cụ thể?</p>
+</li>
+<li><p><strong>Current/desired có chưa?</strong>
+Hiện tại đang thế nào, mong muốn thế nào?</p>
+</li>
+<li><p><strong>Evidence có chưa?</strong>
+Có error thật, output thật, reproduction thật?</p>
+</li>
+<li><p><strong>Out of scope có chưa?</strong>
+Cái gì không được đụng?</p>
+</li>
+<li><p><strong>Verification có chưa?</strong>
+Làm sao biết đã đúng?</p>
+</li>
+</ol>
+<p>Nếu thiếu 2-3 câu trong checklist này, prompt của bạn chưa sẵn sàng cho task lớn.</p>
+<p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/16-cheat-b.png" alt="Pre-send checklist 6 câu">
+      <em class="caption">Sáu câu hỏi nhỏ trước khi gửi thường rẻ hơn sáu vòng sửa sau đó.</em>
+    </p>
+<p>Một prompt tối thiểu tốt:</p>
+<pre><code class="language-text">Fix &lt;issue&gt;.
+
+Target:
+- `&lt;file/path&gt;`
+
+Current:
+- &lt;hành vi hiện tại&gt;
+
+Desired:
+- &lt;hành vi đúng&gt;
+
+Out of scope:
+- &lt;cái không được đổi&gt;
+
+Verify:
+- &lt;test hoặc manual check&gt;
+</code></pre>
+<p>Bạn có thể thêm role, output format, plan, hoặc evidence tùy task. Nhưng nếu thiếu target, context, constraint, verify, hãy cẩn thận.</p>
+<h2 id="ba-thoi-quen-vinh-vien">BA THÓI QUEN VĨNH VIỄN</h2>
+<p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/16-cheat-c.png" alt="Ba thói quen vĩnh viễn">
+      <em class="caption">Prompt tốt là thói quen, không phải mẹo một lần.</em>
+    </p>
+<p>Nếu chỉ giữ ba thói quen sau khi đọc cuốn sách này, tôi chọn:</p>
+<p><strong>1. Current vs desired.</strong></p>
+<p>Đừng chỉ nói &quot;sửa&quot;. Nói hiện tại đang sai thế nào và đúng phải thế nào.</p>
+<p><strong>2. Out of scope.</strong></p>
+<p>Đừng chỉ nói cần làm gì. Nói cái gì không được đụng.</p>
+<p><strong>3. Verify.</strong></p>
+<p>Đừng nhận &quot;done&quot; như kết quả. Bắt AI chứng minh bằng test, build, reproduction, browser, hoặc checklist.</p>
+<p>Ba thói quen này không làm bạn thành prompt engineer màu mè. Chúng làm bạn thành người làm việc rõ ràng hơn.</p>
+<h2 id="bo-template-copy-paste">BỘ TEMPLATE COPY-PASTE</h2>
+<p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/17-templates-b.png" alt="Bộ 10 templates copy-paste">
+      <em class="caption">Template tốt không thay suy nghĩ. Nó giúp bạn bắt đầu từ một cấu trúc đúng.</em>
+    </p>
+<h3 id="1-code-change-nho">1. Code change nhỏ</h3>
+<pre><code class="language-text">Patch &lt;small change&gt;.
+
+Target:
+- `&lt;file&gt;`
+
+Requirements:
+- &lt;requirement 1&gt;
+- &lt;requirement 2&gt;
+
+Out of scope:
+- &lt;non-goal&gt;
+
+Verify:
+- &lt;test/build/manual check&gt;
+</code></pre>
+<h3 id="2-debug-bug">2. Debug bug</h3>
+<pre><code class="language-text">Debug &lt;bug&gt;.
+
+Reproduction:
+1. ...
+2. ...
+3. ...
+
+Observed:
+&lt;actual log/output&gt;
+
+Expected:
+&lt;correct behavior&gt;
+
+Please inspect first, explain root cause, patch smallest fix, rerun reproduction.
+</code></pre>
+<h3 id="3-ui-review">3. UI review</h3>
+<pre><code class="language-text">Review and patch UI for `&lt;component/path&gt;`.
+
+User goal:
+- &lt;what user is trying to do&gt;
+
+Current issue:
+- &lt;hierarchy/spacing/responsive/copy/state issue&gt;
+
+Design direction:
+- &lt;product style&gt;
+
+Out of scope:
+- No redesign outside this component.
+- No new component library.
+
+Verify:
+- 375px mobile.
+- 1280px desktop.
+</code></pre>
+<h3 id="4-safe-ops">4. Safe ops</h3>
+<pre><code class="language-text">Help debug &lt;deploy/server issue&gt;.
+
+Environment:
+- &lt;local/staging/production&gt;
+
+Safety:
+- Read-only inspection first.
+- Do not run destructive commands.
+- Do not print secrets.
+- Ask before changing remote state.
+
+Evidence:
+&lt;sanitized log&gt;
+
+Return:
+1. Likely root cause.
+2. Read-only checks.
+3. Proposed fix.
+</code></pre>
+<h3 id="5-session-handoff">5. Session handoff</h3>
+<pre><code class="language-text">Stop patching.
+
+Create a handoff:
+- Original goal
+- Current status
+- Files changed
+- What works
+- What is still broken
+- Verification run
+- Constraints to preserve
+- Next prompt for fresh session
+</code></pre>
+<h3 id="6-review-before-commit">6. Review before commit</h3>
+<pre><code class="language-text">Review current diff before commit.
+
+Focus:
+1. Bugs or regressions.
+2. Scope creep.
+3. Missing verification.
+4. Risky changes.
+
+Return findings first, with file/path references.
+Do not patch unless I ask.
+</code></pre>
+<p>Bạn không cần dùng đúng từng chữ. Nhưng hãy giữ cấu trúc: target, context, scope, verify.</p>
+<h2 id="reviewerpatcher-frame">REVIEWER/PATCHER FRAME</h2>
+<p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/18-reviewer-open.png" alt="Template Reviewer/Patcher xuất hiện lặp lại trong top 10 best outcome">
+      <em class="caption">Review trước, patch sau: hai vai trò trên cùng một đầu.</em>
+    </p>
+<p>Nếu phải chọn một template mạnh nhất cho các tác vụ phức tạp, tôi chọn Reviewer/Patcher.</p>
+<pre><code class="language-text">You are reviewing AND PATCHING &lt;artifact_type&gt; for &lt;project&gt;.
+The plan/document is at `&lt;path&gt;` (read it from disk).
+
+Relevant code locations:
+- `&lt;file_1&gt;` — &lt;purpose&gt;
+- `&lt;file_2&gt;` — &lt;purpose&gt;
+- `&lt;file_3&gt;` — &lt;purpose&gt;
+
+Focus on:
+1. &lt;architectural criterion&gt;
+2. &lt;technical gaps / hidden bugs&gt;
+3. &lt;edge cases / tests&gt;
+4. &lt;user-facing consequences&gt;
+
+Out of scope:
+- &lt;non-goal 1&gt;
+- &lt;non-goal 2&gt;
+
+You are not alone in the codebase. Do not revert edits made by others.
+Your write scope is only &lt;allowed path&gt;.
+
+Return findings first, then patches, then verification.
+</code></pre>
+<p>Vì sao frame này work?</p>
+<ul>
+<li>&quot;reviewing&quot; khiến AI đọc và đánh giá trước.</li>
+<li>&quot;PATCHING&quot; nói kết quả cuối cùng phải có thay đổi cụ thể.</li>
+<li>Relevant files giảm grep mù.</li>
+<li>Numbered focus giữ thứ tự ưu tiên.</li>
+<li>Out of scope chống scope creep.</li>
+<li>&quot;You are not alone&quot; nhắc AI không revert việc của người khác.</li>
+<li>Findings first giúp bạn bắt lỗi trước khi patch quá xa.</li>
+</ul>
+<p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/18-reviewer-close.png" alt="Khi nghi ngờ, dùng nó">
+      <em class="caption">Task càng nhiều file, Reviewer/Patcher càng đáng dùng.</em>
+    </p>
+<p>Khi nào dùng:</p>
+<ul>
+<li>Review một plan/RFC trước khi implement.</li>
+<li>Audit security module.</li>
+<li>Refactor file lớn.</li>
+<li>Bug fix có root cause nhiều file.</li>
+<li>Code review trước merge.</li>
+</ul>
+<p>Khi nào không dùng:</p>
+<ul>
+<li>Đổi copy một dòng.</li>
+<li>Sửa typo.</li>
+<li>Brainstorm ý tưởng.</li>
+<li>Chat debug rất ngắn.</li>
+</ul>
+<p>Template mạnh không có nghĩa dùng mọi lúc. Dùng đúng lúc mới mạnh.</p>
+<h2 id="recipes-thang">CÔNG THỨC THÀNH CÔNG</h2>
+<p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/19-recipes-open.png" alt="Catalog các recipe thắng và thua">
+      <em class="caption">Catalog pattern không phải kinh thánh. Nó là danh sách nên thử trước.</em>
+    </p>
+<p>Từ dữ liệu thực tế của tôi, dưới đây là một vài recipe đáng được ưu tiên:</p>
+<p><strong>1. Out of scope section</strong></p>
+<p>Đơn giản, ngắn, hiệu quả.</p>
+<pre><code class="language-text">Out of scope:
+- Do not change billing logic.
+- Do not redesign UI.
+- Do not add dependencies.
+</code></pre>
+<p>Nếu chưa biết thêm gì vào prompt, thêm <code>Out of scope</code>.</p>
+<p><strong>2. Role frame</strong></p>
+<pre><code class="language-text">You are a strict code reviewer focused on regressions.
+</code></pre>
+<p>Role giúp AI chọn lăng kính. Không cần dài.</p>
+<p><strong>3. Numbered focus</strong></p>
+<pre><code class="language-text">Focus on:
+1. Correctness.
+2. Edge cases.
+3. Verification.
+</code></pre>
+<p>Đánh số giúp AI ít bỏ sót hơn và giúp bạn refer lại dễ hơn.</p>
+<p><strong>4. Read from disk</strong></p>
+<pre><code class="language-text">Read `docs/billing-plan.md` from disk before patching.
+</code></pre>
+<p>Đừng để AI dựa vào bản bạn paste nếu file thật có thể đã đổi.</p>
+<p><strong>5. Verify with same reproduction</strong></p>
+<pre><code class="language-text">Do not claim fixed until you rerun the same reproduction.
+</code></pre>
+<p>Câu này chống kiểu sửa xong đổi bài test.</p>
+<p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/17-templates-d.png" alt="Iterate template qua tuần">
+      <em class="caption">Recipe chỉ có giá trị khi bạn áp dụng, tự đo lường lại và điều chỉnh theo dự án của chính bạn.</em>
+    </p>
+<h2 id="anti-recipes-nen-ne">ANTI-RECIPE NÊN TRÁNH</h2>
+<p>Một vài pattern đã làm tôi tốn rất nhiều thời gian:</p>
+<p><strong>1. &quot;Implement X in Y&quot; alone</strong></p>
+<pre><code class="language-text">Implement dark mode in settings.
+</code></pre>
+<p>Nghe có cấu trúc, nhưng thiếu context, constraint, verify. Dễ tạo cảm giác an toàn giả.</p>
+<p><strong>2. Vague short</strong></p>
+<pre><code class="language-text">fix
+</code></pre>
+<pre><code class="language-text">tiếp
+</code></pre>
+<p>Nếu session đang rất rõ, có thể được. Với task mới, đừng.</p>
+<p><strong>3. Image-only</strong></p>
+<p>Screenshot không nói thay bạn phần &quot;vấn đề là gì&quot;.</p>
+<p><strong>4. Scope creep mid-session</strong></p>
+<pre><code class="language-text">also write me a video script
+</code></pre>
+<p>trong session đang debug auth. Đây là cách làm context bẩn nhanh nhất.</p>
+<p><strong>5. Trusting &quot;done&quot;</strong></p>
+<p>AI nói done không có nghĩa app chạy. Chỉ verification mới có nghĩa.</p>
+<p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/19-recipes-close.png" alt="Bản đồ pattern, không phải kinh thánh">
+      <em class="caption">Dữ liệu chỉ để tham khảo hướng đi. Bạn vẫn phải kiểm chứng bằng dự án thực tế của chính bạn.</em>
+    </p>
+<h2 id="mat-sang">MẶT SÁNG</h2>
+<p>Vibe coding có mặt sáng rất thật.</p>
+<p>Nó giúp người mới chạm vào sản phẩm nhanh hơn. Trước đây, để build một app có auth, database, UI, deploy, bạn phải đi qua rất nhiều cổng. Giờ AI có thể kéo bạn qua những đoạn cú pháp và boilerplate nhàm chán, để bạn thấy flow sản phẩm sớm hơn.</p>
+<p>Nó giúp người có kinh nghiệm thử ý tưởng nhanh hơn. Một prototype không còn mất cả tuần. Một refactor có thể được AI làm phần cơ học. Một bug có thể được phân tích với nhiều giả thuyết hơn.</p>
+<p>Nó cũng giúp tôi học nhanh hơn. Khi AI giải thích một patch, tôi có thể hỏi tiếp: vì sao chọn cách này, trade-off là gì, có edge case nào không, test nào nên thêm. Nếu dùng đúng, AI không chỉ viết code. Nó trở thành một không gian để tôi cùng suy nghĩ.</p>
+<h2 id="mat-toi">MẶT TỐI</h2>
+<p>Nhưng vibe coding cũng có mặt tối.</p>
+<p>Nó có thể làm bạn lười đọc. Vì AI trả lời nhanh, bạn dễ bỏ qua diff.</p>
+<p>Nó có thể làm bạn lười học nền tảng. Vì ứng dụng chạy được, bạn tưởng bản thân đã hiểu.</p>
+<p>Nó có thể tạo nợ kỹ thuật rất nhanh. Một người code chậm tạo nợ chậm. AI tạo nợ với tốc độ 200 dòng mỗi phút.</p>
+<p>Nó có thể làm bạn nghiện cảm giác tiến bộ giả. Mỗi prompt sinh ra code, terminal nhảy, file đổi, có vẻ productive. Nhưng nếu cuối ngày app không ổn hơn, đó không phải tiến bộ.</p>
+<p>Nó cũng có thể làm bạn mất tiếng nói riêng. Nếu mọi quyết định copy từ AI, sản phẩm của bạn sẽ có cảm giác chung chung. AI giỏi tổng hợp cái phổ biến. Bạn vẫn phải giữ taste, context, và mục tiêu.</p>
+<h2 id="can-bang">CÂN BẰNG</h2>
+<p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/20-closing.png" alt="Đi tiếp với người bạn AI">
+      <em class="caption">AI là bạn đồng hành mạnh, nhưng tay lái vẫn là của bạn.</em>
+    </p>
+<p>Tôi không muốn bạn đọc cuốn sách này xong rồi sinh ra sợ hãi AI. Tôi vẫn dùng AI mỗi ngày. Nhưng tôi cũng không muốn bạn thần tượng nó quá mức.</p>
+<p>Sự cân bằng của tôi hiện tại là:</p>
+<ul>
+<li>Dùng AI để viết nháp (draft), nhưng tôi tự mình review.</li>
+<li>Dùng AI để debug, nhưng bằng chứng phải từ hệ thống thật.</li>
+<li>Dùng AI để refactor, nhưng scope phải rõ.</li>
+<li>Dùng AI để học, nhưng không bỏ qua nền tảng.</li>
+<li>Dùng AI để ship nhanh, nhưng không bỏ qua verification.</li>
+</ul>
+<p>Bạn không cần trở thành prompt engineer chuyên nghiệp. Bạn chỉ cần trở thành người giao việc rõ ràng, kiểm chứng nghiêm túc, và biết dừng đúng lúc.</p>
+<p>Nếu bạn mới bắt đầu, hãy làm ba việc:</p>
+<ol>
+<li>Lưu lại prompt tốt nhất của bạn trong tuần này.</li>
+<li>Thêm <code>Out of scope</code> vào prompt code-change tiếp theo.</li>
+<li>Không nhận một patch quan trọng nếu chưa có verification.</li>
+</ol>
+<p>Nhỏ vậy thôi. Nhưng làm đủ lâu, nó đổi cách bạn làm việc.</p>
+<p>Vibe coding không phải con đường tắt để khỏi học. Nó là một cách mới để học trong khi xây. Nếu bạn giữ được điều đó, AI không lấy mất tay nghề của bạn. Nó làm tay nghề của bạn có lực hơn.</p>
+<p>Câu hỏi cuối cùng: prompt tiếp theo của bạn sẽ là một cú ném vào máy đánh bạc, hay là một brief rõ ràng cho một cộng sự rất nhanh?</p>
+  </div>
+</body>
+</html>

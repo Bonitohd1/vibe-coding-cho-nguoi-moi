@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe Coding cho Người Mới — Hub & Toolbox</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-tertiary: #334155;
+      --accent-gradient: linear-gradient(135deg, #a855f7, #06b6d4);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: #334155;
+      --glow-color: rgba(168, 85, 247, 0.15);
+      --active-item: #2563eb;
+      
+      /* E-reader styles */
+      --reader-bg: #1e293b;
+      --reader-text: #f1f5f9;
+      --reader-font: 'Inter', sans-serif;
+      --reader-font-size: 13pt;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --border-color: #cbd5e1;
+      --glow-color: rgba(37, 99, 235, 0.1);
+      
+      --reader-bg: #ffffff;
+      --reader-text: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-tertiary);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-secondary);
+    }
+
+    /* Layout structure */
+    .sidebar {
+      width: 320px;
+      background-color: var(--bg-secondary);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: flex-col;
+      height: 100%;
+      z-index: 10;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--border-color);
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.5) 0%, rgba(30, 41, 59, 0) 100%);
+    }
+
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .nav-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin: 20px 0 8px 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: var(--text-primary);
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 4px;
+      border: 1px solid transparent;
+      gap: 12px;
+    }
+
+    .nav-item:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .nav-item.active {
+      background: var(--accent-gradient);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(168, 85, 247, 0.2);
+    }
+
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+
+    /* Main Content */
+    .main-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .header-bar {
+      height: 70px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      background-color: var(--bg-secondary);
+      z-index: 5;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .page-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .control-btn {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    /* Content Area */
+    .content-viewport {
+      flex: 1;
+      overflow-y: auto;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      background-color: var(--bg-primary);
+      position: relative;
+    }
+
+    /* Theme Switcher */
+    .theme-toggle-btn {
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .theme-toggle-btn:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    /* A4 Print Layout Simulation */
+    .a4-container {
+      width: 794px;
+      min-height: 1123px;
+      background: #ffffff;
+      color: #000000;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      padding: 60px 80px;
+      box-sizing: border-box;
+      font-family: "Times New Roman", Times, serif;
+      position: relative;
+      border-radius: 4px;
+    }
+
+    .a4-container p {
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      text-align: justify;
+      margin-top: 6pt;
+      margin-bottom: 6pt;
+      text-indent: 1.27cm;
+    }
+
+    .a4-container p.image-container {
+      text-indent: 0;
+      text-align: center;
+      margin-top: 12pt;
+      margin-bottom: 12pt;
+    }
+
+    .a4-container img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 6pt auto;
+    }
+
+    .a4-container em.caption {
+      font-size: 11pt;
+      font-style: italic;
+      color: #555555;
+      display: block;
+      text-align: center;
+    }
+
+    .a4-container h1 {
+      font-size: 16pt;
+      font-weight: bold;
+      text-align: center;
+      margin: 24pt 0 12pt 0;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .a4-container h2 {
+      font-size: 14pt;
+      font-weight: bold;
+      color: #2f5597;
+      border-bottom: 2px solid #2f5597;
+      padding-bottom: 4px;
+      margin-top: 24pt;
+      margin-bottom: 12pt;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .a4-container h3 {
+      font-size: 12pt;
+      font-weight: bold;
+      color: #2f5597;
+      margin-top: 18pt;
+      margin-bottom: 8pt;
+      line-height: 1.3;
+    }
+
+    .a4-container ul, .a4-container ol {
+      margin-top: 6pt;
+      margin-bottom: 6pt;
+      padding-left: 20px;
+    }
+
+    .a4-container li {
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      text-align: justify;
+      margin-bottom: 4pt;
+    }
+
+    .a4-container pre {
+      background-color: #f5f5f5;
+      border: 1px solid #cccccc;
+      padding: 10px;
+      margin: 12pt 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .a4-container code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11pt;
+      background-color: #f5f5f5;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    .a4-container pre code {
+      background-color: transparent;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    /* Modern E-Reader Layout */
+    .reader-container {
+      max-width: 800px;
+      width: 100%;
+      background-color: var(--reader-bg);
+      color: var(--reader-text);
+      padding: 48px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      font-family: var(--reader-font);
+      font-size: var(--reader-font-size);
+      line-height: 1.6;
+      border: 1px solid var(--border-color);
+    }
+
+    .reader-container p {
+      margin-bottom: 1.25em;
+      text-align: justify;
+    }
+
+    .reader-container p.image-container {
+      text-align: center;
+      margin: 2em 0;
+    }
+
+    .reader-container img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      margin-bottom: 8px;
+    }
+
+    .reader-container em.caption {
+      font-size: 0.9em;
+      color: var(--text-secondary);
+      display: block;
+      text-align: center;
+    }
+
+    .reader-container h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2em;
+      font-weight: 700;
+      margin-bottom: 1em;
+      border-left: 4px solid #a855f7;
+      padding-left: 16px;
+      line-height: 1.2;
+    }
+
+    .reader-container h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5em;
+      font-weight: 600;
+      margin-top: 1.8em;
+      margin-bottom: 0.8em;
+      color: #06b6d4;
+    }
+
+    .reader-container h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.2em;
+      font-weight: 600;
+      margin-top: 1.5em;
+      margin-bottom: 0.6em;
+      color: #a855f7;
+    }
+
+    .reader-container ul, .reader-container ol {
+      margin-bottom: 1.25em;
+      padding-left: 24px;
+    }
+
+    .reader-container li {
+      margin-bottom: 0.5em;
+    }
+
+    .reader-container pre {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 1.5em 0;
+      overflow-x: auto;
+    }
+
+    .reader-container code {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.9em;
+      background-color: rgba(255, 255, 255, 0.05);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .reader-container pre code {
+      background-color: transparent;
+      padding: 0;
+    }
+
+    /* Prompt Builder Workspace */
+    .toolbox-container {
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      height: calc(100vh - 150px);
+    }
+
+    .toolbox-form-panel {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .toolbox-output-panel {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .input-group input, .input-group textarea, .input-group select {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+      border-color: #a855f7;
+      box-shadow: 0 0 0 2px var(--glow-color);
+    }
+
+    .dynamic-list-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .dynamic-list-row input {
+      flex: 1;
+    }
+
+    .circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .circle-btn:hover {
+      background-color: var(--text-secondary);
+      color: var(--bg-primary);
+    }
+
+    .preview-box {
+      flex: 1;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      color: #38bdf8;
+    }
+
+    .copy-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent-gradient);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      font-weight: 600;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
+      z-index: 100;
+    }
+
+    .copy-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Print styling */
+    @media print {
+      body {
+        overflow: visible;
+        height: auto;
+        display: block;
+      }
+      .sidebar, .header-bar, .copy-toast {
+        display: none !important;
+      }
+      .content-viewport {
+        padding: 0;
+        background-color: #ffffff;
+      }
+      .a4-container {
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+      }
+    }
+
+    /* Small screens responsive */
+    @media (max-width: 992px) {
+      .toolbox-container {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .sidebar {
+        position: absolute;
+        left: -320px;
+        transition: left 0.3s;
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .menu-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-title">Vibe Coding Hub</div>
+      <div class="brand-subtitle">Dành cho Người Mới</div>
+    </div>
+    
+    <div class="nav-list">
+      <div class="nav-section-title">Hộp Đồ Nghề</div>
+      <div class="nav-item active" onclick="showPane('toolbox')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+        Prompt Generator
+      </div>
+      
+      <div class="nav-section-title">Nội Dung Sách</div>
+      <div id="chapters-nav"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle-btn" id="theme-toggle" title="Đổi giao diện">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      <span style="font-size: 11px; color: var(--text-secondary)">Version 1.0</span>
+    </div>
+  </div>
+
+  <!-- Main Viewport -->
+  <div class="main-container">
+    <div class="header-bar">
+      <div class="header-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <div class="page-title" id="pane-title">Chapter Title Placeholder</div>
+      </div>
+      <div class="header-controls" id="reader-controls">
+        <button class="control-btn" id="view-mode-toggle" onclick="toggleViewMode()">
+          <span>Đổi Chế Độ Đọc: A4</span>
+        </button>
+        <button class="control-btn" onclick="window.print()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          In PDF
+        </button>
+      </div>
+    </div>
+
+    <div class="content-viewport">
+      
+      <!-- Toolbox View -->
+      <div class="toolbox-container" id="pane-toolbox" style="display: flex;">
+        <div class="toolbox-form-panel">
+          <div class="panel-header">Cấu Hình Prompt</div>
+          
+          <div class="input-group">
+            <label for="template-select">Chọn Mẫu Prompt (Chương 8)</label>
+            <select id="template-select" onchange="loadTemplateFields()">
+              <option value="mvp">1. Prompt Tối Thiểu (MVP)</option>
+              <option value="small_change">2. Code Change Nhỏ</option>
+              <option value="debug">3. Debug Bug</option>
+              <option value="ui_review">4. UI Review & Patch</option>
+              <option value="safe_ops">5. Safe Ops</option>
+              <option value="handoff">6. Session Handoff</option>
+              <option value="reviewer_patcher">7. Reviewer/Patcher Frame</option>
+            </select>
+          </div>
+          
+          <div id="dynamic-fields-container">
+            <!-- Dynamic fields go here -->
+          </div>
+        </div>
+
+        <div class="toolbox-output-panel">
+          <div class="panel-header">
+            <span>Kết Quả Prompt</span>
+            <button class="control-btn" onclick="copyPromptOutput()">Sao Chép</button>
+          </div>
+          <div class="preview-box" id="prompt-output-preview">
+            Select a template and input data.
+          </div>
+        </div>
+      </div>
+
+      <!-- Reader View -->
+      <div id="pane-reader" style="display: none; width: 100%; display: flex; justify-content: center;">
+        <div class="a4-container" id="reader-a4">
+          <!-- Raw book content here -->
+        </div>
+        <div class="reader-container" id="reader-modern" style="display: none;">
+          <!-- Custom reader friendly content here -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="copy-toast" id="copy-toast">Đã sao chép vào bộ nhớ tạm!</div>
+
+  <!-- Embedded Book Data Placeholder -->
+  <script>
+    window.chapters = [
+  {
+    "number": 1,
+    "title": "CHƯƠNG 1 — VIBE CODING LÀ GÌ?",
+    "content": "<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/00-intro-open.png\" alt=\"Không gian trống đầu tiên: một cộng sự đã sẵn sàng làm việc — nhưng bạn không biết cách hỏi.\">\n      <em class=\"caption\">Không gian trống đầu tiên: một cộng sự đã sẵn sàng làm việc — nhưng bạn không biết cách hỏi.</em>\n    </p>\n\n    <p>Khi lần đầu tiên tôi chuyển sang sử dụng AI để lập trình, tôi đã ngồi nhìn chằm chằm vào màn hình terminal trong một thời gian dài mà không gõ bất cứ thứ gì. Không phải vì tôi không biết sử dụng máy tính. Không phải vì tôi chưa từng lập trình trước đây. Mà là vì lần đầu tiên trong đời, tôi có một thứ gì đó ngồi cạnh mình biết nhiều framework hơn tôi, gõ nhanh hơn tôi và sẵn sàng làm hầu hết mọi thứ tôi bảo nó làm.</p>\n\n    <p>Vấn đề là: Tôi không biết phải bảo nó làm gì.</p>\n\n    <p>Tôi đã mở một dự án, dán một lỗi ngẫu nhiên nào đó vào AI và gõ:</p>\n\n    <pre><code>sửa lỗi này</code></pre>\n\n    <p>AI đã sửa nó. Ứng dụng đã chạy. Tôi cảm thấy thật tuyệt vời.</p>\n\n    <p>Ngày hôm sau, một thứ khác lại hỏng. AI cũng đã sửa lỗi đó. Sau đó giao diện người dùng bị lệch. Rồi việc triển khai thất bại. Tiếp theo, tôi mở một phiên làm việc kéo dài tới 100 lượt chat, và tôi càng sửa thì mọi thứ càng trở nên rối rắm, cho đến khi tôi thậm chí không còn nhớ lỗi ban đầu là gì. Cảm giác đó rất quen thuộc với nhiều người mới làm quen với AI: vừa thấy mạnh mẽ lại vừa thấy bất lực cùng một lúc.</p>\n\n    <p>Cuốn sách này ra đời từ chính khoảng cách đó. Khoảng cách giữa \"AI có thể làm được rất nhiều thứ\" và \"Tôi biết cách làm việc với AI để bàn giao các sản phẩm thực tế.\"</p>\n\n    <p>Trong hai năm qua, tôi đã lưu lại hầu hết mọi prompt mà mình từng gõ khi lập trình, sửa lỗi, triển khai, viết lách và phân tích. Khi nhìn lại, tôi có một bộ dữ liệu khá đau đớn: 8.452 prompt từ 52 dự án thực tế. Một số prompt đã giúp tôi bàn giao sản phẩm. Một số đẩy tôi vào những vòng lặp <code>sửa lại đi, sửa lại đi</code>. Có những prompt mà bây giờ đọc lại, tôi thậm chí không thể hiểu nổi mình đang cố gắng làm gì.</p>\n\n    <p>Phần đau đớn nhất chính là các con số:</p>\n\n    <ul>\n      <li>Chỉ có <strong>8,0%</strong> số prompt của tôi là mạnh mẽ.</li>\n      <li><strong>58,6%</strong> số prompt của tôi là sơ sài — thiếu ngữ cảnh, thiếu yêu cầu kiểm chứng.</li>\n      <li>Chỉ có <strong>15,1%</strong> số prompt của tôi yêu cầu AI tự kiểm tra lại kết quả của nó.</li>\n      <li>Các mục tiêu về tệp/đường dẫn xuất hiện khá thường xuyên, nhưng chỉ riêng mục tiêu thì không cứu vãn được kết quả đầu ra.</li>\n    </ul>\n\n    <p>Nói tóm lại: Tôi không thiếu công cụ. Tôi thiếu một phương pháp làm việc.</p>\n\n    <h2>VIBE CODING KHÔNG PHẢI LÀ \"AI LÀM TẤT CẢ MỌI THỨ CHO BẠN\"</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/03-vibe-coding-is.png\" alt=\"Vibe coder và AI làm việc cùng nhau\">\n      <em class=\"caption\">Vibe coding tốt giống như lập trình cặp (pair programming): bạn giữ hướng đi, AI tăng tốc độ.</em>\n    </p>\n\n    <p>Rất nhiều người khi nghe đến cụm từ \"vibe coding\" đã hiểu lầm. Họ nghĩ rằng điều đó có nghĩa là chỉ cần ngồi thư giãn với một tách cà phê, gõ một câu mơ hồ, và AI sẽ tự mình xây dựng một sản phẩm hoàn chỉnh. Đôi khi nó thực sự thực hiện được những màn ảo thuật như vậy. Nhưng nếu bạn coi đó là phương pháp chính của mình, sớm muộn gì bạn cũng sẽ đi chệch hướng.</p>\n\n    <p>Vibe coding, theo cách tôi sử dụng trong cuốn sách này, là:</p>\n\n    <p style=\"text-indent: 0; font-weight: bold; padding-left: 20px; border-left: 3px solid #2f5597; margin: 12pt 0;\">Sử dụng AI như một cộng sự kỹ thuật để đi từ ý tưởng đến một sản phẩm đang chạy, trong khi bạn vẫn giữ quyền quyết định đối với các mục tiêu, phạm vi, chất lượng và việc kiểm chứng.</p>\n\n    <p>Bạn không cần phải ghi nhớ mọi API. Bạn không cần phải nhớ cú pháp của mọi framework. Nhưng bạn cần biết mình đang xây dựng cái gì, tại sao nó lại đúng và làm thế nào để biết khi nào nó hoạt động ổn định.</p>\n\n    <p>AI có thể viết mã rất nhanh. Nhưng AI không tự biết được:</p>\n\n    <ul>\n      <li>Mục tiêu kinh doanh của bạn là gì.</li>\n      <li>Phần nào trong mã nguồn (codebase) là khu vực cấm xâm phạm.</li>\n      <li>Những lỗi nào quan trọng hơn.</li>\n      <li>Những sự đánh đổi nào bạn sẵn sàng chấp nhận.</li>\n      <li>Khi nào nên dừng phiên làm việc và thiết lập lại (reset).</li>\n    </ul>\n\n    <p>Đó là công việc của bạn.</p>\n\n    <p>Nếu bạn coi AI như một \"cỗ máy làm bài tập về nhà\", bạn sẽ ở thế bị động. Nếu bạn coi AI như \"một người đồng nghiệp cực kỳ nhanh nhẹn nhưng hay đoán mò\", bạn sẽ viết prompt theo một cách hoàn toàn khác.</p>\n\n    <p>Bạn sẽ không gõ:</p>\n\n    <pre><code>làm cho cái này tốt hơn</code></pre>\n\n    <p>Bạn sẽ gõ:</p>\n\n    <pre><code>Xem xét `src/components/CheckoutSummary.tsx`.\n\nVấn đề hiện tại:\n- Bố cục trên thiết bị di động bị tràn ở kích thước 375px.\n- Bố cục trên máy tính để bàn đã ổn và không được thay đổi.\n\nMục tiêu:\n- Chỉ sửa lỗi tràn trên di động.\n- Giữ nguyên logic tính giá và các cuộc gọi API hiện tại.\n\nKiểm chứng:\n- Chạy các bài kiểm thử liên quan nếu có.\n- Cho tôi biết chính xác những gì đã thay đổi và những gì bạn không được chạm vào.</code></pre>\n\n    <p>Hai prompt này khác nhau không phải vì prompt thứ hai \"lịch sự\" hơn. Chúng khác nhau vì prompt thứ hai xác định rõ sân chơi, các quy tắc và cách tính điểm cho AI.</p>\n\n    <h2>VIBE CODING CŨNG KHÔNG PHẢI LÀ MỘT TRÒ CHƠI MAY RỦI</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/04-vibe-not.png\" alt=\"Khi vibe coding biến thành một máy đánh bạc\">\n      <em class=\"caption\">Các prompt mơ hồ biến AI thành một máy đánh bạc: đôi khi bạn thắng, nhưng bạn không thực sự kiểm soát được.</em>\n    </p>\n\n    <p>Có một cách sử dụng AI rất dễ gây nghiện: gõ một cái gì đó ngẫu nhiên, rồi chờ đợi phép màu.</p>\n\n    <p>Lần đầu tiên nó thành công, bạn thấy vui. Lần thứ hai thành công, bạn tin tưởng nó. Nhưng đến lần thứ mười khi nó làm hỏng một tệp quan trọng, bạn nhận ra mình không thực sự kiểm soát được quy trình này. Tôi gọi đây là \"lập trình kiểu máy đánh bạc\" (slot-machine coding).</p>\n\n    <p>Lập trình kiểu máy đánh bạc có một vài dấu hiệu dễ nhận biết:</p>\n\n    <ul>\n      <li>Bạn dán một lỗi nhưng không cung cấp cách thức tái hiện lỗi.</li>\n      <li>Bạn bảo AI \"sửa đi\" nhưng không nói rõ hành vi mong đợi là gì.</li>\n      <li>Bạn để AI chỉnh sửa nhiều tệp mà không đặt ra phạm vi.</li>\n      <li>Bạn không đọc phần khác biệt mã nguồn (diff).</li>\n      <li>Bạn không chạy các bài kiểm thử.</li>\n      <li>Bạn tiếp tục kéo dài một phiên làm việc đã quá dài vì bạn không muốn lãng phí ngữ cảnh trước đó.</li>\n    </ul>\n\n    <p>Nó giống như đánh bạc vì phần thưởng ban đầu rất lớn. Một prompt dài 20 từ có thể tạo ra 200 dòng code chạy được. Nhưng cái giá phải trả sẽ đến muộn: kiến trúc hệ thống bị biến dạng, các lỗi ẩn xuất hiện, các thư viện phụ thuộc kỳ lạ bị thêm vào, cấu hình bị thay đổi, và cuối cùng bạn không còn hiểu nổi dự án của chính mình nữa.</p>\n\n    <p>Cuốn sách này không phản đối vibe coding. Tôi vẫn sử dụng AI mỗi ngày. Nhưng tôi phản đối việc sử dụng AI theo cách khiến bản thân trở nên kém cỏi đi.</p>\n\n    <p>Một quá trình vibe coding tốt sẽ giúp bạn hiểu rõ vấn đề hơn, chứ không phải hoang mang hơn. Sau một phiên làm việc hiệu quả, bạn sẽ hiểu dự án hơn trước: lỗi nằm ở đâu, mã nguồn nào đã thay đổi, bài kiểm thử nào đã chạy, và rủi ro nào còn sót lại. Nếu sau một phiên làm việc, tất cả những gì bạn có chỉ là một đống tệp bị thay đổi mà không biết tại sao, thì đó chính là nợ kỹ thuật ẩn mình.</p>\n\n    <h2>NGƯỜI MỚI BẮT ĐẦU NÊN HỌC CÁI GÌ TRƯỚC?</h2>\n\n    <p>Nếu bạn chưa biết lập trình, tôi nghĩ bạn không nên nhảy ngay vào việc yêu cầu AI xây dựng một phần mềm dịch vụ (SaaS) có xác thực người dùng, thanh toán, trang quản trị, triển khai, cơ sở dữ liệu và các tác vụ chạy ngầm. Bạn có thể tạo ra được một bản demo. Nhưng việc hiểu cách vận hành nó? Tôi không chắc chắn về điều đó.</p>\n\n    <p>Bạn không cần phải trở thành một kỹ sư cấp cao mới có thể sử dụng AI. Nhưng bạn cần có một vài nền tảng cơ bản:</p>\n\n    <ul>\n      <li>Biết các tệp và thư mục trong một dự án dùng để làm gì.</li>\n      <li>Biết cách đọc các lỗi cơ bản trong terminal.</li>\n      <li>Biết sự khác biệt giữa frontend, backend, cơ sở dữ liệu và máy chủ.</li>\n      <li>Biết cách chạy ứng dụng trên máy cục bộ.</li>\n      <li>Biết cách commit code và quay lại phiên bản trước khi cần.</li>\n      <li>Biết một chút về kiểm thử, ngay cả khi đó chỉ là kiểm thử thủ công với một danh sách kiểm tra.</li>\n    </ul>\n\n    <p>AI giúp bạn đi nhanh hơn, nhưng nó không làm cho sự mơ hồ trở nên vô hại. Nếu nền móng của bạn trống rỗng, AI sẽ xây dựng rất nhanh trên nền móng trống rỗng đó.</p>\n\n    <p>Đây không phải là một lời hù dọa. Đó là cách giúp bạn tiết kiệm thời gian. Một người mới bắt đầu biết cách đặt câu hỏi đúng, biết cách kiểm chứng và biết cách giữ vững phạm vi có thể tiến rất xa với AI. Ngược lại, một người chỉ biết dán lỗi và cầu nguyện sẽ đi rất nhanh trong 3 ngày đầu tiên, rồi sau đó bị mắc kẹt trong đống hỗn độn của chính mình.</p>\n\n    <h2>CÁCH ĐỌC CUỐN SÁCH NÀY</h2>\n\n    <p>Tôi viết cuốn sách này như một cẩm nang thực chiến, chứ không phải sách giáo khoa lập trình nhập môn. Bạn có thể đọc từ đầu đến cuối, nhưng cách tiếp cận tốt hơn là vừa đọc vừa đối chiếu lại các prompt cũ của chính mình.</p>\n\n    <p>Mỗi chương sẽ cố gắng trả lời một câu hỏi:</p>\n\n    <ul>\n      <li>Vibe coding là gì, và tôi nên đóng vai trò gì?</li>\n      <li>AI thực sự \"suy nghĩ\" như thế nào?</li>\n      <li>Các thành phần của một prompt mạnh mẽ là gì?</li>\n      <li>Dữ liệu từ 8.452 prompt thực tế cho chúng ta biết điều gì?</li>\n      <li>Khi AI làm sai, làm thế nào để tôi sửa nó?</li>\n      <li>Các prompt khác nhau thế nào khi xây dựng UI, triển khai dự án hoặc bắt đầu dự án đầu tiên?</li>\n      <li>Khi một phiên làm việc kéo dài và ngữ cảnh bị đầy, tôi nên reset như thế nào?</li>\n      <li>Những mẫu prompt nào đáng để sao chép, và công thức nào tôi nên tránh?</li>\n    </ul>\n\n    <p>Bạn không cần phải ghi nhớ tất cả những điều đó. Mục tiêu không phải là ghi nhớ 50 mẫu prompt. Mục tiêu là sau khi đọc xong cuốn sách này, trước khi bạn nhấn Enter gửi prompt đi, một vài câu hỏi sẽ tự động xuất hiện trong đầu bạn:</p>\n\n    <ul>\n      <li>Mình đã nêu rõ mục tiêu chưa?</li>\n      <li>AI có biết cần đọc những tệp nào không?</li>\n      <li>Mình đã chỉ rõ những gì không được chạm vào chưa?</li>\n      <li>Mình đã yêu cầu kiểm chứng chưa?</li>\n      <li>Nếu phiên làm việc này kéo dài, mình có biết điểm dừng ở đâu không?</li>\n    </ul>\n\n    <p>Chỉ cần những câu hỏi đó xuất hiện là các prompt của bạn đã bắt đầu khác biệt rồi.</p>\n\n    <h2>NGUYÊN TẮC CỐT LÕI</h2>\n\n    <p>Nếu phải cô đọng toàn bộ cuốn sách này vào một câu duy nhất, tôi sẽ nói:</p>\n\n    <p style=\"text-indent: 0; font-weight: bold; padding-left: 20px; border-left: 3px solid #2f5597; margin: 12pt 0;\">AI càng mạnh, prompt càng cần phải rõ ràng.</p>\n\n    <p>Nghe có vẻ trái ngược với lẽ thường. Nhiều người nghĩ rằng mô hình càng thông minh thì họ càng có thể diễn đạt mơ hồ. Điều đó đúng một phần. Mô hình thông minh hơn có thể đoán tốt hơn. Nhưng khi bạn đang xây dựng các sản phẩm thực tế, một phán đoán tốt vẫn chỉ là một phán đoán. Và một phán đoán sai trong một cơ sở dữ liệu mã nguồn thực tế có thể làm bạn mất hàng giờ đồng hồ.</p>\n\n    <p>Prompt rõ ràng không phải để làm hài lòng AI. Prompt rõ ràng là để bảo vệ chính bạn trước tốc độ phản hồi nhanh chóng của AI.</p>\n\n    <p>Trước khi đi tiếp, hãy thử mở lại 10 prompt gần nhất bạn đã gửi cho AI. Có bao nhiêu trong số đó nêu rõ trạng thái hiện tại, trạng thái mong muốn, phạm vi và yêu cầu kiểm chứng?</p>"
+  },
+  {
+    "number": 2,
+    "title": "CHƯƠNG 2 — TƯ DUY LẬP TRÌNH CÙNG AI",
+    "content": "<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/05-mindset.png\" alt=\"Trước và sau khi thay đổi tư duy\">\n      <em class=\"caption\">Cùng một AI, nhưng các tư duy khác nhau sẽ tạo ra hai kết quả hoàn toàn khác biệt.</em>\n    </p>\n\n    <p>Tư duy quan trọng không phải vì nghe nó hay ho. Nó quan trọng vì nó quyết định loại câu lệnh (prompt) bạn sẽ nhập vào lúc 1 giờ sáng khi ứng dụng bị lỗi.</p>\n\n    <p>Người mới bắt đầu thường sử dụng AI như một chiếc máy trả lời câu hỏi:</p>\n\n    <pre><code>Sửa lỗi này.</code></pre>\n\n    <p>Một vibe coder thành thạo sẽ sử dụng AI như một người cộng sự cần được tóm tắt thông tin nhiệm vụ (brief):</p>\n\n    <pre><code>Debug lỗi chuyển hướng khi đăng nhập.\n\nHiện tượng:\n- Sau khi đăng nhập thành công, người dùng vẫn ở trang `/login`.\n- Yêu cầu mạng `/api/session` trả về mã 200.\n\nKết quả mong đợi:\n- Người dùng được chuyển hướng đến `/dashboard`.\n\nVui lòng kiểm tra luồng xác thực (auth flow) trước, giải thích nguyên nhân gốc rễ, sau đó đưa ra bản vá nhỏ nhất có thể.</code></pre>\n\n    <p>Cả hai câu lệnh đều muốn sửa lỗi. Nhưng câu lệnh thứ hai có một thứ mà câu lệnh thứ nhất không có: thái độ điều tra, tìm hiểu vấn đề.</p>\n\n    <p>Khi bạn làm việc với AI, tư duy tốt nhất không phải là \"AI thông minh hơn tôi\". Đó cũng không phải là \"AI chỉ là một công cụ ngốc nghếch\". Tư duy chính xác hơn là:</p>\n\n    <p style=\"text-indent: 0; font-weight: bold; padding-left: 20px; border-left: 3px solid #2f5597; margin: 12pt 0;\">AI là một đồng nghiệp làm việc rất nhanh — đọc rộng, viết nhanh, nhưng không sống trong dự án của bạn.</p>\n\n    <p>Nó không biết lịch sử các quyết định của bạn. Nó không biết đoạn mã nào vừa bị người khác thay đổi. Nó không biết bạn đang ưu tiên tốc độ hay sự an toàn. Nó không biết rằng lỗi nhỏ này thực chất đang làm nghẽn buổi ra mắt vào ngày mai. Nếu bạn không nói cho nó biết, nó sẽ tự đoán.</p>\n\n    <p>Và AI đoán một cách cực kỳ tự tin.</p>\n\n    <h2>BẠN LÀ NGƯỜI GIỮ BỐI CẢNH</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/02-mindset-b.png\" alt=\"Vòng lặp viết prompt - xác minh - viết prompt tiếp theo\">\n      <em class=\"caption\">Một câu lệnh tốt không kết thúc ở câu hỏi đầu tiên. Đó là một vòng lặp: giao nhiệm vụ, xác minh, điều chỉnh.</em>\n    </p>\n\n    <p>Điều đầu tiên tôi học được sau nhiều phiên làm việc tồi tệ là: tôi không thể giao phó bối cảnh (context) cho bên ngoài.</p>\n\n    <p>AI có một cửa sổ bối cảnh (context window). Nhưng cửa sổ bối cảnh không giống như trí nhớ thực tế. Nó giống như một chiếc bàn làm việc có không gian hạn chế. Càng đặt nhiều thứ lên bàn, bạn càng khó nhìn thấy những gì thực sự quan trọng.</p>\n\n    <p>Một phiên làm việc hiệu quả thường có nhịp điệu như sau:</p>\n\n    <ol>\n      <li>Bạn giao nhiệm vụ (brief) về mục tiêu và phạm vi.</li>\n      <li>AI đọc các tệp tin, lập kế hoạch hoặc đưa ra bản vá.</li>\n      <li>Bạn kiểm tra sự thay đổi (diff), chạy thử nghiệm hoặc cung cấp thêm bằng chứng mới.</li>\n      <li>AI tiếp tục điều chỉnh thêm.</li>\n      <li>Khi phiên làm việc bắt đầu kéo dài và trở nên mơ hồ, bạn thiết lập lại bằng một tài liệu bàn giao bối cảnh (handoff).</li>\n    </ol>\n\n    <p>Một phiên làm việc tồi tệ thường có nhịp điệu ngược lại:</p>\n\n    <ol>\n      <li>Bạn nhập một yêu cầu mơ hồ.</li>\n      <li>AI vá mã nguồn một cách ngẫu nhiên.</li>\n      <li>Bạn thấy nó sai và gõ \"không phải thế\".</li>\n      <li>AI lại đoán tiếp.</li>\n      <li>Bạn thêm một yêu cầu mới hoàn toàn không liên quan.</li>\n      <li>Bối cảnh trở thành một nồi lẩu thập cẩm.</li>\n    </ol>\n\n    <p>Tôi đã rơi vào mô hình thứ hai này nhiều lần. Lỗi không phải ở AI kém cỏi. Lỗi là tôi đã để AI đóng những vai trò mà nó không nên đảm nhận: vừa là chủ sở hữu sản phẩm (product owner), kiến trúc sư hệ thống (architect), kiểm thử viên (QA) lẫn người ghi chép lịch sử dự án cùng một lúc.</p>\n\n    <p>Bạn phải tự mình nắm giữ bối cảnh. Không phải bằng cách viết các câu lệnh dài như một bài luận, mà bằng cách cung cấp cho AI chính xác những gì nó cần để bắt đầu:</p>\n\n    <ul>\n      <li>Mục tiêu của nhiệm vụ.</li>\n      <li>Các tệp tin/đường dẫn liên quan.</li>\n      <li>Hành vi hiện tại của hệ thống.</li>\n      <li>Hành vi mong muốn của hệ thống.</li>\n      <li>Các ràng buộc.</li>\n      <li>Cách để xác minh kết quả.</li>\n    </ul>\n\n    <p>Thiếu bất kỳ một trong sáu yếu tố này, AI vẫn có thể hoạt động. Nhưng nó sẽ hoạt động bằng cách đoán mò.</p>\n\n    <h2>HIỂU VỀ BỘ NÃO CỦA AI</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/06-ai-brain.png\" alt=\"Bộ não AI từ bên ngoài: cửa sổ bối cảnh\">\n      <em class=\"caption\">AI không có bộ nhớ dự án theo cách bạn nghĩ. Nó hoạt động trong một cửa sổ bối cảnh hữu hạn.</em>\n    </p>\n\n    <p>Tôi không cần bạn phải nghiên cứu sâu về học sâu (deep learning) để sử dụng AI. Nhưng có một vài sự thật thực tế mà bạn nên ghi nhớ.</p>\n\n    <p><strong>Một: AI không tự đọc toàn bộ mã nguồn trừ khi bạn yêu cầu nó đọc.</strong></p>\n\n    <p>Nếu bạn hỏi:</p>\n\n    <pre><code>tại sao tính năng thanh toán (checkout) bị lỗi?</code></pre>\n\n    <p>AI có thể đưa ra một câu trả lời nghe rất hợp lý, nhưng nếu nó chưa đọc qua các tệp <code>checkout.ts</code>, <code>payment.ts</code>, trình xử lý định tuyến (route handler), cấu hình biến môi trường (env config) và nhật ký lỗi (error logs), thì câu trả lời đó chỉ là một giả thuyết. Các giả thuyết có thể hữu ích, nhưng đừng nhầm lẫn chúng với bằng chứng thực tế.</p>\n\n    <p>Các câu lệnh tốt thường bắt đầu bằng:</p>\n\n    <pre><code>Trước khi đề xuất giải pháp, hãy kiểm tra kỹ các tệp sau:\n- `src/checkout/page.tsx`\n- `src/api/checkout/route.ts`\n- `lib/stripe.ts`</code></pre>\n\n    <p><strong>Hai: AI có xu hướng hoàn thành yêu cầu ngay cả khi yêu cầu đó chưa đầy đủ thông tin.</strong></p>\n\n    <p>Con người có thể yêu cầu làm rõ khi thiếu thông tin. AI cũng có thể hỏi lại, nhưng thông thường nó sẽ chọn cách \"có vẻ hữu ích\" hơn: tự điền vào các chỗ trống. Đây chính là nguồn gốc của rất nhiều lỗi lập trình.</p>\n\n    <p>Bạn nói:</p>\n\n    <pre><code>thêm tính năng xuất dữ liệu (export)</code></pre>\n\n    <p>Nó có thể tự động thêm tính năng xuất tệp CSV. Hoặc PDF. Hoặc đặt nút tải xuống ở sai trang. Hoặc cài đặt thêm một thư viện mới. Hoặc thay đổi mô hình dữ liệu. Không phải vì nó có ý xấu, mà vì bạn chưa định nghĩa rõ chữ \"xuất dữ liệu\" nghĩa là gì.</p>\n\n    <p><strong>Ba: AI học từ câu lệnh hiện tại nhiều hơn là từ ý định trong đầu bạn.</strong></p>\n\n    <p>Bạn có thể đang nghĩ trong đầu: \"đừng thay đổi giao diện người dùng (UI)\". Nhưng nếu câu lệnh không nói ra điều đó, AI sẽ không hiểu. Bạn có thể biết rằng \"người khác đang chỉnh sửa tệp này\". Nhưng nếu câu lệnh không ghi rõ, AI sẽ không thể biết.</p>\n\n    <p>Một dòng ngắn gọn này có thể cứu nguy cho bạn rất nhiều:</p>\n\n    <pre><code>Phạm vi loại trừ (Out of scope):\n- Không thay đổi bố cục giao diện người dùng (UI).\n- Không chạm vào logic thanh toán.\n- Không sửa đổi các tệp bên ngoài thư mục `src/auth`.</code></pre>\n\n    <h2>ĐỪNG ĐỂ AI HỖ TRỢ BẰNG CÁC THƯ VIỆN ẢO</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/03-brain-c.png\" alt=\"Một gói npm không tồn tại\">\n      <em class=\"caption\">AI biết rất nhiều gói thư viện, nhưng nó cũng có thể tự phát minh ra các gói nghe cực kỳ giống thật.</em>\n    </p>\n\n    <p>Một trong những lỗi buồn cười nhất mà tôi từng gặp phải là việc AI gợi ý một gói thư viện nghe cực kỳ hợp lý nhưng thực chất không hề tồn tại. Tên của gói đó tuân theo đúng quy ước của npm, tài liệu README trông như thật và các API có vẻ rất rõ ràng. Tôi chỉ phát hiện ra điều này khi lệnh cài đặt bị lỗi.</p>\n\n    <p>Kể từ đó, tôi rút ra một quy tắc duy nhất:</p>\n\n    <p style=\"text-indent: 0; font-weight: bold; padding-left: 20px; border-left: 3px solid #2f5597; margin: 12pt 0;\">Bất cứ thứ gì do AI tạo ra có tương tác với thế giới bên ngoài — gói thư viện, API, cờ lệnh (CLI flags), giá cả, luật lệ, tài liệu mới — đều phải được xác minh lại.</p>\n\n    <p>Trong lập trình, việc xác minh có thể thực hiện qua:</p>\n\n    <ul>\n      <li>Lệnh <code>npm view &lt;package&gt;</code></li>\n      <li>Đọc tài liệu hướng dẫn chính thức (docs)</li>\n      <li>Chạy các bài kiểm thử (tests)</li>\n      <li>Chạy biên dịch dự án (build)</li>\n      <li>Kiểm tra sự thay đổi mã nguồn (diff)</li>\n      <li>Mở và chạy ứng dụng trên máy cục bộ (localhost)</li>\n      <li>Xem nhật ký hoạt động thực tế (logs)</li>\n    </ul>\n\n    <p>Đừng coi AI là nguồn chân lý duy nhất. AI là một trình tạo giả thuyết và bản nháp vô cùng mạnh mẽ. Nhưng chân lý vẫn nằm ở mã nguồn thực tế, các bài kiểm thử, cửa sổ dòng lệnh (terminal), tài liệu hướng dẫn và sản phẩm đang vận hành.</p>\n\n    <h2>BA VAI TRÒ CỦA BẠN</h2>\n\n    <p>Khi lập trình theo phương pháp vibe coding, tôi thấy mình phải đảm nhận ba vai trò.</p>\n\n    <p><strong>1. Người giao việc (The briefer).</strong></p>\n\n    <p>Bạn là người cung cấp mục tiêu, phạm vi, các ràng buộc và các tài nguyên liên quan. Câu lệnh đầu tiên giống như bản tóm tắt công việc (brief) cho một đồng nghiệp mới bắt đầu tham gia vào dự án.</p>\n\n    <p>Tóm tắt tồi (Bad brief):</p>\n\n    <pre><code>sửa lỗi auth</code></pre>\n\n    <p>Tóm tắt tốt (Good brief):</p>\n\n    <pre><code>Sửa lỗi chuyển hướng auth sau khi đăng nhập.\n\nHiện tại:\n- Đăng nhập thành công.\n- Người dùng vẫn ở trang `/login`.\n\nKết quả mong đợi:\n- Chuyển hướng đến `/dashboard`.\n\nĐọc các tệp:\n- `src/app/login/page.tsx`\n- `src/lib/auth.ts`\n- `src/middleware.ts`\n\nPhạm vi loại trừ:\n- Không thay đổi trang đăng ký (signup).\n- Không thay đổi cấu trúc cơ sở dữ liệu (database schema).\n\nXác minh bằng các bài kiểm thử auth hiện có hoặc tái hiện thủ công.</code></pre>\n\n    <p><strong>2. Người đánh giá (The reviewer).</strong></p>\n\n    <p>AI viết rất nhanh, vì thế bạn cần đọc chậm lại một chút. Bạn không cần phải đọc từng dòng giống như một trình biên dịch (compiler), nhưng bạn cần nắm được:</p>\n\n    <ul>\n      <li>Những tệp nào đã bị thay đổi?</li>\n      <li>Có bất kỳ thứ gì thay đổi ngoài phạm vi yêu cầu không?</li>\n      <li>Có thư viện phụ thuộc (dependencies) mới nào được thêm vào không?</li>\n      <li>Logic cũ nào đã bị xóa bỏ?</li>\n      <li>Đã có bài kiểm thử hoặc xác minh nào được thực hiện chưa?</li>\n    </ul>\n\n    <p>Nếu bạn không đọc kỹ phần thay đổi (diff), bạn đang ký duyệt cho những dòng mã mà chính bạn cũng không hiểu rõ.</p>\n\n    <p><strong>3. Người quyết định điểm dừng.</strong></p>\n\n    <p>AI có khả năng tiếp tục rất tốt. Nó có thể sửa lỗi mãi mãi. Nhưng nhiều phiên làm việc càng kéo dài thì càng đi lệch xa khỏi mục tiêu ban đầu. Khi một tác vụ đã qua 60 đến 80 lượt trao đổi mà vẫn chưa hoàn thành sạch sẽ, vấn đề thường không nằm ở chỗ \"cần thêm một câu lệnh nữa\". Vấn đề nằm ở chỗ bối cảnh đã bị ô nhiễm (dirty context).</p>\n\n    <p>Một điểm dừng hợp lý sẽ là:</p>\n\n    <pre><code>Dừng ở đây. Hãy tóm tắt:\n- Mục tiêu\n- Các tệp đã thay đổi\n- Trạng thái hiện tại\n- Các lỗi còn tồn tại\n- Câu lệnh chính xác tiếp theo cho một phiên làm việc mới tinh</code></pre>\n\n    <p>Thiết lập lại (reset) không phải là thất bại. Thiết lập lại là việc vệ sinh bối cảnh (context hygiene) sạch sẽ.</p>\n\n    <h2>MỘT TƯ DUY THỰC TẾ</h2>\n\n    <p>Tôi không tin vào cả hai thái cực: \"AI sẽ thay thế toàn bộ lập trình viên\" hay \"AI chỉ là tính năng tự động điền từ (autocomplete)\". Cả hai cách nghĩ đó đều quá lười biếng.</p>\n\n    <p>AI thực sự đã thay đổi cách tôi làm việc. Nó giúp tôi xây dựng nhanh hơn, thử nghiệm nhiều hơn và học hỏi nhanh chóng hơn. Nhưng nó cũng khuếch đại những thói quen xấu: sự mơ hồ, xác minh cẩu thả, ưu tiên các giải pháp vá lỗi nhanh chóng hơn là sự hiểu biết đúng đắn.</p>\n\n    <p>Một tư duy thực tế sẽ là:</p>\n\n    <ul>\n      <li>Sử dụng AI để tăng tốc, chứ không phải để trốn tránh việc suy nghĩ.</li>\n      <li>Yêu cầu AI đọc bằng chứng thực tế, thay vì chỉ tự đoán mò.</li>\n      <li>Đưa ra phạm vi công việc rõ ràng, không hỗn độn.</li>\n      <li>Xác minh kết quả bằng cửa sổ dòng lệnh (terminal), bài kiểm thử, trình duyệt và bản diff.</li>\n      <li>Thiết lập lại (reset) khi bối cảnh tích tụ quá dài.</li>\n    </ul>\n\n    <p>Nếu bạn giữ vững tư duy này, vibe coding không làm bạn yếu đi. Nó mang lại cho bạn thêm một tầng đòn bẩy mới.</p>\n\n    <p>Câu hỏi đặt ra trước khi bước sang chương tiếp theo: trong các phiên làm việc gần đây của bạn, bạn đang đóng vai trò là người giao việc, người đánh giá, người quyết định điểm dừng — hay bạn đang phó mặc cho AI nắm giữ cả ba vai trò đó?</p>"
+  },
+  {
+    "number": 3,
+    "title": "CHƯƠNG 3 — CÁCH VIẾT PROMPT MẠNH MẼ",
+    "content": "<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/07-prompt-anatomy.png\" alt=\"7 thành phần của một prompt\">\n      <em class=\"caption\">Một prompt mạnh mẽ không cần những câu chữ hoa mỹ. Nó cần một khung xương đủ vững chắc để AI bám vào.</em>\n    </p>\n\n    <p>Sau khi đọc lại hàng ngàn prompt của chính mình, tôi nhận ra rằng những prompt mạnh mẽ không có bí mật nào cả. Chúng không phải là những câu thần chú ma thuật. Viết tiếng Anh dài dòng không làm cho chúng tốt hơn. Đóng vai (roleplay) phức tạp cũng không làm cho chúng trở nên tuyệt vời.</p>\n\n    <p>Các prompt mạnh mẽ đều chia sẻ chung một khung xương:</p>\n\n    <ol>\n      <li><strong>Role (Vai trò)</strong> — AI đang đóng vai trò gì?</li>\n      <li><strong>Task (Nhiệm vụ)</strong> — Công việc cụ thể nào cần phải hoàn thành?</li>\n      <li><strong>Target (Mục tiêu)</strong> — Tệp, màn hình, mô-đun hoặc sản phẩm nào?</li>\n      <li><strong>Context (Ngữ cảnh)</strong> — Trạng thái hiện tại là gì, và tại sao cần thay đổi?</li>\n      <li><strong>Constraints (Ràng buộc)</strong> — Những gì tuyệt đối không được chạm vào?</li>\n      <li><strong>Output (Kết quả đầu ra)</strong> — Định dạng kết quả bạn muốn nhận lại là gì?</li>\n      <li><strong>Verification (Kiểm chứng)</strong> — Làm thế nào để biết kết quả là chính xác?</li>\n    </ol>\n\n    <p>Không phải mọi prompt đều cần cả 7 phần này. Việc thay đổi một từ trên nút bấm không cần một mô tả dài dòng. Nhưng khi một nhiệm vụ chạm vào mã nguồn thực tế, ảnh hưởng đến nhiều tệp, hoặc hành vi hiển thị với người dùng, việc thiếu một trong các phần trên thường sẽ xuất hiện dưới dạng lỗi sau đó.</p>\n\n    <h2>PROMPT YẾU KHÔNG PHẢI VÌ CHÚNG NGẮN</h2>\n\n    <p>Một prompt ngắn vẫn có thể rất mạnh mẽ:</p>\n\n    <pre><code>Sửa lỗi chính tả \"Singup\" -> \"Signup\" trong `src/app/login/page.tsx`. Không thay đổi bố cục (layout).</code></pre>\n\n    <p>Prompt này ngắn nhưng có đầy đủ: nhiệm vụ (task), mục tiêu (target), và ràng buộc (constraint).</p>\n\n    <p>Một prompt dài dòng vẫn có thể rất yếu:</p>\n\n    <pre><code>Tôi đang xây dựng một ứng dụng kiểu như Notion nhưng đơn giản hơn, có bảng điều khiển (dashboard), thanh bên (sidebar), trình soạn thảo (editor), cài đặt (settings), và có thể là không gian làm việc nhóm sau này. Bạn có thể xem qua phần này được không, cảm giác nó hơi sai sai, tôi muốn nó chuyên nghiệp và gọn gàng hơn.</code></pre>\n\n    <p>Nó có rất nhiều từ ngữ, nhưng không có mục tiêu (target) cụ thể, không có trạng thái hiện tại/mong muốn (current/desired), không có phạm vi và không có kiểm chứng. AI phải tự đoán xem \"phần này\" nghĩa là gì và thế nào là \"chuyên nghiệp\".</p>\n\n    <p>Đừng tự hỏi xem prompt của bạn dài hay ngắn. Hãy tự hỏi xem nó có đủ thông tin để AI hành động chính xác hay không.</p>\n\n    <h2>ROLE (VAI TRÒ): THIẾT LẬP LĂNG KÍNH CHO AI</h2>\n\n    <p>Vai trò không phải để làm cảnh. Nó thay đổi cách AI tiếp cận nhiệm vụ.</p>\n\n    <p>Hãy so sánh:</p>\n\n    <pre><code>Cải thiện API này.</code></pre>\n\n    <p>với:</p>\n\n    <pre><code>Bạn đang đánh giá API này với tư cách là một kỹ sư backend tập trung vào độ tin cậy (reliability). Hãy tìm các trường hợp biên (edge cases) trước, sau đó đưa ra bản vá nhỏ nhất có thể.</code></pre>\n\n    <p>Câu thứ hai không chỉ nói \"làm tốt hơn\". Nó yêu cầu AI nhìn qua lăng kính của độ tin cậy, phân tích trước, vá lỗi sau. Đối với các tác vụ phức tạp, vai trò giúp AI chọn lựa tiêu chí để đưa ra quyết định.</p>\n\n    <p>Vai trò hữu ích nhất khi bạn cần:</p>\n\n    <ul>\n      <li>Đánh giá kiến trúc hệ thống (architecture review).</li>\n      <li>Tìm nguyên nhân gốc rễ của lỗi (root cause debugging).</li>\n      <li>Kiểm tra bảo mật (security audit).</li>\n      <li>Tái cấu trúc mã nguồn (refactoring) nhưng vẫn giữ nguyên hành vi.</li>\n      <li>Thiết kế giao diện (UI) theo một phong cách cụ thể.</li>\n    </ul>\n\n    <p>Vai trò không cần dài dòng. Một dòng là đủ:</p>\n\n    <pre><code>Bạn là một người kiểm duyệt mã nguồn nghiêm khắc (strict code reviewer).</code></pre>\n\n    <p>hoặc:</p>\n\n    <pre><code>Bạn đang đánh giá VÀ VÁ LỖI cho luồng thanh toán (checkout flow) này.</code></pre>\n\n    <h2>TASK (NHIỆM VỤ) VÀ TARGET (MỤC TIÊU): ĐỪNG ĐỂ AI PHẢI ĐOÁN \"CÁI NÀY\"</h2>\n\n    <p>Prompt tệ nhất trong bộ dữ liệu của tôi không phải là một lỗi ngữ pháp. Đó là:</p>\n\n    <pre><code>sửa chúng đi</code></pre>\n\n    <p>\"sửa\" là một hành động. \"chúng\" không đại diện cho cái gì cả.</p>\n\n    <p>AI không biết \"chúng\" là các bài kiểm thử (tests), lỗi (bugs), bố cục (layout), cảnh báo (warnings) hay phản hồi của người dùng. Nếu ngữ cảnh trước đó có nhiều thứ, AI sẽ tự chọn một thứ có vẻ hợp lý. Có thể đúng, có thể sai.</p>\n\n    <p>Một mục tiêu rõ ràng thường là:</p>\n\n    <ul>\n      <li>Tệp/Đường dẫn: <code>src/components/Sidebar.tsx</code></li>\n      <li>Đường dẫn URL (Route): <code>/settings/billing</code></li>\n      <li>Thành phần giao diện (Component): <code>CheckoutSummary</code></li>\n      <li>Bài kiểm thử (Test): <code>auth.redirect.test.ts</code></li>\n      <li>Một khối log/lỗi cụ thể</li>\n      <li>Một ảnh chụp màn hình kèm theo mô tả</li>\n    </ul>\n\n    <p>Một prompt với mục tiêu rõ ràng giúp AI không phải mò mẫm tìm kiếm trong bóng tối trên toàn bộ dự án.</p>\n\n    <h2>CONTEXT (NGỮ CẢNH): TRẠNG THÁI HIỆN TẠI SO VỚI TRẠNG THÁI MONG MUỐN</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/04-anatomy-b.png\" alt=\"Hiện tại so với Mong muốn\">\n      <em class=\"caption\">Hai dòng \"Hiện tại/Mong muốn\" thường giúp bạn tiết kiệm nhiều thời gian hơn một mô tả dài dòng.</em>\n    </p>\n\n    <p>Một trong những cách nhanh nhất để cải thiện prompt là viết hai dòng:</p>\n\n    <pre><code>Hiện tại:\n- Menu trên di động mở ra được, nhưng không thể đóng lại sau khi chọn một liên kết.\n\nMong muốn:\n- Sau khi chọn một liên kết, menu tự động đóng và chuyển trang bình thường.</code></pre>\n\n    <p>Phương pháp \"Hiện tại/Mong muốn\" nghe có vẻ đơn giản, nhưng nó buộc bạn phải làm rõ vấn đề. Đôi khi trong lúc viết hai dòng này, bạn mới nhận ra bản thân mình còn chưa hiểu rõ lỗi đó là gì.</p>\n\n    <p>Nếu bạn chưa biết trạng thái hiện tại, hãy yêu cầu AI khảo sát trước:</p>\n\n    <pre><code>Trước tiên hãy kiểm tra hành vi hiện tại và giải thích những gì đang xảy ra. Đừng vá lỗi vội.</code></pre>\n\n    <p>Đây là một prompt cực kỳ hiệu quả. Nó ngăn chặn thói quen \"sửa trước, hiểu sau\".</p>\n\n    <h2>CONSTRAINTS (RÀNG BUỘC): PHẦN HAY BỊ LÃNG QUÊN NHẤT</h2>\n\n    <p>AI luôn có xu hướng muốn giúp đỡ. Nó thấy mã nguồn xấu gần chỗ có lỗi, nó sẽ sửa. Nó thấy một component có thể tối ưu, nó sẽ tối ưu. Nó thấy một thư viện cũ, nó sẽ nâng cấp. Đôi khi những việc đó đúng về mặt kỹ thuật, nhưng lại sai đối với nhiệm vụ hiện tại.</p>\n\n    <p>Đó là lý do tại sao các prompt tốt nên có phần <code>Nằm ngoài phạm vi (Out of scope)</code>.</p>\n\n    <pre><code>Nằm ngoài phạm vi (Out of scope):\n- Không thay đổi logic tính giá.\n- Không chạm vào cấu trúc cơ sở dữ liệu (database schema).\n- Không tối ưu hóa các component không liên quan.\n- Không thêm thư viện phụ thuộc mới.</code></pre>\n\n    <p>Đây chính là cái phanh. Không có phanh, AI có thể chạy rất nhanh nhưng sai hướng.</p>\n\n    <p>Trong dữ liệu của tôi, các phiên làm việc hiệu quả thường có ngữ cảnh và ràng buộc rõ ràng hơn. Đường dẫn tệp giúp AI bắt đầu, nhưng chính các ràng buộc mới giữ cho nó không làm hỏng những phần khác.</p>\n\n    <h2>OUTPUT (KẾT QUẢ ĐẦU RA): HÃY NÓI RÕ NHỮNG GÌ BẠN MUỐN NHẬN LẠI</h2>\n\n    <p>Kết quả đầu ra không chỉ là \"mã nguồn\". Đôi khi bạn cần một kế hoạch trước. Đôi khi là các phát hiện lỗi. Đôi khi là một bản vá trực tiếp. Hoặc đôi khi chỉ là một danh sách kiểm tra (checklist).</p>\n\n    <p>Ví dụ:</p>\n\n    <pre><code>Kết quả trả về:\n1. Nguyên nhân gốc rễ trong khoảng 5-8 dòng.\n2. Các tệp bạn sẽ thay đổi.\n3. Bản vá (patch).\n4. Kết quả kiểm chứng.</code></pre>\n\n    <p>Đối với các tác vụ đánh giá (review):</p>\n\n    <pre><code>Đưa ra các phát hiện trước, sắp xếp theo mức độ nghiêm trọng, kèm theo đường dẫn tệp/dòng cụ thể. Chỉ vá lỗi sau khi đã liệt kê xong các phát hiện.</code></pre>\n\n    <p>Chỉ định rõ định dạng đầu ra giúp bạn đánh giá dễ dàng hơn. Nếu không, AI sẽ chọn một định dạng ngẫu nhiên: vừa giải thích, vừa code, vừa xin lỗi, vừa gợi ý thêm — tất cả cùng một lúc.</p>\n\n    <h2>VERIFICATION (KIỂM CHỨNG): PHẦN NHỎ NHƯNG ĐẮT GIÁ</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/08-scorecard.png\" alt=\"Đánh giá prompt bằng scorecard\">\n      <em class=\"caption\">Trước khi nhấn Enter, hãy chấm điểm nhanh prompt của bạn. Không cần cầu kỳ, chỉ cần tỉnh táo.</em>\n    </p>\n\n    <p>Chỉ có 15,1% prompt của tôi có yêu cầu kiểm chứng. Đây chính là lỗ hổng lớn nhất.</p>\n\n    <p>Không yêu cầu kiểm chứng đồng nghĩa với việc bạn tin tưởng vào từ \"xong rồi\" của AI. Nhưng trong lập trình, \"xong rồi\" không phải là bằng chứng. Bằng chứng phải là các bài kiểm thử vượt qua, ứng dụng build thành công, lỗi được tái hiện và sửa thành công, giao diện hiển thị đúng trên trình duyệt, hoặc ít nhất là phần thay đổi (diff) nằm đúng trong phạm vi cho phép.</p>\n\n    <p>Prompt yêu cầu kiểm chứng có thể rất đơn giản:</p>\n\n    <pre><code>Sau khi vá lỗi, hãy chạy bài kiểm thử liên quan nếu có. Nếu không có bài kiểm thử, hãy mô tả chi tiết các bước kiểm chứng thủ công.</code></pre>\n\n    <p>Hoặc:</p>\n\n    <pre><code>Hãy kiểm tra trên giao diện máy tính (1280px) và di động (375px).</code></pre>\n\n    <p>Hoặc:</p>\n\n    <pre><code>Đừng tuyên bố đã sửa xong trừ khi bạn đã chạy lại đúng quy trình tái hiện lỗi trước đó.</code></pre>\n\n    <p>Một dòng yêu cầu kiểm chứng sẽ thay đổi thái độ của toàn bộ phiên làm việc. AI sẽ không chỉ \"sửa cho xong chuyện\" — nó phải suy nghĩ về việc chứng minh giải pháp của mình hoạt động.</p>\n\n    <h2>BẢNG ĐIỂM 10 TIÊU CHÍ TRƯỚC KHI GỬI</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/05-score-b.png\" alt=\"8 tiêu chí trên bảng điểm\">\n      <em class=\"caption\">Bảng điểm không phải để đi thi. Nó là cái phanh 20 giây trước khi bạn gửi prompt đi.</em>\n    </p>\n\n    <p>Khung xương 7 thành phần giúp bạn viết prompt. Bảng điểm dưới đây giúp bạn nhanh chóng tự chấm điểm trước khi nhấn Enter. Chúng không khớp hoàn toàn 1-1, nhưng cùng phục vụ một mục tiêu: giảm thiểu sự mơ hồ.</p>\n\n    <p>Trước khi gửi một prompt quan trọng, hãy tự hỏi:</p>\n\n    <ul>\n      <li><strong>Hành động có rõ ràng không?</strong> AI có biết mình cần đánh giá, sửa lỗi, tìm lỗi, tối ưu hay thiết kế không?</li>\n      <li><strong>Mục tiêu có rõ ràng không?</strong> Có tệp/đường dẫn, component, log hay ảnh chụp màn hình cụ thể không?</li>\n      <li><strong>Ngữ cảnh có đủ không?</strong> Đã có trạng thái Hiện tại và Mong muốn chưa?</li>\n      <li><strong>Có ràng buộc không?</strong> Bạn đã nói rõ những gì không được thay đổi chưa?</li>\n      <li><strong>Có bằng chứng thực tế không?</strong> Có lỗi thật, đầu ra thật, hay quy trình tái hiện cụ thể không?</li>\n      <li><strong>Đã chỉ định định dạng đầu ra chưa?</strong> Bạn có yêu cầu danh sách phát hiện, bản vá, hay tóm tắt không?</li>\n      <li><strong>Có yêu cầu kiểm chứng không?</strong> Có cách nào để chứng minh nó hoạt động đúng không?</li>\n      <li><strong>Phạm vi có hợp lý không?</strong> Prompt này có đang ôm đồm ba việc không liên quan cùng lúc không?</li>\n    </ul>\n\n    <p>Nếu prompt đạt từ 8/10 điểm trở lên, hãy gửi. Nếu đạt 5-7 điểm, hãy sửa lại thêm một chút. Nếu dưới 5 điểm, đừng vội gửi. Bạn không tiết kiệm được thời gian bằng cách gửi một prompt mơ hồ. Bạn chỉ đang chuyển chi phí đó sang việc đi sửa những thứ đáng ra không nên chạm vào.</p>\n\n    <h2>MẪU PROMPT MẠNH MẼ</h2>\n\n    <p>Dưới đây là mẫu prompt tôi thường dùng cho các tác vụ quan trọng:</p>\n\n    <pre><code>Bạn là &lt;vai trò&gt; cho &lt;dự án/ngữ cảnh&gt;.\n\nNhiệm vụ (Task):\n&lt;những gì cần làm&gt;\n\nMục tiêu (Target):\n- `&lt;đường_dẫn_tệp_1&gt;` — &lt;lý do liên quan&gt;\n- `&lt;đường_dẫn_tệp_2&gt;` — &lt;lý do liên quan&gt;\n\nHiện tại:\n- &lt;hành vi hiện tại&gt;\n\nMong muốn:\n- &lt;hành vi mong muốn&gt;\n\nNằm ngoài phạm vi (Out of scope):\n- &lt;những gì không được chạm vào&gt;\n- &lt;những gì không cần làm trong tác vụ này&gt;\n\nKết quả trả về (Return):\n1. Chẩn đoán hoặc kế hoạch ngắn gọn.\n2. Bản vá (patch).\n3. Kết quả kiểm chứng.</code></pre>\n\n    <p>Đừng sao chép mẫu này như một thủ tục bắt buộc. Hãy xóa những gì không cần thiết và giữ lại những gì cần. Một prompt tốt không phải là prompt dài nhất. Một prompt tốt là prompt cung cấp đủ thông tin để AI không tự ý đoán mò những phần nguy hiểm.</p>\n\n    <h2>VÍ DỤ TRƯỚC/SAU</h2>\n\n    <p>Trước:</p>\n\n    <pre><code>sửa thanh bên trên di động</code></pre>\n\n    <p>Sau:</p>\n\n    <pre><code>Sửa hành vi đóng thanh bên (sidebar) trên di động.\n\nMục tiêu (Target):\n- `src/components/Sidebar.tsx`\n- `src/components/MobileNav.tsx`\n\nHiện tại:\n- Ở chiều rộng màn hình 375px, thanh bên mở ra chính xác.\n- Sau khi nhấn vào một liên kết điều hướng, trang chuyển hướng nhưng thanh bên vẫn mở.\n\nMong muốn:\n- Thanh bên tự động đóng lại sau khi nhấn liên kết.\n- Hành vi thanh bên trên máy tính (desktop) không thay đổi.\n\nNằm ngoài phạm vi (Out of scope):\n- Không thiết kế lại thanh bên.\n- Không thay đổi cấu trúc định tuyến (routing).\n- Không thêm thư viện phụ thuộc mới.\n\nKiểm chứng (Verify):\n- Kiểm tra ở chiều rộng di động 375px.\n- Xác nhận chiều rộng máy tính 1280px hoạt động bình thường.</code></pre>\n\n    <p>Prompt thứ hai dài hơn, nhưng không phải dài vì lan man. Nó dài hơn vì nó làm rõ các điểm mà AI dễ đoán sai nhất.</p>\n\n    <p>Chương này chỉ có một nhiệm vụ duy nhất: giúp bạn chậm lại 20 giây trước khi nhấn Enter. 20 giây đó luôn rẻ hơn rất nhiều so với 2 giờ đồng hồ đi sửa một bản vá nằm ngoài phạm vi yêu cầu.</p>\n\n    <p>Hãy xem prompt tiếp theo của bạn đang thiếu phần nào: mục tiêu, ngữ cảnh, ràng buộc hay kiểm chứng?</p>"
+  },
+  {
+    "number": 4,
+    "title": "CHƯƠNG 4 — BÀI HỌC RÚT RA TỪ 8.452 PROMPT THỰC TẾ",
+    "content": "<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/09-data-mountain.png\" alt=\"Một ngọn núi của các prompt và một người đang leo lên\">\n      <em class=\"caption\">8.452 prompt là cả một ngọn núi. Mỗi prompt là một bước chân đi lên.</em>\n    </p>\n\n    <p>Một ngày nọ, tôi tự hỏi mình: \"Tôi dùng AI nhiều thế này, nhưng liệu kỹ năng viết prompt của tôi có thực sự tiến bộ hơn không?\"</p>\n\n    <p>Cảm giác thì có vẻ là có. Tôi thấy mình nhanh hơn, tự tin hơn, ít bị tắc hơn. Nhưng cảm giác thường đánh lừa chúng ta. Việc tự đánh giá cảm tính thường không chính xác. Vì vậy, tôi đã xuất toàn bộ lịch sử prompt của mình ra và viết một đoạn mã để phân tích nó.</p>\n\n    <p>Kết quả nhận được khá là đau lòng.</p>\n\n    <p>Không phải kiểu đau lòng theo kiểu \"tôi quá tệ hại\". Mà là kiểu đau lòng khi \"nhìn vào gương vào buổi sáng\": đây là bộ mặt thật về thói quen làm việc của tôi, không hề qua bộ lọc. Một số prompt tôi từng nghĩ là ổn hóa ra lại quá sơ sài. Một số khuôn mẫu tôi lặp đi lặp lại hàng trăm lần mà không hề nhận ra. Một số phiên làm việc tôi nghĩ là hiệu quả, nhưng số lượt phản hồi (turn count) và số lần sửa sai cho thấy tôi chỉ đang đi vòng quanh.</p>\n\n    <p>Dữ liệu trong chương này đến từ <strong>8.452 prompt</strong> trong <strong>590 phiên làm việc</strong>, và phân tích sâu hơn về kết quả dựa trên <strong>1.126 phiên</strong> có đủ lượng tương tác giữa người dùng + trợ lý để chấm điểm. Điểm số kết quả là một phép thử ước lượng (heuristic): số lần sửa lỗi, ngôn từ xin lỗi của AI, và tín hiệu hoàn thành trong tin nhắn cuối cùng. Các công thức có cỡ mẫu nhỏ (n nhỏ) chỉ mang tính định hướng chứ không phải là quy luật vật lý tuyệt đối.</p>\n\n    <p>Nói cách khác: đừng đọc chương này như một bài nghiên cứu thống kê. Hãy đọc nó như một cuốn nhật ký công việc được soi rọi dưới ánh đèn pin.</p>\n\n    <h2>Câu chuyện 1: Hầu hết các prompt của tôi đều quá sơ sài</h2>\n\n    <p>Tôi chấm điểm các prompt theo cấu trúc của chúng: động từ hành động, mục tiêu, ngữ cảnh, ràng buộc, kiểm chứng. Kết quả phân bố rất rõ ràng:</p>\n\n    <ul>\n      <li><strong>Sơ sài (0-4 điểm): 58,6%</strong></li>\n      <li>Tạm ổn (5-7 điểm): 33,4%</li>\n      <li><strong>Mạnh mẽ (8-10 điểm): 8,0%</strong></li>\n    </ul>\n\n    <p>Hơn một nửa số prompt tôi gõ là loại lẽ ra không nên gửi nếu đó là một nhiệm vụ quan trọng.</p>\n\n    <p>Các prompt yếu không phải lúc nào cũng vô dụng. Đôi khi phiên làm việc đã rõ ràng sẵn, tôi chỉ cần gõ \"ok tiếp theo\" và mọi thứ vẫn ổn. Nhưng khi prompt đầu tiên của một nhiệm vụ mới quá sơ sài, AI sẽ bắt đầu bằng cách phỏng đoán. Nếu nó đoán đúng, bạn nghĩ AI thật kỳ diệu. Nếu nó đoán sai, bạn sẽ mất 20 lượt tiếp theo chỉ để sửa sai và định hướng lại.</p>\n\n    <p>Ba phản mẫu (anti-pattern) phổ biến nhất:</p>\n\n    <p><strong>1. Câu bị cắt cụt.</strong></p>\n\n    <pre><code>sửa chúng đi</code></pre>\n\n    <p>hoặc:</p>\n\n    <pre><code>thêm cái này</code></pre>\n\n    <p>Hành động thì có, nhưng mục tiêu thì không. AI không thể biết \"chúng\" hay \"cái này\" là cái gì.</p>\n\n    <p><strong>2. Chỉ gửi ảnh mà không có ngữ cảnh.</strong></p>\n\n    <p>Dán một ảnh chụp màn hình mà không kèm theo lời giải thích nào. AI có thể nhìn thấy hình ảnh, nhưng nó không biết bạn muốn sửa bố cục (layout), nội dung (copy), khoảng cách (spacing), phân cấp trực quan (hierarchy) hay luồng trải nghiệm (flow).</p>\n\n    <p>Một prompt tốt hơn chỉ cần thêm một dòng:</p>\n\n    <pre><code>Trong ảnh chụp màn hình này, vấn đề là nút kêu gọi hành động (CTA) chính trông mờ nhạt hơn nút phụ.\nChỉ sửa lại thứ tự phân cấp trực quan. Không thiết kế lại toàn bộ trang.</code></pre>\n\n    <p><strong>3. Đa mục tiêu nhưng không sắp xếp thứ tự.</strong></p>\n\n    <pre><code>sửa bug xác thực, thêm chế độ tối, cập nhật README, triển khai staging</code></pre>\n\n    <p>Đó là bốn nhiệm vụ khác nhau. AI có thể làm cái dễ trước, bỏ qua cái khó sau, và phiên làm việc sẽ bị lệch khỏi mục tiêu ban đầu. Hãy nhớ: một phiên làm việc, một mục tiêu chính. Nếu có nhiều nhiệm vụ, hãy đánh số và chỉ định rõ thứ tự thực hiện.</p>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/06-data-b.png\" alt=\"Người gõ tức giận, AI đứng bối rối\">\n      <em class=\"caption\">Tràn đầy cảm xúc, trống rỗng thông tin — AI không có điểm tựa nào để bắt đầu.</em>\n    </p>\n\n    <h2>Câu chuyện 2: Mục tiêu giúp AI bắt đầu, ràng buộc giúp AI hoàn thành</h2>\n\n    <p>Khi tôi đối chiếu kết quả thực tế với các phiên làm việc, có một kết quả khiến tôi ngạc nhiên: các phiên thất bại không hề thiếu mục tiêu. Thậm chí có những phiên ghi rõ tệp tin/đường dẫn, kèm theo cả bằng chứng lỗi. Ban đầu tôi nghĩ đoạn mã phân tích của mình bị sai. Nhưng sau khi đọc lại các lượt chat, tôi thấy nó hoàn toàn hợp lý.</p>\n\n    <p>Mục tiêu và bằng chứng chỉ là chiếc vé vào cửa. Không có chúng, AI không thể bắt đầu. Nhưng chỉ có chúng thì không đảm bảo một kết quả đầu ra sạch sẽ.</p>\n\n    <p>Ví dụ:</p>\n\n    <pre><code>Sửa lỗi trong `src/api/billing/route.ts`.\nĐây là stack trace lỗi: ...</code></pre>\n\n    <p>Prompt này chỉ cho AI biết bắt đầu từ đâu. Nhưng nó không nói:</p>\n\n    <ul>\n      <li>Không được thay đổi logic tính giá.</li>\n      <li>Không được thay đổi schema cơ sở dữ liệu.</li>\n      <li>Hành vi mong muốn cụ thể là gì.</li>\n      <li>Chạy bài kiểm thử (test) nào để xác minh.</li>\n    </ul>\n\n    <p>AI có thể sửa được lỗi đó bằng cách thay đổi một phần logic không nên đụng tới. Lỗi thì hết, nhưng sản phẩm thì hỏng.</p>\n\n    <p>Trong các phiên làm việc thành công, hai yếu tố thường xuất hiện rõ ràng hơn nhiều: <strong>ngữ cảnh</strong> và <strong>ràng buộc</strong>. Ngữ cảnh cho AI biết nó đang đứng ở đâu. Ràng buộc vạch ra ranh giới giới hạn.</p>\n\n    <p>Một prompt tốt không chỉ đơn giản là:</p>\n\n    <pre><code>Sửa bug thanh toán trong `route.ts`.</code></pre>\n\n    <p>Mà nó nói:</p>\n\n    <pre><code>Trạng thái hiện tại:\n- Phiên thanh toán Stripe đã được tạo.\n- Người dùng bị chuyển hướng đến URL thành công ngay cả khi giỏ hàng trống.\n\nHành vi mong muốn:\n- Giỏ hàng trống phải trả về lỗi 400 và không tạo phiên Stripe.\n\nNgoài phạm vi (Ràng buộc):\n- Không thay đổi logic tính toán giá cả.\n- Không đụng vào phần xử lý webhook.\n- Không thay đổi cấu trúc database.</code></pre>\n\n    <p>Đây chính là sự khác biệt giữa \"biết tệp tin cần sửa\" và \"hiểu rõ công việc cần làm\".</p>\n\n    <h2>Câu chuyện 3: Prompt đầu tiên của phiên cần dài hơn các prompt giữa phiên</h2>\n\n    <p>Tôi từng hơi bối rối trước hai con số có vẻ mâu thuẫn nhau.</p>\n\n    <p>Trong phân tích cấu trúc prompt, các prompt mạnh mẽ thường nằm trong khoảng 35-85 từ. Nhưng trong phân tích kết quả của prompt đầu tiên của phiên làm việc, độ dài lý tưởng lại dài hơn nhiều: khoảng 1.600 - 3.000 ký tự.</p>\n\n    <p>Thực ra, hai con số này đang nói về hai loại prompt khác nhau.</p>\n\n    <p><strong>Prompt mở đầu phiên</strong> có nhiệm vụ thiết lập sân chơi. Bạn cần định hình vai trò, nhiệm vụ, các tệp liên quan, trạng thái hiện tại/mong muốn, phạm vi và cách thức xác minh. Vì thế, nó bắt buộc phải dài.</p>\n\n    <p><strong>Các prompt giữa phiên</strong> thường chỉ cần điều chỉnh hướng đi. Khi ngữ cảnh đã được thiết lập rõ ràng, một prompt ngắn khoảng 50 từ là đủ:</p>\n\n    <pre><code>Giữ nguyên phần sửa lỗi đó, nhưng khôi phục lại (revert) những thay đổi không liên quan trong tệp `PricingCard.tsx`.\nSau đó chạy lại quy trình tái hiện lỗi thanh toán như trên.</code></pre>\n\n    <p>Vấn đề là nhiều người làm điều ngược lại: prompt đầu tiên mở đầu chỉ có 20 từ, nhưng các prompt giữa phiên lại dài tới 600 từ vì họ đang phải cuống cuồng đi dập lửa.</p>\n\n    <p>Quy tắc tôi áp dụng:</p>\n\n    <ul>\n      <li>Prompt đầu tiên cho một nhiệm vụ mới: Hãy viết thật cẩn thận.</li>\n      <li>Prompt tiếp nối: Hãy viết ngắn gọn, chỉ nêu rõ phần thay đổi (delta).</li>\n      <li>Nếu một prompt tiếp nối bắt đầu dài như một bài văn xuôi, có lẽ đã đến lúc bạn cần reset lại phiên làm việc.</li>\n    </ul>\n\n    <h2>Câu chuyện 4: Một vài công thức prompt luôn chiến thắng rõ rệt</h2>\n\n    <p>Trong số 1.126 phiên làm việc có đủ dữ liệu, có một vài khuôn mẫu nổi bật hẳn lên.</p>\n\n    <p>Khung cấu trúc <strong>Reviewer/Patcher (Người đánh giá / Người vá lỗi)</strong> mang lại tín hiệu rất mạnh mẽ, ngay cả với cỡ mẫu nhỏ:</p>\n\n    <pre><code>Bạn đang đóng vai trò đánh giá VÀ VÁ LỖI &lt;tài liệu/đoạn mã&gt; cho dự án &lt;tên_dự_án&gt;.\nĐọc kế hoạch triển khai từ file `&lt;đường_dẫn&gt;`.\n\nTập trung vào:\n1. Các khoảng trống kiến trúc hệ thống (architectural gaps)\n2. Các lỗi tiềm ẩn (hidden bugs)\n3. Các trường hợp biên (edge cases)\n\nNgoài phạm vi:\n- &lt;những_thứ_không_cần_làm&gt;\n\nHãy trả về kết quả đánh giá trước, sau đó là bản vá, cuối cùng là các bước kiểm chứng.</code></pre>\n\n    <p>Khung cấu trúc này thành công vì nó bắt buộc AI đi theo đúng trình tự: đánh giá trước, vá lỗi sau. AI sẽ không vội vàng lao vào sửa code ngay. Nó sẽ đọc, phân tích, đánh giá, rồi mới tiến hành thay đổi.</p>\n\n    <p>Khối <strong>Ngoài phạm vi (Out of scope)</strong> cũng là một phần cực kỳ đáng giá để thêm vào. Nó rất ngắn nhưng mang lại hiệu quả cực kỳ lớn:</p>\n\n    <pre><code>Ngoài phạm vi:\n- Không thiết kế lại giao diện người dùng (UI).\n- Không thay đổi logic tính hóa đơn (billing).\n- Không thêm các thư viện phụ thuộc (dependencies) mới.</code></pre>\n\n    <p>Các thiết lập vai trò (Role frames) như <code>Bạn là một người đánh giá mã nguồn nghiêm khắc</code> hoặc <code>Bạn là một kỹ sư frontend cấp cao tập trung vào khả năng tiếp cận (accessibility)</code> cũng giúp AI lựa chọn đúng tiêu chí và bộ lọc để làm việc.</p>\n\n    <p>Điểm chung của những công thức này là: chúng thiết lập khung nhận thức cho AI trước khi đưa ra yêu cầu. Trước khi AI bắt đầu, bạn đã nói rõ nó đang ở đâu trong dự án, cần nhìn nhận vấn đề qua lăng kính nào và không được vượt qua những ranh giới nào.</p>\n\n    <h2>Câu chuyện 5: 100 lượt chat là một bức tường giới hạn thực sự</h2>\n\n    <p>Trong dữ liệu của tôi, không có một phiên làm việc nào vượt quá 100 lượt tương tác mà đạt được kết quả sạch sẽ. Con số này là không.</p>\n\n    <p>Điều này không có nghĩa là lượt thứ 101 chắc chắn sẽ làm hỏng mọi thứ. Nhưng nó chỉ ra một thực tế: khi phiên làm việc quá dài, các lỗi sai sẽ bắt đầu tích tụ và nhân lên. Bộ nhớ ngữ cảnh (context) bị đầy. Mục tiêu ban đầu bị loãng đi. AI sẽ nhớ phần này, quên phần kia và nhầm lẫn những phần còn lại.</p>\n\n    <p>Tôi có một quy tắc: <strong>Khi phiên làm việc chạm mốc 70-80 lượt chat mà nhiệm vụ vẫn chưa hoàn thành, hãy chuẩn bị bàn giao (handoff).</strong></p>\n\n    <p>Prompt bàn giao:</p>\n\n    <pre><code>Dừng vá lỗi.\nHãy tóm tắt để chuẩn bị cho một phiên làm việc mới:\n- Mục tiêu ban đầu\n- Trạng thái hiện tại\n- Các tệp đã thay đổi\n- Những gì đã hoạt động tốt\n- Những gì vẫn còn lỗi\n- Các lệnh/bài test đã chạy\n- Gợi ý prompt tiếp theo cho phiên mới</code></pre>\n\n    <p>Sau đó, hãy mở một phiên chat hoàn toàn mới với bản tóm tắt đó. Đừng cố bám lấy ngữ cảnh cũ. Ngữ cảnh bị lẫn nhiều rác không phải là một tài sản.</p>\n\n    <h2>Đường cong kỹ năng không đi theo đường thẳng</h2>\n\n    <p>Có một điều giúp tôi bớt tự trách bản thân hơn: kỹ năng viết prompt không tăng trưởng theo đường thẳng tuyến tính. Có những tháng tỷ lệ thành công của tôi tăng vọt. Nhưng có những tháng nó giảm thảm hại vì tôi đang thử nghiệm công cụ mới, làm việc với dự án phức tạp hơn hoặc đặt ra phạm vi tham vọng vượt quá khả năng kiểm soát của bản thân.</p>\n\n    <p>Điều này hoàn toàn bình thường. Khi bạn nhận những thử thách khó hơn, các prompt kiểu cũ không còn đủ sức gánh vác nữa. Cảm giác \"mình đang kém đi\" đôi khi chỉ có nghĩa là bạn đang chơi ở một cấp độ cao hơn.</p>\n\n    <p>Cách tốt nhất để cải thiện không phải là đi đọc thêm 100 bài hướng dẫn khác. Cách nhanh nhất là tự đọc lại 50 prompt gần nhất của chính mình.</p>\n\n    <p>Bạn sẽ nhận ra ngay:</p>\n\n    <ul>\n      <li>Mình liên tục quên yêu cầu xác minh.</li>\n      <li>Mình liên tục quên đưa phần 'ngoài phạm vi' (out of scope).</li>\n      <li>Mình liên tục mở ra nhiệm vụ mới trong phiên làm việc cũ.</li>\n      <li>Mình liên tục dán ảnh màn hình mà không giải thích gì thêm.</li>\n      <li>Mình liên tục để AI sửa code trước khi thực sự tìm ra nguyên nhân gốc rễ (root cause).</li>\n    </ul>\n\n    <p>Dữ liệu cá nhân là một người thầy rất khó tính và gây khó chịu, nhưng lại vô cùng công bằng.</p>\n\n    <h2>Bài tập 30 phút tự kiểm tra</h2>\n\n    <p>Bạn không cần phải viết hẳn một kịch bản phân tích như tôi đã làm. Chỉ cần bài tập nhỏ này là đủ:</p>\n\n    <ol>\n      <li>Mở công cụ AI bạn đang dùng hằng ngày.</li>\n      <li>Sao chép 50 prompt gần nhất của bạn vào một tệp văn bản.</li>\n      <li>Đánh dấu xem những prompt nào chỉ rõ mục tiêu (target) rõ ràng.</li>\n      <li>Đánh dấu xem những prompt nào có mô tả ngữ cảnh hiện tại/mong muốn.</li>\n      <li>Đánh dấu xem những prompt nào có ràng buộc (constraints).</li>\n      <li>Đánh dấu xem những prompt nào có phần xác minh (verification).</li>\n    </ol>\n\n    <p>Đừng sửa bất cứ thứ gì trong lúc đọc. Chỉ nhìn nhận thôi.</p>\n\n    <p>Nếu bạn cảm thấy hơi ngượng ngùng hoặc xấu hổ một chút, thì tốt rồi. Tôi cũng từng cảm thấy thế. Sự ngượng ngùng nhẹ đó là dấu hiệu cho thấy bạn vừa đối diện với thói quen thực sự của mình.</p>\n\n    <p>Ba con số cần nhớ sau chương này:</p>\n\n    <ul>\n      <li><strong>58,6%</strong> số prompt của tôi đã quá sơ sài.</li>\n      <li>Chỉ <strong>15,1%</strong> số prompt có phần yêu cầu xác minh.</li>\n      <li><strong>100+ lượt chat</strong> hầu như luôn là tín hiệu bắt buộc phải reset.</li>\n    </ul>\n\n    <p>Bạn không cần những prompt hoàn hảo. Bạn chỉ cần viết tốt hơn một chút so với prompt trước đó của chính mình, và kiên trì lặp lại điều đó đủ lâu.</p>"
+  },
+  {
+    "number": 5,
+    "title": "CHƯƠNG 5 — VÒNG LẶP BUILD - TEST - FIX",
+    "content": "<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/10-build-loop.png\" alt=\"Vòng lặp build-test-fix\">\n      <em class=\"caption\">Vibe coding không phải là việc viết một câu lệnh rồi xong. Đó là một vòng lặp: dựng, thử, và sửa (build, test, fix).</em>\n    </p>\n\n    <p>Một trong những hiểu lầm lớn nhất của người mới bắt đầu là nghĩ rằng vibe coding diễn ra trong một câu lệnh duy nhất.</p>\n\n    <p>Bạn gõ. AI lập trình. Ứng dụng chạy. Xong.</p>\n\n    <p>Đôi khi điều đó là thật. Nhưng với các sản phẩm thực tế, quy trình thường khác biệt:</p>\n\n    <ol>\n      <li>Xây dựng một lát cắt nhỏ (Build).</li>\n      <li>Thử nghiệm dựa trên bằng chứng (Test).</li>\n      <li>Sửa lỗi dựa trên bằng chứng (Fix).</li>\n      <li>Xác minh lại bằng chính phương pháp tái hiện lỗi đó (Verify).</li>\n      <li>Lưu lại (Commit) hoặc làm sạch bối cảnh (Reset context).</li>\n    </ol>\n\n    <p>Vòng lặp này nghe có vẻ đơn giản, nhưng nó là ranh giới giữa việc sử dụng AI như một người đang xây dựng sản phẩm thực sự và việc sử dụng AI như một chiếc máy đánh bạc (chờ may rủi).</p>\n\n    <p>Nếu bạn chỉ xây dựng mà không thử nghiệm, bạn sẽ nhận được một bản demo mong manh dễ vỡ.</p>\n\n    <p>Nếu bạn chỉ thử nghiệm mà không biết cách sửa lỗi, bạn sẽ bị bế tắc.</p>\n\n    <p>Nếu bạn sửa lỗi dựa trên cảm xúc, bạn sẽ tạo ra những lỗi mới.</p>\n\n    <h2>XÂY DỰNG NHỎ HƠN BẠN NGHĨ</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/07-loop-b.png\" alt=\"Ba chiếc hộp đại diện cho Build Test Fix nối nhau thành vòng tròn\">\n      <em class=\"caption\">Đừng cố gắng xây dựng toàn bộ sản phẩm trong một vòng lặp duy nhất. Mỗi vòng lặp nên có một lát cắt rõ ràng.</em>\n    </p>\n\n    <p>AI giúp chúng ta dễ dàng trở nên tham lam. Một câu lệnh duy nhất có thể tạo ra rất nhiều tệp tin, vì vậy bạn muốn nhồi nhét mọi thứ vào:</p>\n\n    <pre><code>Xây dựng một trang dashboard hoàn chỉnh với tính năng xác thực, phân tích số liệu, cài đặt, thanh toán, chế độ tối và cấu hình triển khai.</code></pre>\n\n    <p>Câu lệnh này có vẻ hiệu quả, nhưng nó chứa đựng quá nhiều rủi ro. Nếu có thứ gì đó bị hỏng, bạn sẽ không biết lỗi nằm ở phần xác thực, biểu đồ, API, CSS, biến môi trường hay cấu hình triển khai.</p>\n\n    <p>Một lượt xây dựng tốt nên nhỏ hơn thế:</p>\n\n    <pre><code>Xây dựng lát cắt dọc (vertical slice) đầu tiên cho trang dashboard.\n\nPhạm vi:\n- Chỉ làm tuyến đường (route) `/dashboard`.\n- Hiển thị tên người dùng hiện tại từ phiên đăng nhập (session) có sẵn.\n- Hiển thị 3 thẻ số liệu (metric cards) giữ chỗ với dữ liệu tĩnh.\n\nNgoài phạm vi (Out of scope):\n- Chưa vẽ biểu đồ.\n- Không có phần thanh toán.\n- Không có trang cài đặt.\n- Không cài thêm thư viện phụ thuộc mới.\n\nXác minh:\n- Dự án biên dịch (build) thành công.\n- Đường dẫn `/dashboard` hiển thị đúng cho người dùng đã đăng nhập.</code></pre>\n\n    <p>Một lát cắt dọc (vertical slice) nghĩa là một lát cắt mỏng nhưng hoạt động được từ đầu đến cuối (end-to-end). Nó chưa hoàn chỉnh, nhưng nó là thật. Bạn có một đường dẫn, một chút dữ liệu thật hoặc giả, giao diện cơ bản và một cách thức xác minh.</p>\n\n    <p>Vibe coding hiệu quả không phải là \"AI tạo ra thật nhiều mã\". Vibe coding hiệu quả là \"Tôi luôn biết vòng lặp hiện tại đang chứng minh điều gì\".</p>\n\n    <h2>THỬ NGHIỆM KHÔNG CHỈ LÀ VIẾT UNIT TEST</h2>\n\n    <p>Nhiều người nghe đến từ \"kiểm thử\" hay \"test\" liền nghĩ ngay đến việc phải viết một bộ unit test bài bản. Nếu dự án có sẵn test suite thì quá tốt. Nhưng nếu bạn đang tự xây dựng sản phẩm đầu tay, việc thử nghiệm hoàn toàn có thể bắt đầu bằng một danh sách kiểm tra thủ công (manual checklist).</p>\n\n    <p>Ví dụ, với tính năng đăng nhập:</p>\n\n    <pre><code>Xác minh thủ công:\n1. Mở `/login`.\n2. Nhập tài khoản hợp lệ.\n3. Nhấn gửi.\n4. Mong đợi chuyển hướng đến `/dashboard`.\n5. Tải lại trang `/dashboard`.\n6. Mong đợi phiên đăng nhập (session) vẫn hợp lệ.</code></pre>\n\n    <p>Câu lệnh gửi AI:</p>\n\n    <pre><code>Sau khi vá lỗi, hãy xác minh dựa trên chính xác danh sách kiểm tra này.\nNếu không thể tự chạy trình duyệt, hãy cho tôi biết tôi cần chạy thủ công những bước nào.</code></pre>\n\n    <p>Điểm quan trọng ở đây là sự \"chính xác\". Đừng để AI xác minh bằng những câu nói mơ hồ kiểu:</p>\n\n    <pre><code>Trông ổn rồi.</code></pre>\n\n    <p>\"Trông ổn rồi\" không phải là bằng chứng.</p>\n\n    <p>Bằng chứng phải là:</p>\n\n    <ul>\n      <li>Câu lệnh đã được chạy.</li>\n      <li>Kết quả đầu ra (output) hiển thị trên màn hình.</li>\n      <li>Bài kiểm thử nào đã đạt (pass) / trượt (fail).</li>\n      <li>Ảnh chụp màn hình ở kích thước hiển thị nào.</li>\n      <li>Cách thức tái hiện lỗi nào vừa được thử lại.</li>\n    </ul>\n\n    <p>Bằng chứng bạn cung cấp càng rõ ràng, AI sửa lỗi càng chính xác.</p>\n\n    <h2>KHI AI LÀM SAI</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/11-correction.png\" alt=\"Cung cấp bằng chứng cho AI sửa lỗi\">\n      <em class=\"caption\">Một lượt sửa sai tốt không phải là mắng mỏ AI. Một lượt sửa sai tốt là cung cấp thêm bằng chứng mới.</em>\n    </p>\n\n    <p>Việc AI làm sai là chuyện hết sức bình thường. Vấn đề không nằm ở chỗ nó sai, mà nằm ở cách bạn sửa cho nó.</p>\n\n    <p>Sửa sai kiểu hời hợt:</p>\n\n    <pre><code>Chỗ đó chưa đúng đâu.</code></pre>\n\n    <p>AI sẽ hỏi lại hoặc tiếp tục đoán mò. Thông thường nó sẽ xin lỗi và sửa theo một hướng hoàn toàn khác, nhưng vẫn sai.</p>\n\n    <p>Sửa sai kiểu hiệu quả:</p>\n\n    <pre><code>Chỗ này vẫn chưa được sửa xong.\n\nHiện tượng thực tế sau khi bạn vá lỗi:\n- Ở màn hình 375px, thanh bên (sidebar) vẫn mở sau khi nhấn vào \"Cài đặt\".\n- Cửa sổ console không có lỗi.\n- Đường dẫn đã chuyển sang `/settings`.\n\nKết quả mong đợi:\n- Thanh bên tự đóng lại sau khi chuyển hướng đường dẫn.\n\nVui lòng kiểm tra lý do tại sao hàm `onNavigate` không được gọi đối với các liên kết trên thiết bị di động.\nKhông thiết kế lại toàn bộ thanh bên.</code></pre>\n\n    <p>Bạn không cần phải quá lịch sự, nhưng bạn phải cụ thể. Sửa sai không phải là nơi để giải tỏa sự ức chế. Đó là nơi để bổ sung thêm bằng chứng thực tế.</p>\n\n    <h2>MẪU CÂU LỆNH SỬA SAI</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/08-fix-b.png\" alt=\"Hai khung prompt, một trống một đầy ắp bằng chứng\">\n      <em class=\"caption\">Càng nhiều bằng chứng trong câu lệnh sửa lỗi, AI càng ít phải đoán mò.</em>\n    </p>\n\n    <p>Mẫu câu lệnh tôi thường dùng:</p>\n\n    <pre><code>Bản vá trước đó vẫn chưa giải quyết được vấn đề.\n\nHiện tượng thực tế:\n- &lt;hành vi thực tế xảy ra sau khi vá lỗi&gt;\n\nKết quả mong đợi:\n- &lt;hành vi đúng mong muốn&gt;\n\nBằng chứng:\n- &lt;nhật ký log, ảnh chụp màn hình, kết quả dòng lệnh terminal, cách thức tái hiện&gt;\n\nThay đổi đã thực hiện:\n- &lt;nếu bạn biết bản vá trước đó đã thay đổi những gì&gt;\n\nYêu cầu:\n1. Giải thích lý do tại sao bản vá trước chưa giải quyết được vấn đề.\n2. Đưa ra bản vá nhỏ nhất có thể.\n3. Chạy lại chính quy trình tái hiện lỗi đó.\n\nNgoài phạm vi (Out of scope):\n- &lt;những phần tuyệt đối không được động vào&gt;</code></pre>\n\n    <p>Hai dòng mạnh mẽ nhất trong mẫu này là:</p>\n\n    <pre><code>Giải thích lý do tại sao bản vá trước chưa giải quyết được vấn đề.\nChạy lại chính quy trình tái hiện lỗi đó.</code></pre>\n\n    <p>Dòng đầu tiên buộc AI phải học từ chính sai lầm của nó ngay trong phiên làm việc. Dòng thứ hai buộc nó không được thay đổi cách kiểm thử giữa chừng.</p>\n\n    <h2>DEBUG DỰA TRÊN BẰNG CHỨNG</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/12-detective.png\" alt=\"Thám tử với kính lúp\">\n      <em class=\"caption\">Lỗi không phải là kẻ thù. Lỗi là thông tin.</em>\n    </p>\n\n    <p>Khi xuất hiện lỗi, người mới bắt đầu thường hỏi:</p>\n\n    <pre><code>tại sao nó không chạy?</code></pre>\n\n    <p>Một vibe coder lão luyện sẽ hỏi:</p>\n\n    <pre><code>tại sao nó lại hoạt động theo cách đó?</code></pre>\n\n    <p>Hai câu hỏi này khác nhau về thái độ. Câu thứ nhất mang tính cảm xúc. Câu thứ hai mang tính điều tra.</p>\n\n    <p>Debug theo cảm xúc thường tạo ra những câu lệnh như:</p>\n\n    <pre><code>Sửa lỗi này nhanh lên.</code></pre>\n\n    <p>Debug dựa trên bằng chứng sẽ tạo ra những câu lệnh như:</p>\n\n    <pre><code>Debug lỗi tạo phiên thanh toán (checkout session) bị thất bại.\n\nCách tái hiện:\n1. Thêm một sản phẩm vào giỏ hàng.\n2. Nhấn \"Thanh toán\".\n3. Quan sát thấy phản hồi lỗi 500 từ đường dẫn `/api/checkout`.\n\nHiện tượng thực tế:\n&lt;dán chính xác log của máy chủ tại đây&gt;\n\nKết quả mong đợi:\n- API trả về đường dẫn thanh toán.\n\nYêu cầu:\n1. Hãy kiểm tra route handler và file hỗ trợ Stripe (Stripe helper) trước khi sửa.\n2. Giải thích nguyên nhân gốc rễ trong khoảng 5-10 dòng.\n3. Đưa ra bản vá nhỏ nhất có thể.\n4. Chạy lại chính quy trình tái hiện lỗi đó.</code></pre>\n\n    <p>Một lỗi lập trình không phải là sự xúc phạm đối với bạn. Nó là kết quả đầu ra của hệ thống. Bạn càng tôn trọng kết quả thực tế này, AI càng có nhiều cơ hội sửa nó đúng cách.</p>\n\n    <h2>BỐN NGĂN CỦA MỘT CÂU LỆNH DEBUG</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/09-debug-b.png\" alt=\"Bốn góc cấu thành câu lệnh debug\">\n      <em class=\"caption\">Tái hiện, Hiện tượng thực tế, Kết quả mong đợi, Ràng buộc — thiếu một ngăn, AI sẽ phải tự đoán mò.</em>\n    </p>\n\n    <p>Một câu lệnh debug mạnh mẽ cần có bốn ngăn rõ ràng:</p>\n\n    <p><strong>1. Quy trình tái hiện (Reproduction)</strong></p>\n\n    <p>Các bước cụ thể để tạo ra lỗi. Nếu không có quy trình tái hiện, AI sẽ không biết phải kiểm tra dựa trên cơ sở nào.</p>\n\n    <pre><code>Tái hiện:\n1. Mở trang `/settings/billing`.\n2. Nhấp vào \"Cập nhật thẻ\".\n3. Gửi biểu mẫu trống.</code></pre>\n\n    <p><strong>2. Hiện tượng thực tế (Observed)</strong></p>\n\n    <p>Những gì thực sự xảy ra. Có thể là log, stack trace (dấu vết ngăn xếp), ảnh chụp màn hình, phản hồi từ mạng. Đừng tự diễn đạt lại quá nhiều theo ý mình.</p>\n\n    <pre><code>Hiện tượng:\n- Hộp thoại (modal) tự đóng lại.\n- Không hiển thị thông báo lỗi xác thực biểu mẫu.\n- Console báo lỗi: `Cannot read properties of undefined (reading 'id')`</code></pre>\n\n    <p><strong>3. Kết quả mong đợi (Expected)</strong></p>\n\n    <p>Những gì đáng lẽ phải xảy ra.</p>\n\n    <pre><code>Kết quả mong đợi:\n- Hộp thoại vẫn mở.\n- Thông báo lỗi hiển thị ngay dưới ô nhập số thẻ.\n- Không có yêu cầu mạng nào được gửi đi.</code></pre>\n\n    <p><strong>4. Các ràng buộc (Constraints)</strong></p>\n\n    <p>Giới hạn cho bản vá lỗi.</p>\n\n    <pre><code>Ràng buộc:\n- Không thay đổi file cấu hình Stripe helper.\n- Không thiết kế lại hộp thoại.\n- Giữ nguyên thư viện quản lý biểu mẫu hiện tại.</code></pre>\n\n    <p>Nếu bạn chỉ dán một đống stack trace, AI có thể chỉ sửa phần ngọn (triệu chứng). Nếu bạn thêm vào kết quả mong đợi và các ràng buộc, nó sẽ có cơ hội giải quyết tận gốc nguyên nhân trong phạm vi cho phép.</p>\n\n    <h2>ĐỪNG THAY ĐỔI CÁCH KIỂM THỬ GIỮA CHỪNG</h2>\n\n    <p>Một lỗi mà tôi từng mắc phải rất nhiều lần: mỗi khi AI sửa xong một thứ, tôi lại đi kiểm tra theo một cách hoàn toàn khác. Lúc đầu, lỗi nằm ở menu trên thiết bị di động. Sau khi AI vá xong, tôi lại nhấp vào menu thả xuống của phiên bản máy tính. Thấy một lỗi khác, tôi bảo AI sửa tiếp trong cùng một luồng trò chuyện đó. Chỉ sau vài lượt chat, phiên làm việc không còn giữ được mục tiêu ban đầu nữa.</p>\n\n    <p>Quy tắc:</p>\n\n    <p><strong>Mỗi vòng lặp sửa lỗi phải chạy lại chính xác quy trình tái hiện lỗi ban đầu trước.</strong></p>\n\n    <p>Nếu quy trình tái hiện cũ đã hoạt động trơn tru (pass), bạn mới được phép bắt đầu sửa một lỗi mới. Đừng bao giờ trộn lẫn lỗi mới vào vòng lặp cũ.</p>\n\n    <p>Câu lệnh gửi AI:</p>\n\n    <pre><code>Trước khi làm bất kỳ việc gì khác, hãy chạy lại quy trình tái hiện lỗi ban đầu:\n1. ...\n2. ...\n3. ...\n\nCho tôi biết kết quả đạt hay trượt.\nChưa điều tra các vấn đề mới phát sinh khác.</code></pre>\n\n    <p>Đây là cách bạn giữ cho một phiên làm việc luôn sạch sẽ.</p>\n\n    <h2>KHI NÀO NÊN BẢO AI LẬP KẾ HOẠCH TRƯỚC?</h2>\n\n    <p>Không phải nhiệm vụ nào cũng cần lập kế hoạch trước. Nhưng nếu công việc liên quan đến nhiều tệp tin, di chuyển dữ liệu (migration), xác thực (auth), thanh toán, triển khai hoặc tái cấu trúc lớn (refactor), hãy yêu cầu AI lên kế hoạch trước:</p>\n\n    <pre><code>Chưa tiến hành vá lỗi ngay.\nTrước tiên hãy kiểm tra các tệp liên quan và trả về:\n1. Giả thuyết về nguyên nhân gốc rễ.\n2. Các tệp cần thay đổi.\n3. Rủi ro tiềm ẩn.\n4. Kế hoạch xác minh.</code></pre>\n\n    <p>Lập kế hoạch trước giúp bạn phát hiện ra sai sót trước khi mã nguồn bị thay đổi. Nếu kế hoạch ban đầu đã sai, bản vá chắc chắn sẽ hỏng.</p>\n\n    <p>Đối với các tác vụ nhỏ, việc vá lỗi trực tiếp là hoàn toàn bình thường:</p>\n\n    <pre><code>Sửa lỗi chính tả trong SignupButton.tsx. Không cần lập kế hoạch.</code></pre>\n\n    <p>Điểm mấu chốt là <strong>bạn</strong> là người lựa chọn chế độ làm việc, chứ không phải AI.</p>\n\n    <h2>MỖI LẦN COMMIT LÀ MỘT ĐIỂM DỪNG NGHỈ</h2>\n\n    <p>Một vòng lặp build-test-fix sạch sẽ nên kết thúc tại một điểm dừng nghỉ:</p>\n\n    <ul>\n      <li>Phần thay đổi (diff) nằm đúng trong phạm vi.</li>\n      <li>Kiểm thử hoặc xác minh thủ công đã thành công.</li>\n      <li>Không có tệp thừa thãi hoặc đi lạc hướng.</li>\n      <li>Bạn hiểu rõ những gì đã thay đổi.</li>\n      <li>Sẵn sàng để lưu lại (commit).</li>\n    </ul>\n\n    <p>Nếu chưa đạt được trạng thái đó, đừng vội vàng mở một nhiệm vụ mới. Việc đè thêm nhiệm vụ mới lên một phần mã nguồn chưa hoàn thiện (dirty diff) là cách nhanh nhất khiến phiên làm việc của bạn đi vào ngõ cụt.</p>\n\n    <p>Câu lệnh kết thúc vòng lặp:</p>\n\n    <pre><code>Tóm tắt thay đổi này để chuẩn bị commit:\n- Mục tiêu\n- Các tệp đã thay đổi\n- Hành vi đã thay đổi\n- Xác minh đã chạy\n- Rủi ro còn tồn tại nếu có</code></pre>\n\n    <p>Bản tóm tắt này vừa giúp bạn viết thông điệp commit chất lượng hơn, vừa làm tài liệu bàn giao tuyệt vời nếu bạn cần mở một phiên làm việc mới tinh.</p>\n\n    <h2>MỘT VÒNG LẶP MẪU TRONG THỰC TẾ</h2>\n\n    <p>Một vòng lặp làm việc thực tế sẽ diễn ra như thế này:</p>\n\n    <pre><code>Xây dựng lát cắt đầu tiên cho phần cài đặt hồ sơ (profile settings).\n\nPhạm vi:\n- Tuyến đường `/settings/profile`.\n- Các trường nhập: tên hiển thị, URL ảnh đại diện.\n- Lưu dữ liệu thông qua API hồ sơ người dùng hiện có.\n\nNgoài phạm vi:\n- Đổi mật khẩu.\n- Xác thực email.\n- Cài đặt thanh toán.\n\nTrước khi vá lỗi:\n- Kiểm tra các tuyến cài đặt hiện có và API hồ sơ.\n- Trả về một kế hoạch ngắn gọn.\n\nSau khi vá lỗi:\n- Chạy biên dịch/kiểm thử nếu có.\n- Cung cấp danh sách kiểm tra xác minh thủ công.</code></pre>\n\n    <p>Sau khi AI vá lỗi:</p>\n\n    <pre><code>Biên dịch thành công, nhưng kiểm thử thủ công bị trượt.\n\nHiện tượng thực tế:\n- Lưu tên hiển thị trả về mã 200.\n- Giao diện người dùng vẫn hiển thị tên cũ cho đến khi tải lại trang.\n\nKết quả mong đợi:\n- Giao diện người dùng cập nhật ngay lập tức sau khi nhấn lưu.\n\nVui lòng đưa ra bản vá nhỏ nhất có thể và chạy lại chính quy trình xác minh này.</code></pre>\n\n    <p>Sau khi kiểm thử thành công:</p>\n\n    <pre><code>Dừng tại đây. Hãy tóm tắt để commit bao gồm các tệp đã thay đổi và kết quả xác minh.</code></pre>\n\n    <p>Đó chính là vibe coding thực sự: không hào nhoáng, không phép thuật, nhưng vô cùng hiệu quả.</p>\n\n    <p>Toàn bộ chương này có thể tóm gọn trong một câu: <strong>Đừng để AI chỉ biết cắm đầu viết code; hãy bắt nó phải cùng bạn chứng minh tính đúng đắn của nó.</strong></p>\n\n    <p>Trong nhiệm vụ gần đây nhất của bạn, quy trình tái hiện lỗi là gì? Nếu bạn chưa trả lời được câu hỏi đó, có lẽ bạn vẫn chưa sẵn sàng để bảo AI sửa nó đâu.</p>"
+  },
+  {
+    "number": 6,
+    "title": "CHƯƠNG 6 — VIẾT PROMPT CHO SẢN PHẨM THỰC TẾ",
+    "content": "<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/13-ui-design.png\" alt=\"Vibe coder thiết kế giao diện với AI\">\n      <em class=\"caption\">Khi chuyển đổi từ phiên bản demo sang sản phẩm thực tế, câu lệnh của bạn cần làm rõ những gì người dùng sẽ thấy và những rủi ro nằm ở đâu.</em>\n    </p>\n\n    <p>Một ứng dụng thực tế không chỉ đơn thuần là mã nguồn chạy được. Nó có giao diện người dùng (UI) mà họ nhìn thấy, dữ liệu mà họ tin tưởng, máy chủ có thể gặp sự cố bất cứ lúc nào, và những quyết định nhỏ nhặt tích lũy lại tạo nên \"cảm giác\" của một sản phẩm hoàn chỉnh.</p>\n\n    <p>Đây là lúc vibe coding dễ dàng lộ ra mặt tối của nó. AI có thể xây dựng giao diện cực kỳ nhanh, tạo cấu hình triển khai trong chớp mắt, dựng tính năng nhanh như chớp. Nhưng nếu câu lệnh của bạn mơ hồ, bạn sẽ nhận về một sản phẩm \"trông có vẻ xong\" nhưng rất khó sử dụng, khó vận hành và không thể gỡ lỗi.</p>\n\n    <p>Trong chương này, tôi sẽ nhóm ba loại prompt thực tế và phổ biến nhất:</p>\n\n    <ul>\n      <li>Giao diện người dùng và thiết kế (UI/UX).</li>\n      <li>Vận hành, triển khai và máy chủ (Ops/Deploy).</li>\n      <li>Dự án tốt nghiệp (Capstone): cách tự tay xây dựng sản phẩm đầu tiên của bạn.</li>\n    </ul>\n\n    <p>Ba nhóm này tuy khác nhau, nhưng chúng đều chia sẻ một nguyên lý cốt lõi: <strong>càng tiến gần tới sản phẩm thực tế, câu lệnh của bạn càng phải làm rõ tiêu chuẩn thành công (success criteria) và những khu vực tuyệt đối không được làm hỏng.</strong></p>\n\n    <h2>PROMPT CHO GIAO DIỆN: ĐỪNG CHỈ NÓI \"LÀM NÓ ĐẸP HƠN\"</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/10-ui-b.png\" alt=\"Bốn lớp giao diện xếp chồng lên nhau\">\n      <em class=\"caption\">Một giao diện tốt gồm nhiều lớp: phân cấp thông tin, bố cục, tương tác, khả năng hiển thị trên di động. Từ \"đẹp hơn\" là hoàn toàn không đủ.</em>\n    </p>\n\n    <p>Câu lệnh tồi tệ nhất khi làm giao diện là:</p>\n\n    <pre><code>làm cho nó đẹp hơn</code></pre>\n\n    <p>AI sẽ làm gì? Có thể nó sẽ thêm hiệu ứng chuyển màu (gradient). Có thể nó tăng bo góc. Có thể nó thêm bóng đổ. Thay đổi phông chữ. Hoặc biến một trang quản lý dữ liệu (admin dashboard) phức tạp thành một trang giới thiệu sản phẩm (landing page) lòe loẹt.</p>\n\n    <p>Một prompt viết cho giao diện tốt phải làm rõ:</p>\n\n    <ul>\n      <li>Người dùng đang cố gắng hoàn thành nhiệm vụ gì ở màn hình này.</li>\n      <li>Loại màn hình là gì: bảng điều khiển, biểu mẫu nhập liệu, trình chỉnh sửa, trang thanh toán hay trang cài đặt.</li>\n      <li>Vấn đề hiện tại nằm ở đâu: phân cấp thông tin, khoảng cách (spacing), hiển thị di động, nội dung chữ (copywriter), tương tác hay trạng thái hiển thị.</li>\n      <li>Những gì bắt buộc phải giữ lại.</li>\n      <li>Các kích thước màn hình cần xác minh.</li>\n    </ul>\n\n    <p>Ví dụ:</p>\n\n    <pre><code>Đánh giá và vá lỗi file `src/components/OnboardingPanel.tsx`.\n\nMục tiêu người dùng:\n- Người dùng mới cần hiểu nhanh 3 bước thiết lập tiếp theo.\n\nVấn đề hiện tại:\n- Nút kêu gọi hành động chính (Primary CTA) trông yếu thế hơn nút phụ.\n- Phần văn bản mô tả quá dày đặc, khó đọc.\n- Bố cục trên di động (kích thước 375px) bị chật chội, đè lên nhau.\n\nĐịnh hướng thiết kế:\n- Giao diện hướng dẫn đăng ký (SaaS onboarding) tối giản, tinh tế.\n- Bố cục chặt chẽ nhưng dễ đọc.\n- Không dùng banner tiếp thị quá nổi bật.\n\nNgoài phạm vi (Out of scope):\n- Không thay đổi logic xử lý đăng ký người dùng.\n- Không thêm hiệu ứng chuyển động (animation).\n- Không thêm các thư viện giao diện mới.\n\nKiểm chứng (Verify):\n- Màn hình máy tính: 1280px.\n- Màn hình di động: 375px.</code></pre>\n\n    <p>Bạn thấy đấy, prompt này không hề có từ \"đẹp\". Nó tập trung vào việc mô tả người dùng cần gì và giao diện hiện tại đang thất bại ở điểm nào.</p>\n\n    <h2>GIAO DIỆN CẦN TRẠNG THÁI, KHÔNG CHỈ LÀ ẢNH CHỤP MÀN HÌNH</h2>\n\n    <p>Một màn hình thực tế luôn tồn tại rất nhiều trạng thái khác nhau:</p>\n\n    <ul>\n      <li>Trạng thái trống (Empty state - không có dữ liệu).</li>\n      <li>Trạng thái đang tải (Loading state).</li>\n      <li>Trạng thái lỗi (Error state).</li>\n      <li>Trạng thái thành công (Success state).</li>\n      <li>Trạng thái bị vô hiệu hóa (Disabled state).</li>\n      <li>Trạng thái khi văn bản quá dài (Text overflow).</li>\n      <li>Giao diện trên di động.</li>\n      <li>Giao diện trên máy tính.</li>\n    </ul>\n\n    <p>AI rất hay tối ưu hóa cho \"kịch bản lý tưởng\" (happy path). Nếu bạn chỉ chụp một bức ảnh màn hình đẹp đẽ và gửi cho nó, nó sẽ chỉ lập trình cho đúng trường hợp đó.</p>\n\n    <p>Một prompt tốt hơn:</p>\n\n    <pre><code>Vá lỗi giao diện phần cài đặt thanh toán (billing settings UI).\n\nCác trạng thái cần xử lý:\n- Đang tải gói dịch vụ hiện tại.\n- Chưa thiết lập phương thức thanh toán.\n- Đã có phương thức thanh toán.\n- Lỗi API khi nhấn lưu.\n- Tên gói dịch vụ quá dài không được làm vỡ bố cục.\n\nGiữ lại:\n- Các lệnh gọi API hiện tại.\n- Các biến màu sắc (color tokens) có sẵn.\n\nKiểm chứng:\n- Di động 375px.\n- Máy tính bảng 768px.\n- Máy tính 1280px.</code></pre>\n\n    <p>Nếu ứng dụng của bạn chỉ đẹp khi mọi thứ diễn ra hoàn hảo, tức là công việc của bạn chưa hoàn thành. Người dùng thực tế sẽ luôn gặp phải các trạng thái lỗi: mạng chậm, mất dữ liệu, văn bản quá dài hoặc lỗi kết nối máy chủ.</p>\n\n    <h2>PROMPT CHO OPS: AN TOÀN TRƯỚC, TỐC ĐỘ SAU</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/14-ops-safety.png\" alt=\"Máy chủ và khóa an toàn\">\n      <em class=\"caption\">Đối với vận hành và triển khai, một prompt tốt luôn bắt đầu bằng các rào chắn an toàn.</em>\n    </p>\n\n    <p>Vận hành (Ops) là nơi tôi khắt khe nhất với AI.</p>\n\n    <p>Một lỗi giao diện chỉ làm người dùng khó chịu. Một lỗi cấu hình triển khai có thể làm sập toàn bộ ứng dụng. Một câu lệnh sai có thể xóa sạch cơ sở dữ liệu. Một khóa bí mật (env key) bị rò rỉ có thể khiến bạn mất cả ngày để xử lý hậu quả bảo mật.</p>\n\n    <p>Vì vậy, các câu lệnh về Ops tuyệt đối không được mơ hồ kiểu:</p>\n\n    <pre><code>giúp tôi deploy cái này với</code></pre>\n\n    <p>Điều đó là không đủ.</p>\n\n    <p>Prompt về vận hành cần có các quy tắc an toàn nghiêm ngặt:</p>\n\n    <pre><code>Bạn đang hỗ trợ tôi gỡ lỗi triển khai trên môi trường thử nghiệm (staging).\n\nMôi trường:\n- Chỉ thực hiện trên staging.\n- Tuyệt đối không chạy các lệnh có tính hủy hoại (destructive).\n- Không sửa đổi cấu hình sản xuất (production).\n- Không in (print) các khóa bí mật ra màn hình.\n\nHiện trạng:\n- Build thành công dưới máy cục bộ (local).\n- Deploy thất bại ở bước chạy di chuyển cơ sở dữ liệu (migration).\n\nBằng chứng (Evidence):\n&lt;dán log lỗi đã được ẩn thông tin nhạy cảm&gt;\n\nYêu cầu:\n1. Xác định nguyên nhân gốc rễ có khả năng nhất.\n2. Đề xuất các lệnh kiểm tra chỉ đọc (read-only) trước.\n3. Hỏi ý kiến tôi trước khi chạy bất kỳ lệnh nào làm thay đổi trạng thái máy chủ từ xa.</code></pre>\n\n    <p>Cụm từ quan trọng nhất ở đây là: <strong>chỉ đọc trước (read-only first).</strong></p>\n\n    <p>Trước khi sửa lỗi máy chủ, hãy quan sát. Trước khi chạy migration, hãy kiểm tra. Trước khi thay đổi cấu hình, hãy sao lưu hoặc chuẩn bị sẵn phương án khôi phục (rollback).</p>\n\n    <h2>TUYỆT ĐỐI KHÔNG DÁN KHÓA BÍ MẬT (SECRETS)</h2>\n\n    <p>Nghe thì có vẻ hiển nhiên, nhưng khi đang rối bời vì lỗi deploy, người ta rất dễ mất cảnh giác. Các file `.env`, API key, chuỗi kết nối database (database URL), token, khóa riêng tư (private key) — tất cả đều có thể vô tình bị dán vào prompt.</p>\n\n    <p>Nguyên tắc của tôi:</p>\n\n    <ul>\n      <li>Không bao giờ dán khóa bí mật thật.</li>\n      <li>Xóa các thông tin nhạy cảm (sanitize) khỏi log trước khi gửi.</li>\n      <li>Nếu cần mô tả định dạng cấu hình, hãy dùng giá trị giả lập (placeholder).</li>\n      <li>Nếu AI yêu cầu cung cấp khóa bí mật, hãy từ chối và yêu cầu một cách thức kiểm tra khác không cần khóa.</li>\n    </ul>\n\n    <p>Prompt ví dụ:</p>\n\n    <pre><code>Tôi sẽ không cung cấp khóa bí mật thật.\nHãy giả định các biến môi trường sau đã tồn tại:\n- `DATABASE_URL`\n- `STRIPE_SECRET_KEY`\n- `NEXT_PUBLIC_APP_URL`\n\nHãy debug dựa trên tên biến và log đã được ẩn thông tin nhạy cảm dưới đây.</code></pre>\n\n    <p>AI không cần khóa thật để giải quyết 90% lỗi deploy. Nó chỉ cần biết biến nào tồn tại, lỗi gì xảy ra và lệnh nào đã chạy.</p>\n\n    <h2>CLAUDE.MD HOẶC FILE QUY TẮC DỰ ÁN LÀ LÁ CHẮN CỦA BẠN</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/11-ops-d.png\" alt=\"CLAUDE.md như một tấm khiên\">\n      <em class=\"caption\">Một file quy tắc tốt giúp AI không quên các nguyên tắc an toàn giữa phiên làm việc dài.</em>\n    </p>\n\n    <p>Nếu bạn thường xuyên sử dụng các agent lập trình, hãy tạo một file quy tắc như `CLAUDE.md`, `AGENTS.md` hoặc tương đương trong thư mục gốc. Nó không thay thế hoàn toàn prompt của bạn, nhưng nó hoạt động như một lá chắn mặc định.</p>\n\n    <p>Nội dung nên ngắn gọn:</p>\n\n    <pre><code># Quy tắc dự án\n\n- Không bao giờ commit khóa bí mật (secrets).\n- Không bao giờ chạy các lệnh xóa/sửa database trên production nếu không được duyệt.\n- Đối với thay đổi trên production, phải đề xuất kế hoạch trước.\n- Ưu tiên sử dụng các cấu trúc và helper có sẵn trong dự án.\n- Không tự ý thêm thư viện mới (dependency) mà không giải thích lý do.\n- Luôn chạy build/test sau khi sửa đổi code.</code></pre>\n\n    <p>File này cực kỳ hữu ích trong các phiên làm việc dài hoặc khi bạn dùng nhiều agent phối hợp. Bạn sẽ không muốn phải gõ lại câu \"đừng chạm vào production\" trong mỗi lượt chat.</p>\n\n    <p>Nhưng đừng ảo tưởng. Một file quy tắc chỉ giảm thiểu rủi ro chứ không loại bỏ được sự bất cẩn của chính bạn.</p>\n\n    <h2>CAPSTONE: DỰ ÁN ĐẦU TAY KHÔNG PHẢI LÀ NƠI PHÔ DIỄN</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/17-launch.png\" alt=\"Ra mắt sản phẩm đầu tiên\">\n      <em class=\"caption\">Dự án đầu tay không cần phải lớn lao. Nó chỉ cần chứng minh rằng bạn có thể hoàn thành trọn vẹn một vòng đời sản phẩm.</em>\n    </p>\n\n    <p>Nhiều người mới bắt đầu học vibe coding thường hỏi nên tự xây dựng dự án gì. Câu trả lời phổ biến là làm một trang cá nhân (portfolio). Tôi không đồng tình lắm.</p>\n\n    <p>Trang cá nhân rất dễ làm cho đẹp mắt, nhưng nó không bắt bạn phải trải qua đầy đủ vòng đời phát triển sản phẩm. Nó thường không có đăng nhập, không có dữ liệu động, không có lỗi trạng thái phức tạp, không có deploy phức tạp và không có luồng tương tác thực tế từ người dùng.</p>\n\n    <p>Dự án tốt nghiệp (capstone) đầu tiên của bạn nên là một <strong>bằng chứng về quy trình làm việc (proof of process)</strong>, chứ không phải để khoe mẽ.</p>\n\n    <p>Nó nên đủ nhỏ để bạn hoàn thành trong 1-2 tuần, nhưng phải đủ thực tế để có:</p>\n\n    <ul>\n      <li>Một luồng người dùng cốt lõi hoạt động được.</li>\n      <li>Dữ liệu được lưu trữ thực sự (database hoặc local storage).</li>\n      <li>Giao diện có ít nhất 2-3 trạng thái hiển thị rõ ràng.</li>\n      <li>Có ít nhất một lỗi thực tế mà bạn tự tay gỡ (debug).</li>\n      <li>Được triển khai công khai (public deploy).</li>\n      <li>Một file README hướng dẫn cách chạy dưới máy cục bộ.</li>\n    </ul>\n\n    <p>Ví dụ tốt:</p>\n\n    <ul>\n      <li>Ứng dụng theo dõi thói quen cá nhân (habit tracker).</li>\n      <li>Hệ thống quản lý khách hàng (CRM) siêu nhỏ cho freelancer.</li>\n      <li>Ứng dụng ghi chép chi tiêu gia đình.</li>\n      <li>Trình quản lý liên kết/dấu trang (bookmark manager).</li>\n      <li>Trình theo dõi tiến độ viết lách.</li>\n      <li>Trang đăng ký hàng đợi (waitlist) + giao diện quản trị đơn giản.</li>\n    </ul>\n\n    <p>Ví dụ quá dễ (không nên chọn làm capstone):</p>\n\n    <ul>\n      <li>Trang cá nhân tĩnh chỉ có thông tin giới thiệu.</li>\n      <li>Trang đáp ứng (landing page) chỉ có chữ và ảnh.</li>\n      <li>Ứng dụng ghi chú (todo app) không lưu lại dữ liệu sau khi F5.</li>\n    </ul>\n\n    <p>Ví dụ quá tham lam (không nên chọn làm dự án đầu tiên):</p>\n\n    <ul>\n      <li>Sàn thương mại điện tử (marketplace).</li>\n      <li>Mạng xã hội.</li>\n      <li>Hệ thống học trực tuyến (LMS) hoàn chỉnh.</li>\n      <li>Hệ thống SaaS quản lý hóa đơn phức tạp.</li>\n    </ul>\n\n    <h2>BỘ BA: XƯƠNG SƯỜN - TÍNH NĂNG - ĐÁNH BÓNG</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/14-capstone-d.png\" alt=\"Xương sườn, tính năng, đánh bóng\">\n      <em class=\"caption\">Đừng vội đánh bóng khi khung xương chưa chạy được. Đừng vội thêm tính năng mới khi luồng chính chưa mượt mà.</em>\n    </p>\n\n    <p>Một dự án tốt nghiệp xuất sắc nên đi qua ba giai đoạn tuần tự:</p>\n\n    <p><strong>Giai đoạn 1. Khung xương (Skeleton)</strong></p>\n\n    <p>Mục tiêu: Ứng dụng chạy được từ đầu đến cuối, dù giao diện có xấu xí.</p>\n\n    <p>Prompt mẫu:</p>\n\n    <pre><code>Dựng khung xương cho ứng dụng theo dõi thói quen (habit tracker).\n\nPhạm vi:\n- Trang chủ `/`.\n- Trang danh sách thói quen `/habits`.\n- Biểu mẫu thêm thói quen mới.\n- Lưu dữ liệu vào local storage hoặc DB helper có sẵn.\n\nNgoài phạm vi (Out of scope):\n- Đăng nhập (Auth).\n- Biểu đồ thống kê.\n- Tính toán chuỗi ngày hoàn thành liên tục (streaks).\n- Gửi thông báo.\n\nXác minh:\n- Người dùng có thể thêm thói quen và nhìn thấy nó hiển thị trong danh sách.</code></pre>\n\n    <p><strong>Giai đoạn 2. Tính năng (Feature)</strong></p>\n\n    <p>Mục tiêu: Một luồng hành vi thực sự hữu ích.</p>\n\n    <pre><code>Thêm tính năng điểm danh thói quen hàng ngày (daily check-in).\n\nHiện tại:\n- Người dùng đã tạo được thói quen.\n\nMong muốn:\n- Người dùng có thể bấm đánh dấu thói quen đã hoàn thành hôm nay.\n- Danh sách hiển thị trạng thái hoàn thành của ngày hôm nay.\n\nNgoài phạm vi:\n- Vẽ biểu đồ theo tuần.\n- Gửi email nhắc nhở.</code></pre>\n\n    <p><strong>Giai đoạn 3. Đánh bóng (Polish)</strong></p>\n\n    <p>Mục tiêu: Làm cho sản phẩm thực sự dùng được, chứ không chỉ dừng ở mức chạy được.</p>\n\n    <pre><code>Đánh bóng trải nghiệm (UX) danh sách thói quen.\n\nTập trung vào:\n- Trạng thái trống khi chưa có thói quen nào.\n- Trạng thái đang tải dữ liệu.\n- Xử lý khi tên thói quen quá dài.\n- Hiển thị trên di động 375px.\n\nNgoài phạm vi:\n- Không thêm tính năng mới.\n- Không thay đổi cấu trúc dữ liệu (data model).</code></pre>\n\n    <p>Thứ tự này cực kỳ quan trọng. Nếu bạn đánh bóng trước khi dựng xong khung xương, bạn giống như đang sơn tường khi ngôi nhà chưa đổ móng. Nếu bạn cố nhồi nhét tính năng mới khi luồng chính chưa chạy mượt, bạn chỉ đang nhân bản các lỗi lập trình lên nhiều lần.</p>\n\n    <h2>TIÊU CHUẨN HOÀN THÀNH (DEFINITION OF DONE) CHO DỰ ÁN ĐẦU TAY</h2>\n\n    <p>Dự án đầu tay của bạn được coi là hoàn thành khi:</p>\n\n    <ul>\n      <li>Một người lạ có thể truy cập vào URL và hiểu ngay ứng dụng làm gì.</li>\n      <li>Luồng hoạt động chính chạy trơn tru mà không cần bạn ngồi bên cạnh giải thích.</li>\n      <li>File README ghi rõ các lệnh để cài đặt và chạy dưới máy cục bộ.</li>\n      <li>Ứng dụng được deploy trực tuyến (ở một đường dẫn công khai).</li>\n      <li>Không có khóa bảo mật nào bị đẩy lên repo.</li>\n      <li>Bạn hiểu rõ vai trò của từng file trong dự án.</li>\n      <li>Bạn có thể tự tin giải thích 3 lỗi lớn nhất bạn từng gặp và cách bạn đã giải quyết chúng.</li>\n    </ul>\n\n    <p>Đừng chờ đợi cho đến khi ứng dụng của bạn trở nên hoàn hảo. Sự hoàn hảo là một cái bẫy rất ngọt ngào. Nó khiến bạn cứ mãi đánh bóng một tính năng mà không bao giờ dám ra mắt sản phẩm.</p>\n\n    <p>Hãy ra mắt một phiên bản nhỏ, học hỏi từ nó, rồi bắt tay vào xây dựng sản phẩm tiếp theo.</p>\n\n    <h2>PROMPT MẪU CHO DỰ ÁN CAPSTONE</h2>\n\n    <p>Bạn có thể khởi động dự án tốt nghiệp của mình bằng câu lệnh này:</p>\n\n    <pre><code>Bạn sẽ hỗ trợ tôi xây dựng dự án tốt nghiệp vibe-coding đầu tay.\n\nÝ tưởng dự án:\n&lt;mô tả ứng dụng của bạn trong khoảng 3-5 dòng&gt;\n\nMục tiêu của phiên làm việc này:\n- Chỉ xây dựng lát cắt dọc (vertical slice) đầu tiên.\n\nBắt buộc phải có:\n- Một luồng người dùng chạy được từ đầu đến cuối.\n- Giao diện có các trạng thái cơ bản.\n- Cơ chế lưu trữ dữ liệu đơn giản.\n- Cập nhật file README.\n\nNgoài phạm vi (Out of scope):\n- Đăng nhập nâng cao.\n- Cổng thanh toán.\n- Biểu đồ phức tạp.\n- Thông báo (notifications).\n- Bất kỳ tính năng nào không thuộc lát cắt đầu tiên này.\n\nTrước khi viết code:\n1. Kiểm tra cấu trúc thư mục hiện tại của dự án.\n2. Đề xuất một kế hoạch gồm 3 bước thực hiện ngắn gọn.\n\nSau khi viết code:\n1. Chạy biên dịch/kiểm thử nếu có.\n2. Đưa ra danh sách kiểm tra xác minh thủ công.\n3. Tóm tắt những phần việc còn lại.</code></pre>\n\n    <p>Nếu AI đề xuất làm quá nhiều thứ, hãy gạt bớt đi. Nếu nó muốn cài thêm thư viện mới, hãy chất vấn tại sao. Nếu nó làm lệch hướng mục tiêu, hãy kéo nó quay lại lát cắt dọc ban đầu.</p>\n\n    <p>Sản phẩm đầu tiên không cần phải làm cho người khác trầm trồ. Nó cần chứng minh cho chính bạn thấy một điều: <strong>Tôi hoàn toàn có thể dùng AI để đi trọn vẹn một vòng tròn từ Ý tưởng, Viết code, Kiểm thử, Sửa lỗi, Triển khai cho đến khi có một đường dẫn URL thực sự hoạt động.</strong></p>\n\n    <p>Dự án tiếp theo của bạn là để khoe mẽ hay là để chứng minh quy trình làm việc của bạn đã thực sự vững vàng?</p>"
+  },
+  {
+    "number": 7,
+    "title": "CHƯƠNG 7 — LÀM VIỆC DÀI HƠI VỚI AI",
+    "content": "<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/15-long-session.png\" alt=\"Phiên làm việc dài và nút reset\">\n      <em class=\"caption\">Vấn đề của phiên làm việc dài không phải là độ dài. Vấn đề là không có điểm thiết lập lại (reset).</em>\n    </p>\n\n    <p>Một prompt tốt giúp bạn bắt đầu. Một quy trình làm việc (workflow) tốt giúp bạn đi xa.</p>\n\n    <p>Khi mới dùng AI, tôi rất tiếc ngữ cảnh (context). Phiên làm việc nào đang có nhiều lịch sử là tôi muốn giữ. Tôi nghĩ AI đã \"biết\" dự án rồi, mở phiên làm việc mới sẽ mất công giải thích lại. Nên tôi cứ tiếp tục.</p>\n\n    <p>Rồi phiên làm việc từ 30 lượt chat thành 60 lượt. 60 thành 100. Đến lúc đó AI bắt đầu trộn lỗi cũ với yêu cầu mới, nhắc lại tệp đã đổi nhưng không còn đúng, hoặc sửa một thứ đã bị tôi hoàn tác (revert). Tôi thì cũng mệt, nên prompt càng lúc càng ngắn và bực dọc.</p>\n\n    <p>Đó là lúc tôi hiểu: <strong>nguồn ngữ cảnh (context) dài không tự động có nghĩa là ngữ cảnh tốt.</strong></p>\n\n    <h2>Context window đầy dần</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/12-session-b.png\" alt=\"Cửa sổ ngữ cảnh đầy dần\">\n      <em class=\"caption\">Ngữ cảnh giống như bàn làm việc. Đặt quá nhiều thứ lên, thứ quan trọng sẽ bị che khuất.</em>\n    </p>\n\n    <p>AI làm việc trong cửa sổ ngữ cảnh (context window). Bạn có thể tưởng tượng nó như một cái bàn làm việc. Đầu phiên, bàn sạch sẽ. Bạn đặt mục tiêu, tệp tin, nhật ký lỗi (log), kế hoạch lên. AI nhìn nhận khá rõ ràng.</p>\n\n    <p>Sau 50 lượt chat, trên bàn có:</p>\n\n    <ul>\n      <li>Lỗi ban đầu.</li>\n      <li>Bản vá đã thử nghiệm.</li>\n      <li>Bản vá bị hoàn tác (revert).</li>\n      <li>Một yêu cầu phụ thêm vào.</li>\n      <li>Một ảnh chụp màn hình cũ.</li>\n      <li>Một nhật ký lỗi (log) không còn đúng thực tế.</li>\n      <li>Một tệp tin đã bị thay đổi sau đó.</li>\n      <li>Một câu \"thực ra, cũng...\" (actually, also...) từ 20 lượt chat trước.</li>\n    </ul>\n\n    <p>AI vẫn trả lời trôi chảy, nên bạn tưởng nó còn nắm bắt được hết. Nhưng thực ra, những tín hiệu quan trọng đã bị nhiễu sóng.</p>\n\n    <p>Không phải cứ phiên làm việc dài là xấu. Phiên làm việc dài có thể rất tốt nếu có cột mốc (milestone) rõ ràng. Nhưng nếu phiên làm việc dài mà mục tiêu trôi dạt, đó chính là bạn đang nợ ngữ cảnh.</p>\n\n    <h2>Ba tín hiệu nên thiết lập lại (reset)</h2>\n\n    <p>Tôi thường thiết lập lại (reset) phiên làm việc khi thấy một trong ba tín hiệu sau:</p>\n\n    <p><strong>1. AI bắt đầu sửa ngoài phạm vi (scope).</strong></p>\n\n    <p>Bạn yêu cầu sửa thanh bên trên điện thoại (mobile sidebar), nó lại đi thay đổi cả bộ cung cấp giao diện (theme provider). Có thể vì prompt của bạn chưa rõ ràng. Cũng có thể vì ngữ cảnh đã bị trôi lệch quá xa.</p>\n\n    <p><strong>2. Bạn phải nhắc lại cùng một điều quá nhiều lần.</strong></p>\n\n    <pre><code>Don't change billing. (Đừng thay đổi phần thanh toán.)</code></pre>\n\n    <p>Nếu bạn phải nhắc đến lần thứ ba, hãy mở một phiên làm việc mới với các ràng buộc rõ ràng ngay từ đầu.</p>\n\n    <p><strong>3. Phiên làm việc vượt quá 70-80 lượt chat mà tác vụ chính vẫn chưa xong.</strong></p>\n\n    <p>Đây không phải là một con số thần bí. Nó chỉ là kinh nghiệm thực tế. Trong kho dữ liệu của tôi, các phiên làm việc trên 100 lượt chat hiếm khi mang lại kết quả sạch sẽ. Càng gần đến giới hạn đó, việc thiết lập lại (reset) càng rẻ hơn việc cố gắng sửa tiếp.</p>\n\n    <h2>Reset không phải là bỏ cuộc</h2>\n\n    <p>Một bước thiết lập lại (reset) tốt là một cuộc bàn giao (handoff) có cấu trúc:</p>\n\n    <pre><code>Stop here. Do not patch.\n\nCreate a handoff for a fresh session:\n1. Original goal.\n2. Current status.\n3. Files changed.\n4. What works now.\n5. What is still broken.\n6. Commands/tests already run.\n7. Constraints that must be preserved.\n8. Recommended next prompt.</code></pre>\n\n    <p>Sau đó, bạn mở một phiên làm việc mới và gõ:</p>\n\n    <pre><code>Continue from this handoff.\n\n&lt;dán phần bàn giao ở trên vào&gt;\n\nBefore patching:\n- Re-read the listed files from disk.\n- Confirm current state.\n- Then propose the smallest next fix.</code></pre>\n\n    <p>Yêu cầu \"đọc lại từ đĩa\" (re-read from disk) cực kỳ quan trọng. Đừng để phiên làm việc mới chỉ tin vào phần tóm tắt (summary). Tóm tắt chỉ là bản đồ, còn dữ liệu thực tế trên đĩa mới là vùng đất thực.</p>\n\n    <h2>Cột mốc (Milestone) cho phiên làm việc dài</h2>\n\n    <p>Nếu đó là một tác vụ lớn, đừng chờ đến lúc rối ren mới thiết lập lại. Hãy chia nhỏ thành các cột mốc (milestone) ngay từ đầu.</p>\n\n    <p>Ví dụ khi tái cấu trúc (refactor) một mô-đun lớn:</p>\n\n    <pre><code>We will do this refactor in milestones.\n\nMilestone 1:\n- Inspect current behavior.\n- Write characterization tests if feasible.\n- No behavior change.\n\nMilestone 2:\n- Extract helper functions.\n- Preserve public API.\n\nMilestone 3:\n- Remove duplicate code.\n- Run full verification.\n\nOnly work on Milestone 1 now.</code></pre>\n\n    <p>AI rất thích nhảy sang Cột mốc 2 khi thấy việc đó dễ dàng. Bạn phải giữ nó lại đúng tiến độ.</p>\n\n    <p>Prompt ở giữa phiên làm việc:</p>\n\n    <pre><code>Stay on Milestone 1.\nDo not refactor yet.\nOnly add tests that capture current behavior.</code></pre>\n\n    <p>Cột mốc giải quyết được hai việc: giảm phạm vi (scope) cho AI và giảm sự lo âu cho chính bạn. Bạn không còn cảm giác phải giải quyết cả một ngọn núi trong một câu prompt duy nhất.</p>\n\n    <h2>Bàn giao (Handoff) giữa người và AI</h2>\n\n    <p>Một bản bàn giao tốt không chỉ dành cho AI. Nó dành cho chính bạn vào ngày mai.</p>\n\n    <p>Sau một phiên làm việc dài, hãy yêu cầu AI:</p>\n\n    <pre><code>Write a human-readable session summary:\n- What I asked for.\n- What you changed.\n- Why those changes were made.\n- How to verify.\n- What remains risky.</code></pre>\n\n    <p>Đừng chấp nhận những bản tóm tắt quá chung chung. Nếu AI chỉ viết:</p>\n\n    <pre><code>Updated the UI and fixed bugs. (Đã cập nhật giao diện và sửa lỗi.)</code></pre>\n\n    <p>Hãy bắt nó viết lại cụ thể hơn:</p>\n\n    <pre><code>Be specific. Include file paths and exact behavior changed.</code></pre>\n\n    <p>Một bản tóm tắt chất lượng là một tài sản giá trị. Nó giúp bạn commit code, viết nhật ký thay đổi (changelog), mở issue mới, hoặc thiết lập lại phiên làm việc một cách trơn tru.</p>\n\n    <h2>Xây dựng thư viện prompt cá nhân</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/16-prompt-library.png\" alt=\"Thư viện prompt cá nhân\">\n      <em class=\"caption\">Prompt tốt là một tài sản. Đừng để nó trôi mất trong lịch sử chat.</em>\n    </p>\n\n    <p>Sau một thời gian trải nghiệm, tôi nhận ra có những câu lệnh (prompt) tôi phải gõ đi gõ lại rất nhiều lần:</p>\n\n    <ul>\n      <li>Tìm và sửa lỗi (debug) khi có cách tái hiện lỗi (reproduction).</li>\n      <li>Đánh giá kế hoạch (review plan) trước khi triển khai (implement).</li>\n      <li>Vá lỗi giao diện tương thích (responsive UI).</li>\n      <li>Triển khai lên môi trường kiểm thử (staging) an toàn.</li>\n      <li>Thiết lập lại phiên làm việc dài.</li>\n      <li>Bàn giao (handoff) cho phiên làm việc mới.</li>\n      <li>Đánh giá sự khác biệt (review diff) trước khi commit code.</li>\n    </ul>\n\n    <p>Nếu một câu prompt đã cứu bạn đến hai lần, hãy lưu nó lại.</p>\n\n    <p>Thư viện prompt cá nhân không cần các công cụ phức tạp. Một thư mục đơn giản là đủ:</p>\n\n    <pre><code>prompts/\n  debug.md\n  ui-review.md\n  ops-safe-deploy.md\n  reviewer-patcher.md\n  session-handoff.md\n  commit-summary.md</code></pre>\n\n    <p>Mỗi tệp mẫu (template) nên chứa:</p>\n\n    <ul>\n      <li>Khi nào nên dùng.</li>\n      <li>Mẫu prompt (template).</li>\n      <li>Một ví dụ thực tế.</li>\n      <li>Các trường thông tin bắt buộc.</li>\n      <li>Các lỗi thường gặp cần tránh.</li>\n    </ul>\n\n    <p>Đừng tích trữ đến 100 template. Bạn sẽ không bao giờ dùng hết đâu. Hãy bắt đầu với 5 template bạn thấy mình cần dùng nhiều nhất.</p>\n\n    <h2>Template là tài sản sống</h2>\n\n    <p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/13-library-b.png\" alt=\"Đầu tư tài sản template\">\n      <em class=\"caption\">Template không phải là câu thần chú. Nó là một tài sản sống, cần được cải tiến liên tục sau mỗi lần dùng.</em>\n    </p>\n\n    <p>Một template hiệu quả hôm nay có thể không còn phù hợp khi dự án thay đổi. Khi bạn chuyển từ một ứng dụng frontend nhỏ sang một hệ thống full-stack phức tạp, template UI cũ sẽ không còn đủ dùng. Khi bạn bắt đầu đưa sản phẩm lên môi trường thực tế (production), các mẫu vận hành (ops templates) phải bổ sung thêm các chốt chặn an toàn. Khi bạn sử dụng các công cụ mới, quy trình reset phiên làm việc cũng sẽ phải thay đổi theo.</p>\n\n    <p>Vì vậy, mỗi template nên có một phần ghi nhận phiên bản gọn nhẹ:</p>\n\n    <pre><code>## debug.md\n\nLast updated: 2026-05-08\n\nUse when:\n- Bug has reproducible behavior.\n- Need root cause before patch.\n\nTemplate:\n...\n\nNotes:\n- Add viewport for UI bugs.\n- Add sanitized logs for server bugs.</code></pre>\n\n    <p>Sau mỗi phiên làm việc hiệu quả, hãy tự hỏi:</p>\n\n    <pre><code>Yếu tố nào trong câu prompt này đã tạo nên sự khác biệt lớn nhất?</code></pre>\n\n    <p>Và sau mỗi phiên làm việc thất bại, hãy hỏi:</p>\n\n    <pre><code>Câu prompt đầu tiên của tôi đã thiếu sót điều gì?</code></pre>\n\n    <p>Đó là cách các template của bạn phát triển từ thực tế chiến đấu, chứ không phải từ lý thuyết suông.</p>\n\n    <h2>Ba mẫu template nên có ngay</h2>\n\n    <p>Nếu bạn chưa có thư viện prompt cho riêng mình, hãy bắt đầu ngay với ba mẫu dưới đây.</p>\n\n    <p><strong>1. Tìm và sửa lỗi bằng chứng cứ thực tế (Debug with evidence)</strong></p>\n\n    <pre><code>Debug &lt;bug&gt;.\n\nReproduction:\n1. ...\n2. ...\n3. ...\n\nObserved:\n&lt;actual output/log/screenshot&gt;\n\nExpected:\n&lt;correct behavior&gt;\n\nConstraints:\n- ...\n\nPlease inspect first, explain root cause, patch smallest fix, rerun reproduction.</code></pre>\n\n    <p><strong>2. Đánh giá và Vá lỗi (Reviewer/Patcher)</strong></p>\n\n    <pre><code>You are reviewing AND PATCHING &lt;artifact&gt; for &lt;project&gt;.\n\nRelevant files:\n- `&lt;path&gt;` — &lt;purpose&gt;\n\nFocus on:\n1. ...\n2. ...\n3. ...\n\nOut of scope:\n- ...\n\nReturn findings first, then patch, then verification.</code></pre>\n\n    <p><strong>3. Bàn giao phiên làm việc (Session handoff)</strong></p>\n\n    <pre><code>Stop patching.\nCreate a handoff:\n- Goal\n- Files changed\n- Current status\n- What works\n- What is broken\n- Verification run\n- Next prompt</code></pre>\n\n    <p>Ba mẫu template này sẽ bao quát hầu hết các phần công việc hàng ngày của bạn: sửa lỗi, đánh giá/vá lỗi, và thiết lập lại phiên làm việc.</p>\n\n    <h2>Đừng biến thư viện thành nghĩa địa</h2>\n\n    <p>Một sai lầm phổ biến khác là lưu trữ rất nhiều prompt nhưng chẳng bao giờ chạm đến chúng nữa. Thư viện prompt của bạn sẽ nhanh chóng trở thành một nghĩa địa chứa các template đã \"chết\".</p>\n\n    <p>Cách để tránh điều này:</p>\n\n    <ul>\n      <li>Đặt các template ở nơi bạn dễ dàng nhìn thấy nhất khi làm việc.</li>\n      <li>Đặt tên tệp rõ ràng, dễ hiểu.</li>\n      <li>Mạnh dạn xóa bỏ những template không còn sử dụng.</li>\n      <li>Sau mỗi lần sử dụng, hãy điều chỉnh lại template ngay nếu thấy điểm chưa hợp lý.</li>\n      <li>Tránh lưu các prompt quá đặc thù cho một trường hợp duy nhất mà không có khả năng tái sử dụng.</li>\n    </ul>\n\n    <p>Mẫu prompt tốt phải giúp bạn bắt đầu công việc nhanh hơn, chứ không phải khiến bạn mất thêm 10 phút chỉ để tìm xem nên dùng mẫu nào.</p>\n\n    <h2>Làm việc dài hơi là quản lý năng lượng</h2>\n\n    <p>Vibe coding không chỉ đơn thuần là việc quản lý AI. Nó còn là câu chuyện quản lý năng lượng tinh thần của chính bạn.</p>\n\n    <p>Khi bạn mệt mỏi, các câu prompt sẽ trở nên tệ đi. Bạn dễ dàng bỏ qua ngữ cảnh. Bạn lười đọc các đoạn mã thay đổi (diff). Bạn vội vàng tin vào lời AI báo \"đã xong\". Bạn tự ý mở rộng phạm vi công việc chỉ vì muốn giải quyết cho nhanh.</p>\n\n    <p>Dưới đây là một vài nguyên tắc vệ sinh quy trình làm việc (hygiene rules) của cá nhân tôi:</p>\n\n    <ul>\n      <li>Nếu bạn đã quá mệt mỏi để có thể đọc kỹ các thay đổi (diff) của mã nguồn, hãy dừng lại ngay.</li>\n      <li>Nếu bạn đang bực bội, tuyệt đối không sửa đổi mã nguồn bằng cảm xúc. Hãy ghi chép lại rõ ràng: Thực trạng quan sát được (observed) và Kết quả mong đợi (expected).</li>\n      <li>Nếu phiên làm việc đã quá dài, hãy thực hiện bước bàn giao (handoff).</li>\n      <li>Nếu một tác vụ đã vượt qua kiểm thử (pass), hãy commit code ngay lập tức trước khi bắt đầu một tác vụ mới.</li>\n      <li>Nếu câu prompt đầu tiên của bạn còn mơ hồ, hãy dành thêm thời gian viết lại thật rõ ràng trước khi gửi đi.</li>\n    </ul>\n\n    <p>Nghe thì có vẻ đơn giản, nhưng đó chính là những thói quen vệ sinh công việc thiết yếu. Những người sử dụng AI xuất sắc không phải là những người sở hữu những câu prompt hoa mỹ nhất. Họ là những người biết cách giữ cho quy trình làm việc của mình luôn sạch sẽ và ngăn nắp trong suốt một thời gian dài.</p>\n\n    <p>Chương này chỉ muốn bạn khắc sâu một điều duy nhất: <strong>AI có thể chạy rất nhanh, nhưng bạn phải là người chủ động đặt ra các cột mốc kiểm soát (checkpoint).</strong></p>\n\n    <p>Phiên làm việc gần nhất của bạn có checkpoint nào không, hay chỉ là một dòng hội thoại kéo dài bất bất tận?</p>"
+  },
+  {
+    "number": 8,
+    "title": "CHƯƠNG 8 — TOOLBOX VÀ LỜI KẾT",
+    "content": "<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/18-balance.png\" alt=\"Cân nhắc hai mặt vibe coding\">\n      <em class=\"caption\">Vibe coding có mặt sáng và mặt tối. Đi xa được hay không phụ thuộc vào cách bạn giữ cân bằng.</em>\n    </p>\n<p>Nếu bảy chương trước là cách nghĩ và cách làm, chương này là hộp đồ nghề.</p>\n<p>Tôi gom vào đây những thứ bạn có thể sao chép ra dùng ngay: cheat sheet, template, Reviewer/Patcher frame, các recipe thành công, và cả các anti-recipe nên tránh. Cuối chương là phần tôi muốn nói thẳng về hai mặt của vibe coding, vì nếu chỉ kể mặt sáng thì không công bằng.</p>\n<p>Đừng cố dùng tất cả template cùng lúc. Hãy chọn 2-3 cái phù hợp với workflow hiện tại, dùng thật, sửa thật, rồi mới thêm.</p>\n<h2 id=\"cheat-sheet-truoc-khi-gui-prompt\">CHEAT SHEET TRƯỚC KHI GỬI PROMPT</h2>\n<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/19-cheatsheet.png\" alt=\"Cheat sheet trên 1 tờ giấy\">\n      <em class=\"caption\">Một trang là đủ để kéo prompt từ mơ hồ về rõ ràng.</em>\n    </p>\n<p>Trước khi bấm Enter cho một prompt quan trọng, hỏi nhanh:</p>\n<ol>\n<li><p><strong>Action rõ chưa?</strong>\nAI cần review, fix, debug, refactor, design, deploy, hay summarize?</p>\n</li>\n<li><p><strong>Target rõ chưa?</strong>\nCó file/path, route, component, log, screenshot, hoặc artifact cụ thể?</p>\n</li>\n<li><p><strong>Current/desired có chưa?</strong>\nHiện tại đang thế nào, mong muốn thế nào?</p>\n</li>\n<li><p><strong>Evidence có chưa?</strong>\nCó error thật, output thật, reproduction thật?</p>\n</li>\n<li><p><strong>Out of scope có chưa?</strong>\nCái gì không được đụng?</p>\n</li>\n<li><p><strong>Verification có chưa?</strong>\nLàm sao biết đã đúng?</p>\n</li>\n</ol>\n<p>Nếu thiếu 2-3 câu trong checklist này, prompt của bạn chưa sẵn sàng cho task lớn.</p>\n<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/16-cheat-b.png\" alt=\"Pre-send checklist 6 câu\">\n      <em class=\"caption\">Sáu câu hỏi nhỏ trước khi gửi thường rẻ hơn sáu vòng sửa sau đó.</em>\n    </p>\n<p>Một prompt tối thiểu tốt:</p>\n<pre><code class=\"language-text\">Fix &lt;issue&gt;.\n\nTarget:\n- `&lt;file/path&gt;`\n\nCurrent:\n- &lt;hành vi hiện tại&gt;\n\nDesired:\n- &lt;hành vi đúng&gt;\n\nOut of scope:\n- &lt;cái không được đổi&gt;\n\nVerify:\n- &lt;test hoặc manual check&gt;\n</code></pre>\n<p>Bạn có thể thêm role, output format, plan, hoặc evidence tùy task. Nhưng nếu thiếu target, context, constraint, verify, hãy cẩn thận.</p>\n<h2 id=\"ba-thoi-quen-vinh-vien\">BA THÓI QUEN VĨNH VIỄN</h2>\n<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/16-cheat-c.png\" alt=\"Ba thói quen vĩnh viễn\">\n      <em class=\"caption\">Prompt tốt là thói quen, không phải mẹo một lần.</em>\n    </p>\n<p>Nếu chỉ giữ ba thói quen sau khi đọc cuốn sách này, tôi chọn:</p>\n<p><strong>1. Current vs desired.</strong></p>\n<p>Đừng chỉ nói &quot;sửa&quot;. Nói hiện tại đang sai thế nào và đúng phải thế nào.</p>\n<p><strong>2. Out of scope.</strong></p>\n<p>Đừng chỉ nói cần làm gì. Nói cái gì không được đụng.</p>\n<p><strong>3. Verify.</strong></p>\n<p>Đừng nhận &quot;done&quot; như kết quả. Bắt AI chứng minh bằng test, build, reproduction, browser, hoặc checklist.</p>\n<p>Ba thói quen này không làm bạn thành prompt engineer màu mè. Chúng làm bạn thành người làm việc rõ ràng hơn.</p>\n<h2 id=\"bo-template-copy-paste\">BỘ TEMPLATE COPY-PASTE</h2>\n<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/17-templates-b.png\" alt=\"Bộ 10 templates copy-paste\">\n      <em class=\"caption\">Template tốt không thay suy nghĩ. Nó giúp bạn bắt đầu từ một cấu trúc đúng.</em>\n    </p>\n<h3 id=\"1-code-change-nho\">1. Code change nhỏ</h3>\n<pre><code class=\"language-text\">Patch &lt;small change&gt;.\n\nTarget:\n- `&lt;file&gt;`\n\nRequirements:\n- &lt;requirement 1&gt;\n- &lt;requirement 2&gt;\n\nOut of scope:\n- &lt;non-goal&gt;\n\nVerify:\n- &lt;test/build/manual check&gt;\n</code></pre>\n<h3 id=\"2-debug-bug\">2. Debug bug</h3>\n<pre><code class=\"language-text\">Debug &lt;bug&gt;.\n\nReproduction:\n1. ...\n2. ...\n3. ...\n\nObserved:\n&lt;actual log/output&gt;\n\nExpected:\n&lt;correct behavior&gt;\n\nPlease inspect first, explain root cause, patch smallest fix, rerun reproduction.\n</code></pre>\n<h3 id=\"3-ui-review\">3. UI review</h3>\n<pre><code class=\"language-text\">Review and patch UI for `&lt;component/path&gt;`.\n\nUser goal:\n- &lt;what user is trying to do&gt;\n\nCurrent issue:\n- &lt;hierarchy/spacing/responsive/copy/state issue&gt;\n\nDesign direction:\n- &lt;product style&gt;\n\nOut of scope:\n- No redesign outside this component.\n- No new component library.\n\nVerify:\n- 375px mobile.\n- 1280px desktop.\n</code></pre>\n<h3 id=\"4-safe-ops\">4. Safe ops</h3>\n<pre><code class=\"language-text\">Help debug &lt;deploy/server issue&gt;.\n\nEnvironment:\n- &lt;local/staging/production&gt;\n\nSafety:\n- Read-only inspection first.\n- Do not run destructive commands.\n- Do not print secrets.\n- Ask before changing remote state.\n\nEvidence:\n&lt;sanitized log&gt;\n\nReturn:\n1. Likely root cause.\n2. Read-only checks.\n3. Proposed fix.\n</code></pre>\n<h3 id=\"5-session-handoff\">5. Session handoff</h3>\n<pre><code class=\"language-text\">Stop patching.\n\nCreate a handoff:\n- Original goal\n- Current status\n- Files changed\n- What works\n- What is still broken\n- Verification run\n- Constraints to preserve\n- Next prompt for fresh session\n</code></pre>\n<h3 id=\"6-review-before-commit\">6. Review before commit</h3>\n<pre><code class=\"language-text\">Review current diff before commit.\n\nFocus:\n1. Bugs or regressions.\n2. Scope creep.\n3. Missing verification.\n4. Risky changes.\n\nReturn findings first, with file/path references.\nDo not patch unless I ask.\n</code></pre>\n<p>Bạn không cần dùng đúng từng chữ. Nhưng hãy giữ cấu trúc: target, context, scope, verify.</p>\n<h2 id=\"reviewerpatcher-frame\">REVIEWER/PATCHER FRAME</h2>\n<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/18-reviewer-open.png\" alt=\"Template Reviewer/Patcher xuất hiện lặp lại trong top 10 best outcome\">\n      <em class=\"caption\">Review trước, patch sau: hai vai trò trên cùng một đầu.</em>\n    </p>\n<p>Nếu phải chọn một template mạnh nhất cho các tác vụ phức tạp, tôi chọn Reviewer/Patcher.</p>\n<pre><code class=\"language-text\">You are reviewing AND PATCHING &lt;artifact_type&gt; for &lt;project&gt;.\nThe plan/document is at `&lt;path&gt;` (read it from disk).\n\nRelevant code locations:\n- `&lt;file_1&gt;` — &lt;purpose&gt;\n- `&lt;file_2&gt;` — &lt;purpose&gt;\n- `&lt;file_3&gt;` — &lt;purpose&gt;\n\nFocus on:\n1. &lt;architectural criterion&gt;\n2. &lt;technical gaps / hidden bugs&gt;\n3. &lt;edge cases / tests&gt;\n4. &lt;user-facing consequences&gt;\n\nOut of scope:\n- &lt;non-goal 1&gt;\n- &lt;non-goal 2&gt;\n\nYou are not alone in the codebase. Do not revert edits made by others.\nYour write scope is only &lt;allowed path&gt;.\n\nReturn findings first, then patches, then verification.\n</code></pre>\n<p>Vì sao frame này work?</p>\n<ul>\n<li>&quot;reviewing&quot; khiến AI đọc và đánh giá trước.</li>\n<li>&quot;PATCHING&quot; nói kết quả cuối cùng phải có thay đổi cụ thể.</li>\n<li>Relevant files giảm grep mù.</li>\n<li>Numbered focus giữ thứ tự ưu tiên.</li>\n<li>Out of scope chống scope creep.</li>\n<li>&quot;You are not alone&quot; nhắc AI không revert việc của người khác.</li>\n<li>Findings first giúp bạn bắt lỗi trước khi patch quá xa.</li>\n</ul>\n<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/18-reviewer-close.png\" alt=\"Khi nghi ngờ, dùng nó\">\n      <em class=\"caption\">Task càng nhiều file, Reviewer/Patcher càng đáng dùng.</em>\n    </p>\n<p>Khi nào dùng:</p>\n<ul>\n<li>Review một plan/RFC trước khi implement.</li>\n<li>Audit security module.</li>\n<li>Refactor file lớn.</li>\n<li>Bug fix có root cause nhiều file.</li>\n<li>Code review trước merge.</li>\n</ul>\n<p>Khi nào không dùng:</p>\n<ul>\n<li>Đổi copy một dòng.</li>\n<li>Sửa typo.</li>\n<li>Brainstorm ý tưởng.</li>\n<li>Chat debug rất ngắn.</li>\n</ul>\n<p>Template mạnh không có nghĩa dùng mọi lúc. Dùng đúng lúc mới mạnh.</p>\n<h2 id=\"recipes-thang\">CÔNG THỨC THÀNH CÔNG</h2>\n<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/19-recipes-open.png\" alt=\"Catalog các recipe thắng và thua\">\n      <em class=\"caption\">Catalog pattern không phải kinh thánh. Nó là danh sách nên thử trước.</em>\n    </p>\n<p>Từ dữ liệu thực tế của tôi, dưới đây là một vài recipe đáng được ưu tiên:</p>\n<p><strong>1. Out of scope section</strong></p>\n<p>Đơn giản, ngắn, hiệu quả.</p>\n<pre><code class=\"language-text\">Out of scope:\n- Do not change billing logic.\n- Do not redesign UI.\n- Do not add dependencies.\n</code></pre>\n<p>Nếu chưa biết thêm gì vào prompt, thêm <code>Out of scope</code>.</p>\n<p><strong>2. Role frame</strong></p>\n<pre><code class=\"language-text\">You are a strict code reviewer focused on regressions.\n</code></pre>\n<p>Role giúp AI chọn lăng kính. Không cần dài.</p>\n<p><strong>3. Numbered focus</strong></p>\n<pre><code class=\"language-text\">Focus on:\n1. Correctness.\n2. Edge cases.\n3. Verification.\n</code></pre>\n<p>Đánh số giúp AI ít bỏ sót hơn và giúp bạn refer lại dễ hơn.</p>\n<p><strong>4. Read from disk</strong></p>\n<pre><code class=\"language-text\">Read `docs/billing-plan.md` from disk before patching.\n</code></pre>\n<p>Đừng để AI dựa vào bản bạn paste nếu file thật có thể đã đổi.</p>\n<p><strong>5. Verify with same reproduction</strong></p>\n<pre><code class=\"language-text\">Do not claim fixed until you rerun the same reproduction.\n</code></pre>\n<p>Câu này chống kiểu sửa xong đổi bài test.</p>\n<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/17-templates-d.png\" alt=\"Iterate template qua tuần\">\n      <em class=\"caption\">Recipe chỉ có giá trị khi bạn áp dụng, tự đo lường lại và điều chỉnh theo dự án của chính bạn.</em>\n    </p>\n<h2 id=\"anti-recipes-nen-ne\">ANTI-RECIPE NÊN TRÁNH</h2>\n<p>Một vài pattern đã làm tôi tốn rất nhiều thời gian:</p>\n<p><strong>1. &quot;Implement X in Y&quot; alone</strong></p>\n<pre><code class=\"language-text\">Implement dark mode in settings.\n</code></pre>\n<p>Nghe có cấu trúc, nhưng thiếu context, constraint, verify. Dễ tạo cảm giác an toàn giả.</p>\n<p><strong>2. Vague short</strong></p>\n<pre><code class=\"language-text\">fix\n</code></pre>\n<pre><code class=\"language-text\">tiếp\n</code></pre>\n<p>Nếu session đang rất rõ, có thể được. Với task mới, đừng.</p>\n<p><strong>3. Image-only</strong></p>\n<p>Screenshot không nói thay bạn phần &quot;vấn đề là gì&quot;.</p>\n<p><strong>4. Scope creep mid-session</strong></p>\n<pre><code class=\"language-text\">also write me a video script\n</code></pre>\n<p>trong session đang debug auth. Đây là cách làm context bẩn nhanh nhất.</p>\n<p><strong>5. Trusting &quot;done&quot;</strong></p>\n<p>AI nói done không có nghĩa app chạy. Chỉ verification mới có nghĩa.</p>\n<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/19-recipes-close.png\" alt=\"Bản đồ pattern, không phải kinh thánh\">\n      <em class=\"caption\">Dữ liệu chỉ để tham khảo hướng đi. Bạn vẫn phải kiểm chứng bằng dự án thực tế của chính bạn.</em>\n    </p>\n<h2 id=\"mat-sang\">MẶT SÁNG</h2>\n<p>Vibe coding có mặt sáng rất thật.</p>\n<p>Nó giúp người mới chạm vào sản phẩm nhanh hơn. Trước đây, để build một app có auth, database, UI, deploy, bạn phải đi qua rất nhiều cổng. Giờ AI có thể kéo bạn qua những đoạn cú pháp và boilerplate nhàm chán, để bạn thấy flow sản phẩm sớm hơn.</p>\n<p>Nó giúp người có kinh nghiệm thử ý tưởng nhanh hơn. Một prototype không còn mất cả tuần. Một refactor có thể được AI làm phần cơ học. Một bug có thể được phân tích với nhiều giả thuyết hơn.</p>\n<p>Nó cũng giúp tôi học nhanh hơn. Khi AI giải thích một patch, tôi có thể hỏi tiếp: vì sao chọn cách này, trade-off là gì, có edge case nào không, test nào nên thêm. Nếu dùng đúng, AI không chỉ viết code. Nó trở thành một không gian để tôi cùng suy nghĩ.</p>\n<h2 id=\"mat-toi\">MẶT TỐI</h2>\n<p>Nhưng vibe coding cũng có mặt tối.</p>\n<p>Nó có thể làm bạn lười đọc. Vì AI trả lời nhanh, bạn dễ bỏ qua diff.</p>\n<p>Nó có thể làm bạn lười học nền tảng. Vì ứng dụng chạy được, bạn tưởng bản thân đã hiểu.</p>\n<p>Nó có thể tạo nợ kỹ thuật rất nhanh. Một người code chậm tạo nợ chậm. AI tạo nợ với tốc độ 200 dòng mỗi phút.</p>\n<p>Nó có thể làm bạn nghiện cảm giác tiến bộ giả. Mỗi prompt sinh ra code, terminal nhảy, file đổi, có vẻ productive. Nhưng nếu cuối ngày app không ổn hơn, đó không phải tiến bộ.</p>\n<p>Nó cũng có thể làm bạn mất tiếng nói riêng. Nếu mọi quyết định copy từ AI, sản phẩm của bạn sẽ có cảm giác chung chung. AI giỏi tổng hợp cái phổ biến. Bạn vẫn phải giữ taste, context, và mục tiêu.</p>\n<h2 id=\"can-bang\">CÂN BẰNG</h2>\n<p class=\"image-container\">\n      <img src=\"https://howvibecode.com/books/book-1/images/20-closing.png\" alt=\"Đi tiếp với người bạn AI\">\n      <em class=\"caption\">AI là bạn đồng hành mạnh, nhưng tay lái vẫn là của bạn.</em>\n    </p>\n<p>Tôi không muốn bạn đọc cuốn sách này xong rồi sinh ra sợ hãi AI. Tôi vẫn dùng AI mỗi ngày. Nhưng tôi cũng không muốn bạn thần tượng nó quá mức.</p>\n<p>Sự cân bằng của tôi hiện tại là:</p>\n<ul>\n<li>Dùng AI để viết nháp (draft), nhưng tôi tự mình review.</li>\n<li>Dùng AI để debug, nhưng bằng chứng phải từ hệ thống thật.</li>\n<li>Dùng AI để refactor, nhưng scope phải rõ.</li>\n<li>Dùng AI để học, nhưng không bỏ qua nền tảng.</li>\n<li>Dùng AI để ship nhanh, nhưng không bỏ qua verification.</li>\n</ul>\n<p>Bạn không cần trở thành prompt engineer chuyên nghiệp. Bạn chỉ cần trở thành người giao việc rõ ràng, kiểm chứng nghiêm túc, và biết dừng đúng lúc.</p>\n<p>Nếu bạn mới bắt đầu, hãy làm ba việc:</p>\n<ol>\n<li>Lưu lại prompt tốt nhất của bạn trong tuần này.</li>\n<li>Thêm <code>Out of scope</code> vào prompt code-change tiếp theo.</li>\n<li>Không nhận một patch quan trọng nếu chưa có verification.</li>\n</ol>\n<p>Nhỏ vậy thôi. Nhưng làm đủ lâu, nó đổi cách bạn làm việc.</p>\n<p>Vibe coding không phải con đường tắt để khỏi học. Nó là một cách mới để học trong khi xây. Nếu bạn giữ được điều đó, AI không lấy mất tay nghề của bạn. Nó làm tay nghề của bạn có lực hơn.</p>\n<p>Câu hỏi cuối cùng: prompt tiếp theo của bạn sẽ là một cú ném vào máy đánh bạc, hay là một brief rõ ràng cho một cộng sự rất nhanh?</p>"
+  }
+];
+  </script>
+
+  <!-- Interactive Logic -->
+  <script>
+    let activePane = 'toolbox';
+    let currentChapterIndex = 0;
+    let viewMode = 'a4'; // 'a4' or 'modern'
+    let currentTheme = 'dark';
+
+    // Theme toggle logic
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const html = document.documentElement;
+      if (html.getAttribute('data-theme') === 'light') {
+        html.removeAttribute('data-theme');
+        currentTheme = 'dark';
+        document.getElementById('theme-toggle').innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+      } else {
+        html.setAttribute('data-theme', 'light');
+        currentTheme = 'light';
+        document.getElementById('theme-toggle').innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+      }
+    });
+
+    // Populate Sidebar Chapters
+    window.addEventListener('DOMContentLoaded', () => {
+      const nav = document.getElementById('chapters-nav');
+      if (window.chapters && window.chapters.length > 0) {
+        window.chapters.forEach((ch, idx) => {
+          const div = document.createElement('div');
+          div.className = 'nav-item';
+          div.id = `nav-ch-${idx}`;
+          div.onclick = () => showChapter(idx);
+          div.innerHTML = `
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            ${ch.title}
+          `;
+          nav.appendChild(div);
+        });
+      }
+      loadTemplateFields();
+      showPane('toolbox');
+    });
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function showPane(paneId) {
+      activePane = paneId;
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      
+      if (paneId === 'toolbox') {
+        document.getElementById('pane-toolbox').style.display = 'grid';
+        document.getElementById('pane-reader').style.display = 'none';
+        document.getElementById('pane-title').innerText = 'Prompt Generator';
+        document.getElementById('reader-controls').style.display = 'none';
+        document.querySelector('.nav-item[onclick*="toolbox"]').classList.add('active');
+      } else {
+        document.getElementById('pane-toolbox').style.display = 'none';
+        document.getElementById('pane-reader').style.display = 'flex';
+        document.getElementById('reader-controls').style.display = 'flex';
+      }
+      
+      // Close sidebar on mobile after clicking
+      document.getElementById('sidebar').classList.remove('open');
+    }
+
+    function showChapter(idx) {
+      currentChapterIndex = idx;
+      showPane('reader');
+      
+      document.getElementById(`nav-ch-${idx}`).classList.add('active');
+      const ch = window.chapters[idx];
+      document.getElementById('pane-title').innerText = ch.title;
+
+      // Set content
+      document.getElementById('reader-a4').innerHTML = `<h1>${ch.title}</h1>` + ch.content;
+      document.getElementById('reader-modern').innerHTML = `<h1>${ch.title}</h1>` + ch.content;
+      
+      updateViewModeElements();
+    }
+
+    function toggleViewMode() {
+      viewMode = (viewMode === 'a4') ? 'modern' : 'a4';
+      updateViewModeElements();
+    }
+
+    function updateViewModeElements() {
+      const a4 = document.getElementById('reader-a4');
+      const modern = document.getElementById('reader-modern');
+      const toggle = document.getElementById('view-mode-toggle').querySelector('span');
+
+      if (viewMode === 'a4') {
+        a4.style.display = 'block';
+        modern.style.display = 'none';
+        toggle.innerText = 'Đọc Chế Độ: Sách A4';
+      } else {
+        a4.style.display = 'none';
+        modern.style.display = 'block';
+        toggle.innerText = 'Đọc Chế Độ: Responsive';
+      }
+    }
+
+    // Prompt generator fields definition
+    const fieldTemplates = {
+      mvp: [
+        { id: 'issue', label: 'Lỗi / Yêu Cầu Cần Sửa (Issue/Goal)', type: 'text', placeholder: 'ví dụ: Sửa lỗi auth route callback trả về 500' },
+        { id: 'target', label: 'Tệp / Đường Dẫn Mục Tiêu (Target Paths)', type: 'textarea', placeholder: 'ví dụ: - `routes/auth.py`' },
+        { id: 'current', label: 'Hành Vi Hiện Tại (Current Behavior)', type: 'textarea', placeholder: 'ví dụ: Nhận được client callback, backend in lỗi traceback NoneType error.' },
+        { id: 'desired', label: 'Hành Vi Mong Muốn (Desired Behavior)', type: 'textarea', placeholder: 'ví dụ: Redirect về trang login kèm error query param.' },
+        { id: 'scope', label: 'Phạm Vi Cấm Thay Đổi (Out of Scope)', type: 'textarea', placeholder: 'ví dụ: - Không đổi cơ chế session helper.' },
+        { id: 'verify', label: 'Cách Kiểm Chứng (Verification)', type: 'textarea', placeholder: 'ví dụ: Chạy `pytest tests/test_auth.py` và kiểm tra UI login.' }
+      ],
+      small_change: [
+        { id: 'change', label: 'Thay Đổi Cụ Thể (Small Change)', type: 'text', placeholder: 'ví dụ: Thêm hàm helper decode JWT token.' },
+        { id: 'target', label: 'Đường Dẫn Tệp (Target)', type: 'text', placeholder: 'ví dụ: `src/utils/auth.js`' },
+        { id: 'reqs', label: 'Yêu Cầu Chi Tiết (Requirements)', type: 'textarea', placeholder: 'ví dụ: - Hàm trả về null nếu token hết hạn\n- Hỗ trợ HS256' },
+        { id: 'scope', label: 'Ngoại Lệ (Out of Scope)', type: 'text', placeholder: 'ví dụ: Không cài thêm thư viện npm mới' },
+        { id: 'verify', label: 'Xác Minh (Verify)', type: 'text', placeholder: 'ví dụ: npm run build & run test' }
+      ],
+      debug: [
+        { id: 'bug', label: 'Bug Description', type: 'text', placeholder: 'Mô tả ngắn gọn về bug' },
+        { id: 'repro', label: 'Các Bước Tái Hiện (Reproduction Steps)', type: 'list', placeholder: 'Bước 1: ...' },
+        { id: 'observed', label: 'Kết Quả Thực Tế (Observed Output/Log)', type: 'textarea', placeholder: 'Dán log lỗi hoặc mô tả hành vi lỗi ở đây' },
+        { id: 'expected', label: 'Kết Quả Mong Đợi (Expected Output)', type: 'textarea', placeholder: 'Hành vi đúng như thế nào' }
+      ],
+      ui_review: [
+        { id: 'path', label: 'Đường Dẫn Component/UI Path', type: 'text', placeholder: 'ví dụ: `components/Navbar.tsx`' },
+        { id: 'goal', label: 'Mục Tiêu Người Dùng (User Goal)', type: 'textarea', placeholder: 'ví dụ: Người dùng muốn chuyển tab nhanh trên mobile.' },
+        { id: 'issue', label: 'Vấn Đề Giao Diện Hiện Tại', type: 'textarea', placeholder: 'ví dụ: Tab bị tràn khỏi scrollview trên màn hình 375px.' },
+        { id: 'direction', label: 'Định Hướng Thiết Kế (Style Direction)', type: 'text', placeholder: 'ví dụ: Sử dụng Tailwind flex scrollbar-none' },
+        { id: 'scope', label: 'Phạm Vi Cấm Thay Đổi', type: 'text', placeholder: 'Không import thêm thư viện UI nào khác' },
+        { id: 'verify', label: 'Thiết Bị Cần Test (Verify Devices)', type: 'text', placeholder: 'ví dụ: Test trên mobile 375px và desktop 1280px' }
+      ],
+      safe_ops: [
+        { id: 'issue', label: 'Mô Tả Lỗi Hệ Thống (Ops Issue)', type: 'text', placeholder: 'Lỗi deploy hoặc lỗi database' },
+        { id: 'env', label: 'Môi Trường (Environment)', type: 'select', options: ['Local', 'Staging', 'Production'] },
+        { id: 'safety', label: 'Ràng Buộc An Toàn (Safety Rules)', type: 'textarea', placeholder: '- Chỉ inspect log trước\n- Tuyệt đối không xóa dữ liệu\n- Hỏi ý kiến trước khi đổi config' },
+        { id: 'evidence', label: 'Bằng Chứng / Logs (Evidence)', type: 'textarea', placeholder: 'Dán logs máy chủ đã ẩn thông tin nhạy cảm' }
+      ],
+      handoff: [
+        { id: 'goal', label: 'Mục Tiêu Ban Đầu (Original Goal)', type: 'text', placeholder: 'Đang làm tính năng gì' },
+        { id: 'status', label: 'Trạng Thái Hiện Tại (Current Status)', type: 'text', placeholder: 'Đã đi đến đâu' },
+        { id: 'changed', label: 'Các Tệp Đã Thay Đổi (Files Changed)', type: 'textarea', placeholder: 'Danh sách files' },
+        { id: 'works', label: 'Phần Đã Chạy Tốt (What Works)', type: 'textarea', placeholder: 'Những thứ đã verify ok' },
+        { id: 'broken', label: 'Phần Còn Lỗi (What is Broken)', type: 'textarea', placeholder: 'Những lỗi còn kẹt' },
+        { id: 'constraints', label: 'Ràng Buộc Cần Bảo Vệ (Constraints to Preserve)', type: 'textarea', placeholder: 'Lưu ý cho phiên sau' }
+      ],
+      reviewer_patcher: [
+        { id: 'type', label: 'Loại Tài Liệu (Artifact Type)', type: 'text', placeholder: 'ví dụ: implementation plan / code' },
+        { id: 'project', label: 'Tên Dự Án (Project)', type: 'text', placeholder: 'ví dụ: E-commerce Refactoring' },
+        { id: 'path', label: 'Đường dẫn Plan / Doc', type: 'text', placeholder: 'ví dụ: `docs/migration-plan.md`' },
+        { id: 'files', label: 'Các Tệp Liên Quan (Relevant Code Files)', type: 'textarea', placeholder: '- `src/db.js` (Database pool)\n- `src/user.js` (User actions)' },
+        { id: 'focus', label: 'Trọng Tâm Cần Soát (Focus Areas)', type: 'textarea', placeholder: '1. Regressions\n2. SQL injection\n3. Edge cases' },
+        { id: 'scope', label: 'Ngoại Lệ (Out of Scope)', type: 'textarea', placeholder: '- Không thay đổi table schema\n- Không viết lại test suite mới' },
+        { id: 'write', label: 'Phạm Vi Cho Phép Sửa (Write Scope)', type: 'text', placeholder: 'chỉ cho phép sửa trong thư mục `src/controllers/`' }
+      ]
+    };
+
+    function loadTemplateFields() {
+      const tKey = document.getElementById('template-select').value;
+      const fields = fieldTemplates[tKey];
+      const container = document.getElementById('dynamic-fields-container');
+      container.innerHTML = '';
+
+      fields.forEach(f => {
+        const div = document.createElement('div');
+        div.className = 'input-group';
+
+        const label = document.createElement('label');
+        label.innerText = f.label;
+        div.appendChild(label);
+
+        if (f.type === 'text') {
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.id = `input-${f.id}`;
+          input.placeholder = f.placeholder;
+          input.oninput = updatePromptOutput;
+          div.appendChild(input);
+        } else if (f.type === 'textarea') {
+          const textarea = document.createElement('textarea');
+          textarea.id = `input-${f.id}`;
+          textarea.rows = 4;
+          textarea.placeholder = f.placeholder;
+          textarea.oninput = updatePromptOutput;
+          div.appendChild(textarea);
+        } else if (f.type === 'select') {
+          const select = document.createElement('select');
+          select.id = `input-${f.id}`;
+          select.onchange = updatePromptOutput;
+          f.options.forEach(opt => {
+            const o = document.createElement('option');
+            o.value = opt;
+            o.innerText = opt;
+            select.appendChild(o);
+          });
+          div.appendChild(select);
+        } else if (f.type === 'list') {
+          const listContainer = document.createElement('div');
+          listContainer.id = `list-container-${f.id}`;
+          
+          const addRow = (val = '') => {
+            const row = document.createElement('div');
+            row.className = 'dynamic-list-row';
+            row.innerHTML = `
+              <input type="text" class="list-item-input-${f.id}" value="${val}" placeholder="${f.placeholder}" oninput="updatePromptOutput()">
+              <button class="circle-btn" onclick="this.parentElement.remove(); updatePromptOutput();">-</button>
+            `;
+            listContainer.appendChild(row);
+          };
+
+          const addBtn = document.createElement('button');
+          addBtn.className = 'control-btn';
+          addBtn.style.alignSelf = 'flex-start';
+          addBtn.style.marginTop = '4px';
+          addBtn.innerText = '+ Thêm dòng';
+          addBtn.onclick = () => { addRow(); updatePromptOutput(); };
+
+          addRow('Bước 1: ');
+          
+          div.appendChild(listContainer);
+          div.appendChild(addBtn);
+        }
+
+        container.appendChild(div);
+      });
+
+      updatePromptOutput();
+    }
+
+    function updatePromptOutput() {
+      const tKey = document.getElementById('template-select').value;
+      const getVal = (id) => {
+        const el = document.getElementById(`input-${id}`);
+        return el ? el.value.trim() : '';
+      };
+
+      let output = '';
+
+      if (tKey === 'mvp') {
+        output = `Fix ${getVal('issue') || '<issue>'}.
+
+Target:
+${getVal('target') || '- <file/path>'}
+
+Current:
+- ${getVal('current') || '<hành vi hiện tại>'}
+
+Desired:
+- ${getVal('desired') || '<hành vi đúng>'}
+
+Out of scope:
+${getVal('scope') || '- <cái không được đổi>'}
+
+Verify:
+- ${getVal('verify') || '<test hoặc manual check>'}`;
+      } 
+      else if (tKey === 'small_change') {
+        output = `Patch ${getVal('change') || '<small change>'}.
+
+Target:
+- \`${getVal('target') || '<file>'}\`
+
+Requirements:
+${getVal('reqs') || '- <requirement 1>'}
+
+Out of scope:
+- ${getVal('scope') || '<non-goal>'}
+
+Verify:
+- ${getVal('verify') || '<test/build/manual check>'}`;
+      } 
+      else if (tKey === 'debug') {
+        const listInputs = document.querySelectorAll('.list-item-input-repro');
+        let reproSteps = '';
+        listInputs.forEach((inp, idx) => {
+          if (inp.value.trim()) {
+            reproSteps += `${idx + 1}. ${inp.value.trim()}\n`;
+          }
+        });
+        if (!reproSteps) reproSteps = '1. ...\n2. ...';
+
+        output = `Debug ${getVal('bug') || '<bug>'}.
+
+Reproduction:
+${reproSteps}
+Observed:
+${getVal('observed') || '<actual log/output>'}
+
+Expected:
+${getVal('expected') || '<correct behavior>'}
+
+Please inspect first, explain root cause, patch smallest fix, rerun reproduction.`;
+      } 
+      else if (tKey === 'ui_review') {
+        output = `Review and patch UI for \`${getVal('path') || '<component/path>'}\`.
+
+User goal:
+- ${getVal('goal') || '<what user is trying to do>'}
+
+Current issue:
+- ${getVal('issue') || '<hierarchy/spacing/responsive/copy/state issue>'}
+
+Design direction:
+- ${getVal('direction') || '<product style>'}
+
+Out of scope:
+- ${getVal('scope') || 'No redesign outside this component.'}
+- No new component library.
+
+Verify:
+- ${getVal('verify') || '375px mobile.'}`;
+      } 
+      else if (tKey === 'safe_ops') {
+        output = `Help debug ${getVal('issue') || '<deploy/server issue>'}.
+
+Environment:
+- ${getVal('env')}
+
+Safety:
+${getVal('safety') || '- Read-only inspection first.\n- Do not run destructive commands.'}
+
+Evidence:
+${getVal('evidence') || '<sanitized log>'}
+
+Return:
+1. Likely root cause.
+2. Read-only checks.
+3. Proposed fix.`;
+      } 
+      else if (tKey === 'handoff') {
+        output = `Stop patching.
+
+Create a handoff:
+- Original goal: ${getVal('goal') || '<goal>'}
+- Current status: ${getVal('status') || '<status>'}
+- Files changed:
+${getVal('changed') || '  - <file>'}
+- What works:
+${getVal('works') || '  - <working feature>'}
+- What is still broken:
+${getVal('broken') || '  - <broken feature>'}
+- Verification run
+- Constraints to preserve
+- Next prompt for fresh session`;
+      } 
+      else if (tKey === 'reviewer_patcher') {
+        output = `You are reviewing AND PATCHING ${getVal('type') || '<artifact_type>'} for ${getVal('project') || '<project>'}.
+The plan/document is at \`${getVal('path') || '<path>'}\` (read it from disk).
+
+Relevant code locations:
+${getVal('files') || '- `<file_1>` — <purpose>'}
+
+Focus on:
+${getVal('focus') || '1. <architectural criterion>\n2. <technical gaps>'}
+
+Out of scope:
+${getVal('scope') || '- <non-goal 1>'}
+
+You are not alone in the codebase. Do not revert edits made by others.
+Your write scope is only ${getVal('write') || '<allowed path>'}.
+
+Return findings first, then patches, then verification.`;
+      }
+
+      document.getElementById('prompt-output-preview').innerText = output;
+    }
+
+    function copyPromptOutput() {
+      const text = document.getElementById('prompt-output-preview').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('copy-toast');
+        toast.className = 'copy-toast show';
+        setTimeout(() => {
+          toast.className = 'copy-toast';
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

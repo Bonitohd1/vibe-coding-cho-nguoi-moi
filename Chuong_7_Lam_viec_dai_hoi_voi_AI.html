@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Chương 7 — Làm việc dài hơi với AI</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 25mm 20mm 25mm 30mm; /* trên, phải, dưới, trái */
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f0f2f5;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    .page-a4 {
+      width: 794px;
+      min-height: 1123px;
+      margin: 20px auto;
+      padding: 40px 60px 40px 80px; /* tương ứng lề in */
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+      .page-a4 {
+        margin: 0;
+        box-shadow: none;
+        padding: 0;
+        width: 100%;
+        min-height: auto;
+      }
+    }
+
+    p {
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      text-align: justify;
+      margin-top: 6pt;
+      margin-bottom: 6pt;
+      text-indent: 1.27cm; /* Thụt lề đầu dòng chuẩn văn bản */
+    }
+
+    /* Paragraph containing images shouldn't have indent */
+    p.image-container {
+      text-indent: 0;
+      text-align: center;
+      margin-top: 12pt;
+      margin-bottom: 12pt;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 6pt auto;
+    }
+
+    em.caption {
+      font-size: 11pt;
+      font-style: italic;
+      color: #555555;
+      display: block;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 16pt;
+      font-weight: bold;
+      text-align: center;
+      margin: 24pt 0 12pt 0;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 14pt;
+      font-weight: bold;
+      color: #2f5597;
+      border-bottom: 2px solid #2f5597;
+      padding-bottom: 4px;
+      margin-top: 24pt;
+      margin-bottom: 12pt;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    ul, ol {
+      margin-top: 6pt;
+      margin-bottom: 6pt;
+      padding-left: 20px;
+    }
+
+    li {
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      text-align: justify;
+      margin-bottom: 4pt;
+    }
+
+    pre {
+      background-color: #f5f5f5;
+      border: 1px solid #cccccc;
+      padding: 10px;
+      margin: 12pt 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11pt;
+      background-color: #f5f5f5;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    pre code {
+      background-color: transparent;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    strong {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-a4">
+    <h1>CHƯƠNG 7 — LÀM VIỆC DÀI HƠI VỚI AI</h1>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/15-long-session.png" alt="Phiên làm việc dài và nút reset">
+      <em class="caption">Vấn đề của phiên làm việc dài không phải là độ dài. Vấn đề là không có điểm thiết lập lại (reset).</em>
+    </p>
+
+    <p>Một prompt tốt giúp bạn bắt đầu. Một quy trình làm việc (workflow) tốt giúp bạn đi xa.</p>
+
+    <p>Khi mới dùng AI, tôi rất tiếc ngữ cảnh (context). Phiên làm việc nào đang có nhiều lịch sử là tôi muốn giữ. Tôi nghĩ AI đã "biết" dự án rồi, mở phiên làm việc mới sẽ mất công giải thích lại. Nên tôi cứ tiếp tục.</p>
+
+    <p>Rồi phiên làm việc từ 30 lượt chat thành 60 lượt. 60 thành 100. Đến lúc đó AI bắt đầu trộn lỗi cũ với yêu cầu mới, nhắc lại tệp đã đổi nhưng không còn đúng, hoặc sửa một thứ đã bị tôi hoàn tác (revert). Tôi thì cũng mệt, nên prompt càng lúc càng ngắn và bực dọc.</p>
+
+    <p>Đó là lúc tôi hiểu: <strong>nguồn ngữ cảnh (context) dài không tự động có nghĩa là ngữ cảnh tốt.</strong></p>
+
+    <h2>Context window đầy dần</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/12-session-b.png" alt="Cửa sổ ngữ cảnh đầy dần">
+      <em class="caption">Ngữ cảnh giống như bàn làm việc. Đặt quá nhiều thứ lên, thứ quan trọng sẽ bị che khuất.</em>
+    </p>
+
+    <p>AI làm việc trong cửa sổ ngữ cảnh (context window). Bạn có thể tưởng tượng nó như một cái bàn làm việc. Đầu phiên, bàn sạch sẽ. Bạn đặt mục tiêu, tệp tin, nhật ký lỗi (log), kế hoạch lên. AI nhìn nhận khá rõ ràng.</p>
+
+    <p>Sau 50 lượt chat, trên bàn có:</p>
+
+    <ul>
+      <li>Lỗi ban đầu.</li>
+      <li>Bản vá đã thử nghiệm.</li>
+      <li>Bản vá bị hoàn tác (revert).</li>
+      <li>Một yêu cầu phụ thêm vào.</li>
+      <li>Một ảnh chụp màn hình cũ.</li>
+      <li>Một nhật ký lỗi (log) không còn đúng thực tế.</li>
+      <li>Một tệp tin đã bị thay đổi sau đó.</li>
+      <li>Một câu "thực ra, cũng..." (actually, also...) từ 20 lượt chat trước.</li>
+    </ul>
+
+    <p>AI vẫn trả lời trôi chảy, nên bạn tưởng nó còn nắm bắt được hết. Nhưng thực ra, những tín hiệu quan trọng đã bị nhiễu sóng.</p>
+
+    <p>Không phải cứ phiên làm việc dài là xấu. Phiên làm việc dài có thể rất tốt nếu có cột mốc (milestone) rõ ràng. Nhưng nếu phiên làm việc dài mà mục tiêu trôi dạt, đó chính là bạn đang nợ ngữ cảnh.</p>
+
+    <h2>Ba tín hiệu nên thiết lập lại (reset)</h2>
+
+    <p>Tôi thường thiết lập lại (reset) phiên làm việc khi thấy một trong ba tín hiệu sau:</p>
+
+    <p><strong>1. AI bắt đầu sửa ngoài phạm vi (scope).</strong></p>
+
+    <p>Bạn yêu cầu sửa thanh bên trên điện thoại (mobile sidebar), nó lại đi thay đổi cả bộ cung cấp giao diện (theme provider). Có thể vì prompt của bạn chưa rõ ràng. Cũng có thể vì ngữ cảnh đã bị trôi lệch quá xa.</p>
+
+    <p><strong>2. Bạn phải nhắc lại cùng một điều quá nhiều lần.</strong></p>
+
+    <pre><code>Don't change billing. (Đừng thay đổi phần thanh toán.)</code></pre>
+
+    <p>Nếu bạn phải nhắc đến lần thứ ba, hãy mở một phiên làm việc mới với các ràng buộc rõ ràng ngay từ đầu.</p>
+
+    <p><strong>3. Phiên làm việc vượt quá 70-80 lượt chat mà tác vụ chính vẫn chưa xong.</strong></p>
+
+    <p>Đây không phải là một con số thần bí. Nó chỉ là kinh nghiệm thực tế. Trong kho dữ liệu của tôi, các phiên làm việc trên 100 lượt chat hiếm khi mang lại kết quả sạch sẽ. Càng gần đến giới hạn đó, việc thiết lập lại (reset) càng rẻ hơn việc cố gắng sửa tiếp.</p>
+
+    <h2>Reset không phải là bỏ cuộc</h2>
+
+    <p>Một bước thiết lập lại (reset) tốt là một cuộc bàn giao (handoff) có cấu trúc:</p>
+
+    <pre><code>Stop here. Do not patch.
+
+Create a handoff for a fresh session:
+1. Original goal.
+2. Current status.
+3. Files changed.
+4. What works now.
+5. What is still broken.
+6. Commands/tests already run.
+7. Constraints that must be preserved.
+8. Recommended next prompt.</code></pre>
+
+    <p>Sau đó, bạn mở một phiên làm việc mới và gõ:</p>
+
+    <pre><code>Continue from this handoff.
+
+&lt;dán phần bàn giao ở trên vào&gt;
+
+Before patching:
+- Re-read the listed files from disk.
+- Confirm current state.
+- Then propose the smallest next fix.</code></pre>
+
+    <p>Yêu cầu "đọc lại từ đĩa" (re-read from disk) cực kỳ quan trọng. Đừng để phiên làm việc mới chỉ tin vào phần tóm tắt (summary). Tóm tắt chỉ là bản đồ, còn dữ liệu thực tế trên đĩa mới là vùng đất thực.</p>
+
+    <h2>Cột mốc (Milestone) cho phiên làm việc dài</h2>
+
+    <p>Nếu đó là một tác vụ lớn, đừng chờ đến lúc rối ren mới thiết lập lại. Hãy chia nhỏ thành các cột mốc (milestone) ngay từ đầu.</p>
+
+    <p>Ví dụ khi tái cấu trúc (refactor) một mô-đun lớn:</p>
+
+    <pre><code>We will do this refactor in milestones.
+
+Milestone 1:
+- Inspect current behavior.
+- Write characterization tests if feasible.
+- No behavior change.
+
+Milestone 2:
+- Extract helper functions.
+- Preserve public API.
+
+Milestone 3:
+- Remove duplicate code.
+- Run full verification.
+
+Only work on Milestone 1 now.</code></pre>
+
+    <p>AI rất thích nhảy sang Cột mốc 2 khi thấy việc đó dễ dàng. Bạn phải giữ nó lại đúng tiến độ.</p>
+
+    <p>Prompt ở giữa phiên làm việc:</p>
+
+    <pre><code>Stay on Milestone 1.
+Do not refactor yet.
+Only add tests that capture current behavior.</code></pre>
+
+    <p>Cột mốc giải quyết được hai việc: giảm phạm vi (scope) cho AI và giảm sự lo âu cho chính bạn. Bạn không còn cảm giác phải giải quyết cả một ngọn núi trong một câu prompt duy nhất.</p>
+
+    <h2>Bàn giao (Handoff) giữa người và AI</h2>
+
+    <p>Một bản bàn giao tốt không chỉ dành cho AI. Nó dành cho chính bạn vào ngày mai.</p>
+
+    <p>Sau một phiên làm việc dài, hãy yêu cầu AI:</p>
+
+    <pre><code>Write a human-readable session summary:
+- What I asked for.
+- What you changed.
+- Why those changes were made.
+- How to verify.
+- What remains risky.</code></pre>
+
+    <p>Đừng chấp nhận những bản tóm tắt quá chung chung. Nếu AI chỉ viết:</p>
+
+    <pre><code>Updated the UI and fixed bugs. (Đã cập nhật giao diện và sửa lỗi.)</code></pre>
+
+    <p>Hãy bắt nó viết lại cụ thể hơn:</p>
+
+    <pre><code>Be specific. Include file paths and exact behavior changed.</code></pre>
+
+    <p>Một bản tóm tắt chất lượng là một tài sản giá trị. Nó giúp bạn commit code, viết nhật ký thay đổi (changelog), mở issue mới, hoặc thiết lập lại phiên làm việc một cách trơn tru.</p>
+
+    <h2>Xây dựng thư viện prompt cá nhân</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/16-prompt-library.png" alt="Thư viện prompt cá nhân">
+      <em class="caption">Prompt tốt là một tài sản. Đừng để nó trôi mất trong lịch sử chat.</em>
+    </p>
+
+    <p>Sau một thời gian trải nghiệm, tôi nhận ra có những câu lệnh (prompt) tôi phải gõ đi gõ lại rất nhiều lần:</p>
+
+    <ul>
+      <li>Tìm và sửa lỗi (debug) khi có cách tái hiện lỗi (reproduction).</li>
+      <li>Đánh giá kế hoạch (review plan) trước khi triển khai (implement).</li>
+      <li>Vá lỗi giao diện tương thích (responsive UI).</li>
+      <li>Triển khai lên môi trường kiểm thử (staging) an toàn.</li>
+      <li>Thiết lập lại phiên làm việc dài.</li>
+      <li>Bàn giao (handoff) cho phiên làm việc mới.</li>
+      <li>Đánh giá sự khác biệt (review diff) trước khi commit code.</li>
+    </ul>
+
+    <p>Nếu một câu prompt đã cứu bạn đến hai lần, hãy lưu nó lại.</p>
+
+    <p>Thư viện prompt cá nhân không cần các công cụ phức tạp. Một thư mục đơn giản là đủ:</p>
+
+    <pre><code>prompts/
+  debug.md
+  ui-review.md
+  ops-safe-deploy.md
+  reviewer-patcher.md
+  session-handoff.md
+  commit-summary.md</code></pre>
+
+    <p>Mỗi tệp mẫu (template) nên chứa:</p>
+
+    <ul>
+      <li>Khi nào nên dùng.</li>
+      <li>Mẫu prompt (template).</li>
+      <li>Một ví dụ thực tế.</li>
+      <li>Các trường thông tin bắt buộc.</li>
+      <li>Các lỗi thường gặp cần tránh.</li>
+    </ul>
+
+    <p>Đừng tích trữ đến 100 template. Bạn sẽ không bao giờ dùng hết đâu. Hãy bắt đầu với 5 template bạn thấy mình cần dùng nhiều nhất.</p>
+
+    <h2>Template là tài sản sống</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/13-library-b.png" alt="Đầu tư tài sản template">
+      <em class="caption">Template không phải là câu thần chú. Nó là một tài sản sống, cần được cải tiến liên tục sau mỗi lần dùng.</em>
+    </p>
+
+    <p>Một template hiệu quả hôm nay có thể không còn phù hợp khi dự án thay đổi. Khi bạn chuyển từ một ứng dụng frontend nhỏ sang một hệ thống full-stack phức tạp, template UI cũ sẽ không còn đủ dùng. Khi bạn bắt đầu đưa sản phẩm lên môi trường thực tế (production), các mẫu vận hành (ops templates) phải bổ sung thêm các chốt chặn an toàn. Khi bạn sử dụng các công cụ mới, quy trình reset phiên làm việc cũng sẽ phải thay đổi theo.</p>
+
+    <p>Vì vậy, mỗi template nên có một phần ghi nhận phiên bản gọn nhẹ:</p>
+
+    <pre><code>## debug.md
+
+Last updated: 2026-05-08
+
+Use when:
+- Bug has reproducible behavior.
+- Need root cause before patch.
+
+Template:
+...
+
+Notes:
+- Add viewport for UI bugs.
+- Add sanitized logs for server bugs.</code></pre>
+
+    <p>Sau mỗi phiên làm việc hiệu quả, hãy tự hỏi:</p>
+
+    <pre><code>Yếu tố nào trong câu prompt này đã tạo nên sự khác biệt lớn nhất?</code></pre>
+
+    <p>Và sau mỗi phiên làm việc thất bại, hãy hỏi:</p>
+
+    <pre><code>Câu prompt đầu tiên của tôi đã thiếu sót điều gì?</code></pre>
+
+    <p>Đó là cách các template của bạn phát triển từ thực tế chiến đấu, chứ không phải từ lý thuyết suông.</p>
+
+    <h2>Ba mẫu template nên có ngay</h2>
+
+    <p>Nếu bạn chưa có thư viện prompt cho riêng mình, hãy bắt đầu ngay với ba mẫu dưới đây.</p>
+
+    <p><strong>1. Tìm và sửa lỗi bằng chứng cứ thực tế (Debug with evidence)</strong></p>
+
+    <pre><code>Debug &lt;bug&gt;.
+
+Reproduction:
+1. ...
+2. ...
+3. ...
+
+Observed:
+&lt;actual output/log/screenshot&gt;
+
+Expected:
+&lt;correct behavior&gt;
+
+Constraints:
+- ...
+
+Please inspect first, explain root cause, patch smallest fix, rerun reproduction.</code></pre>
+
+    <p><strong>2. Đánh giá và Vá lỗi (Reviewer/Patcher)</strong></p>
+
+    <pre><code>You are reviewing AND PATCHING &lt;artifact&gt; for &lt;project&gt;.
+
+Relevant files:
+- `&lt;path&gt;` — &lt;purpose&gt;
+
+Focus on:
+1. ...
+2. ...
+3. ...
+
+Out of scope:
+- ...
+
+Return findings first, then patch, then verification.</code></pre>
+
+    <p><strong>3. Bàn giao phiên làm việc (Session handoff)</strong></p>
+
+    <pre><code>Stop patching.
+Create a handoff:
+- Goal
+- Files changed
+- Current status
+- What works
+- What is broken
+- Verification run
+- Next prompt</code></pre>
+
+    <p>Ba mẫu template này sẽ bao quát hầu hết các phần công việc hàng ngày của bạn: sửa lỗi, đánh giá/vá lỗi, và thiết lập lại phiên làm việc.</p>
+
+    <h2>Đừng biến thư viện thành nghĩa địa</h2>
+
+    <p>Một sai lầm phổ biến khác là lưu trữ rất nhiều prompt nhưng chẳng bao giờ chạm đến chúng nữa. Thư viện prompt của bạn sẽ nhanh chóng trở thành một nghĩa địa chứa các template đã "chết".</p>
+
+    <p>Cách để tránh điều này:</p>
+
+    <ul>
+      <li>Đặt các template ở nơi bạn dễ dàng nhìn thấy nhất khi làm việc.</li>
+      <li>Đặt tên tệp rõ ràng, dễ hiểu.</li>
+      <li>Mạnh dạn xóa bỏ những template không còn sử dụng.</li>
+      <li>Sau mỗi lần sử dụng, hãy điều chỉnh lại template ngay nếu thấy điểm chưa hợp lý.</li>
+      <li>Tránh lưu các prompt quá đặc thù cho một trường hợp duy nhất mà không có khả năng tái sử dụng.</li>
+    </ul>
+
+    <p>Mẫu prompt tốt phải giúp bạn bắt đầu công việc nhanh hơn, chứ không phải khiến bạn mất thêm 10 phút chỉ để tìm xem nên dùng mẫu nào.</p>
+
+    <h2>Làm việc dài hơi là quản lý năng lượng</h2>
+
+    <p>Vibe coding không chỉ đơn thuần là việc quản lý AI. Nó còn là câu chuyện quản lý năng lượng tinh thần của chính bạn.</p>
+
+    <p>Khi bạn mệt mỏi, các câu prompt sẽ trở nên tệ đi. Bạn dễ dàng bỏ qua ngữ cảnh. Bạn lười đọc các đoạn mã thay đổi (diff). Bạn vội vàng tin vào lời AI báo "đã xong". Bạn tự ý mở rộng phạm vi công việc chỉ vì muốn giải quyết cho nhanh.</p>
+
+    <p>Dưới đây là một vài nguyên tắc vệ sinh quy trình làm việc (hygiene rules) của cá nhân tôi:</p>
+
+    <ul>
+      <li>Nếu bạn đã quá mệt mỏi để có thể đọc kỹ các thay đổi (diff) của mã nguồn, hãy dừng lại ngay.</li>
+      <li>Nếu bạn đang bực bội, tuyệt đối không sửa đổi mã nguồn bằng cảm xúc. Hãy ghi chép lại rõ ràng: Thực trạng quan sát được (observed) và Kết quả mong đợi (expected).</li>
+      <li>Nếu phiên làm việc đã quá dài, hãy thực hiện bước bàn giao (handoff).</li>
+      <li>Nếu một tác vụ đã vượt qua kiểm thử (pass), hãy commit code ngay lập tức trước khi bắt đầu một tác vụ mới.</li>
+      <li>Nếu câu prompt đầu tiên của bạn còn mơ hồ, hãy dành thêm thời gian viết lại thật rõ ràng trước khi gửi đi.</li>
+    </ul>
+
+    <p>Nghe thì có vẻ đơn giản, nhưng đó chính là những thói quen vệ sinh công việc thiết yếu. Những người sử dụng AI xuất sắc không phải là những người sở hữu những câu prompt hoa mỹ nhất. Họ là những người biết cách giữ cho quy trình làm việc của mình luôn sạch sẽ và ngăn nắp trong suốt một thời gian dài.</p>
+
+    <p>Chương này chỉ muốn bạn khắc sâu một điều duy nhất: <strong>AI có thể chạy rất nhanh, nhưng bạn phải là người chủ động đặt ra các cột mốc kiểm soát (checkpoint).</strong></p>
+
+    <p>Phiên làm việc gần nhất của bạn có checkpoint nào không, hay chỉ là một dòng hội thoại kéo dài bất bất tận?</p>
+  </div>
+</body>
+</html>

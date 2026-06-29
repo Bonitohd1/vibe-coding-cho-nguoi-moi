@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Chương 6 — Viết Prompt cho Sản phẩm Thực tế</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 25mm 20mm 25mm 30mm; /* trên, phải, dưới, trái */
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f0f2f5;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    .page-a4 {
+      width: 794px;
+      min-height: 1123px;
+      margin: 20px auto;
+      padding: 40px 60px 40px 80px; /* tương ứng lề in */
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+      .page-a4 {
+        margin: 0;
+        box-shadow: none;
+        padding: 0;
+        width: 100%;
+        min-height: auto;
+      }
+    }
+
+    p {
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      text-align: justify;
+      margin-top: 6pt;
+      margin-bottom: 6pt;
+      text-indent: 1.27cm; /* Thụt lề đầu dòng chuẩn văn bản */
+    }
+
+    /* Paragraph containing images shouldn't have indent */
+    p.image-container {
+      text-indent: 0;
+      text-align: center;
+      margin-top: 12pt;
+      margin-bottom: 12pt;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 6pt auto;
+    }
+
+    em.caption {
+      font-size: 11pt;
+      font-style: italic;
+      color: #555555;
+      display: block;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 16pt;
+      font-weight: bold;
+      text-align: center;
+      margin: 24pt 0 12pt 0;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 14pt;
+      font-weight: bold;
+      color: #2f5597;
+      border-bottom: 2px solid #2f5597;
+      padding-bottom: 4px;
+      margin-top: 24pt;
+      margin-bottom: 12pt;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    ul, ol {
+      margin-top: 6pt;
+      margin-bottom: 6pt;
+      padding-left: 20px;
+    }
+
+    li {
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      text-align: justify;
+      margin-bottom: 4pt;
+    }
+
+    pre {
+      background-color: #f5f5f5;
+      border: 1px solid #cccccc;
+      padding: 10px;
+      margin: 12pt 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11pt;
+      background-color: #f5f5f5;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    pre code {
+      background-color: transparent;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    strong {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-a4">
+    <h1>CHƯƠNG 6 — VIẾT PROMPT CHO SẢN PHẨM THỰC TẾ</h1>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/13-ui-design.png" alt="Vibe coder thiết kế giao diện với AI">
+      <em class="caption">Khi chuyển đổi từ phiên bản demo sang sản phẩm thực tế, câu lệnh của bạn cần làm rõ những gì người dùng sẽ thấy và những rủi ro nằm ở đâu.</em>
+    </p>
+
+    <p>Một ứng dụng thực tế không chỉ đơn thuần là mã nguồn chạy được. Nó có giao diện người dùng (UI) mà họ nhìn thấy, dữ liệu mà họ tin tưởng, máy chủ có thể gặp sự cố bất cứ lúc nào, và những quyết định nhỏ nhặt tích lũy lại tạo nên "cảm giác" của một sản phẩm hoàn chỉnh.</p>
+
+    <p>Đây là lúc vibe coding dễ dàng lộ ra mặt tối của nó. AI có thể xây dựng giao diện cực kỳ nhanh, tạo cấu hình triển khai trong chớp mắt, dựng tính năng nhanh như chớp. Nhưng nếu câu lệnh của bạn mơ hồ, bạn sẽ nhận về một sản phẩm "trông có vẻ xong" nhưng rất khó sử dụng, khó vận hành và không thể gỡ lỗi.</p>
+
+    <p>Trong chương này, tôi sẽ nhóm ba loại prompt thực tế và phổ biến nhất:</p>
+
+    <ul>
+      <li>Giao diện người dùng và thiết kế (UI/UX).</li>
+      <li>Vận hành, triển khai và máy chủ (Ops/Deploy).</li>
+      <li>Dự án tốt nghiệp (Capstone): cách tự tay xây dựng sản phẩm đầu tiên của bạn.</li>
+    </ul>
+
+    <p>Ba nhóm này tuy khác nhau, nhưng chúng đều chia sẻ một nguyên lý cốt lõi: <strong>càng tiến gần tới sản phẩm thực tế, câu lệnh của bạn càng phải làm rõ tiêu chuẩn thành công (success criteria) và những khu vực tuyệt đối không được làm hỏng.</strong></p>
+
+    <h2>PROMPT CHO GIAO DIỆN: ĐỪNG CHỈ NÓI "LÀM NÓ ĐẸP HƠN"</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/10-ui-b.png" alt="Bốn lớp giao diện xếp chồng lên nhau">
+      <em class="caption">Một giao diện tốt gồm nhiều lớp: phân cấp thông tin, bố cục, tương tác, khả năng hiển thị trên di động. Từ "đẹp hơn" là hoàn toàn không đủ.</em>
+    </p>
+
+    <p>Câu lệnh tồi tệ nhất khi làm giao diện là:</p>
+
+    <pre><code>làm cho nó đẹp hơn</code></pre>
+
+    <p>AI sẽ làm gì? Có thể nó sẽ thêm hiệu ứng chuyển màu (gradient). Có thể nó tăng bo góc. Có thể nó thêm bóng đổ. Thay đổi phông chữ. Hoặc biến một trang quản lý dữ liệu (admin dashboard) phức tạp thành một trang giới thiệu sản phẩm (landing page) lòe loẹt.</p>
+
+    <p>Một prompt viết cho giao diện tốt phải làm rõ:</p>
+
+    <ul>
+      <li>Người dùng đang cố gắng hoàn thành nhiệm vụ gì ở màn hình này.</li>
+      <li>Loại màn hình là gì: bảng điều khiển, biểu mẫu nhập liệu, trình chỉnh sửa, trang thanh toán hay trang cài đặt.</li>
+      <li>Vấn đề hiện tại nằm ở đâu: phân cấp thông tin, khoảng cách (spacing), hiển thị di động, nội dung chữ (copywriter), tương tác hay trạng thái hiển thị.</li>
+      <li>Những gì bắt buộc phải giữ lại.</li>
+      <li>Các kích thước màn hình cần xác minh.</li>
+    </ul>
+
+    <p>Ví dụ:</p>
+
+    <pre><code>Đánh giá và vá lỗi file `src/components/OnboardingPanel.tsx`.
+
+Mục tiêu người dùng:
+- Người dùng mới cần hiểu nhanh 3 bước thiết lập tiếp theo.
+
+Vấn đề hiện tại:
+- Nút kêu gọi hành động chính (Primary CTA) trông yếu thế hơn nút phụ.
+- Phần văn bản mô tả quá dày đặc, khó đọc.
+- Bố cục trên di động (kích thước 375px) bị chật chội, đè lên nhau.
+
+Định hướng thiết kế:
+- Giao diện hướng dẫn đăng ký (SaaS onboarding) tối giản, tinh tế.
+- Bố cục chặt chẽ nhưng dễ đọc.
+- Không dùng banner tiếp thị quá nổi bật.
+
+Ngoài phạm vi (Out of scope):
+- Không thay đổi logic xử lý đăng ký người dùng.
+- Không thêm hiệu ứng chuyển động (animation).
+- Không thêm các thư viện giao diện mới.
+
+Kiểm chứng (Verify):
+- Màn hình máy tính: 1280px.
+- Màn hình di động: 375px.</code></pre>
+
+    <p>Bạn thấy đấy, prompt này không hề có từ "đẹp". Nó tập trung vào việc mô tả người dùng cần gì và giao diện hiện tại đang thất bại ở điểm nào.</p>
+
+    <h2>GIAO DIỆN CẦN TRẠNG THÁI, KHÔNG CHỈ LÀ ẢNH CHỤP MÀN HÌNH</h2>
+
+    <p>Một màn hình thực tế luôn tồn tại rất nhiều trạng thái khác nhau:</p>
+
+    <ul>
+      <li>Trạng thái trống (Empty state - không có dữ liệu).</li>
+      <li>Trạng thái đang tải (Loading state).</li>
+      <li>Trạng thái lỗi (Error state).</li>
+      <li>Trạng thái thành công (Success state).</li>
+      <li>Trạng thái bị vô hiệu hóa (Disabled state).</li>
+      <li>Trạng thái khi văn bản quá dài (Text overflow).</li>
+      <li>Giao diện trên di động.</li>
+      <li>Giao diện trên máy tính.</li>
+    </ul>
+
+    <p>AI rất hay tối ưu hóa cho "kịch bản lý tưởng" (happy path). Nếu bạn chỉ chụp một bức ảnh màn hình đẹp đẽ và gửi cho nó, nó sẽ chỉ lập trình cho đúng trường hợp đó.</p>
+
+    <p>Một prompt tốt hơn:</p>
+
+    <pre><code>Vá lỗi giao diện phần cài đặt thanh toán (billing settings UI).
+
+Các trạng thái cần xử lý:
+- Đang tải gói dịch vụ hiện tại.
+- Chưa thiết lập phương thức thanh toán.
+- Đã có phương thức thanh toán.
+- Lỗi API khi nhấn lưu.
+- Tên gói dịch vụ quá dài không được làm vỡ bố cục.
+
+Giữ lại:
+- Các lệnh gọi API hiện tại.
+- Các biến màu sắc (color tokens) có sẵn.
+
+Kiểm chứng:
+- Di động 375px.
+- Máy tính bảng 768px.
+- Máy tính 1280px.</code></pre>
+
+    <p>Nếu ứng dụng của bạn chỉ đẹp khi mọi thứ diễn ra hoàn hảo, tức là công việc của bạn chưa hoàn thành. Người dùng thực tế sẽ luôn gặp phải các trạng thái lỗi: mạng chậm, mất dữ liệu, văn bản quá dài hoặc lỗi kết nối máy chủ.</p>
+
+    <h2>PROMPT CHO OPS: AN TOÀN TRƯỚC, TỐC ĐỘ SAU</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/14-ops-safety.png" alt="Máy chủ và khóa an toàn">
+      <em class="caption">Đối với vận hành và triển khai, một prompt tốt luôn bắt đầu bằng các rào chắn an toàn.</em>
+    </p>
+
+    <p>Vận hành (Ops) là nơi tôi khắt khe nhất với AI.</p>
+
+    <p>Một lỗi giao diện chỉ làm người dùng khó chịu. Một lỗi cấu hình triển khai có thể làm sập toàn bộ ứng dụng. Một câu lệnh sai có thể xóa sạch cơ sở dữ liệu. Một khóa bí mật (env key) bị rò rỉ có thể khiến bạn mất cả ngày để xử lý hậu quả bảo mật.</p>
+
+    <p>Vì vậy, các câu lệnh về Ops tuyệt đối không được mơ hồ kiểu:</p>
+
+    <pre><code>giúp tôi deploy cái này với</code></pre>
+
+    <p>Điều đó là không đủ.</p>
+
+    <p>Prompt về vận hành cần có các quy tắc an toàn nghiêm ngặt:</p>
+
+    <pre><code>Bạn đang hỗ trợ tôi gỡ lỗi triển khai trên môi trường thử nghiệm (staging).
+
+Môi trường:
+- Chỉ thực hiện trên staging.
+- Tuyệt đối không chạy các lệnh có tính hủy hoại (destructive).
+- Không sửa đổi cấu hình sản xuất (production).
+- Không in (print) các khóa bí mật ra màn hình.
+
+Hiện trạng:
+- Build thành công dưới máy cục bộ (local).
+- Deploy thất bại ở bước chạy di chuyển cơ sở dữ liệu (migration).
+
+Bằng chứng (Evidence):
+&lt;dán log lỗi đã được ẩn thông tin nhạy cảm&gt;
+
+Yêu cầu:
+1. Xác định nguyên nhân gốc rễ có khả năng nhất.
+2. Đề xuất các lệnh kiểm tra chỉ đọc (read-only) trước.
+3. Hỏi ý kiến tôi trước khi chạy bất kỳ lệnh nào làm thay đổi trạng thái máy chủ từ xa.</code></pre>
+
+    <p>Cụm từ quan trọng nhất ở đây là: <strong>chỉ đọc trước (read-only first).</strong></p>
+
+    <p>Trước khi sửa lỗi máy chủ, hãy quan sát. Trước khi chạy migration, hãy kiểm tra. Trước khi thay đổi cấu hình, hãy sao lưu hoặc chuẩn bị sẵn phương án khôi phục (rollback).</p>
+
+    <h2>TUYỆT ĐỐI KHÔNG DÁN KHÓA BÍ MẬT (SECRETS)</h2>
+
+    <p>Nghe thì có vẻ hiển nhiên, nhưng khi đang rối bời vì lỗi deploy, người ta rất dễ mất cảnh giác. Các file `.env`, API key, chuỗi kết nối database (database URL), token, khóa riêng tư (private key) — tất cả đều có thể vô tình bị dán vào prompt.</p>
+
+    <p>Nguyên tắc của tôi:</p>
+
+    <ul>
+      <li>Không bao giờ dán khóa bí mật thật.</li>
+      <li>Xóa các thông tin nhạy cảm (sanitize) khỏi log trước khi gửi.</li>
+      <li>Nếu cần mô tả định dạng cấu hình, hãy dùng giá trị giả lập (placeholder).</li>
+      <li>Nếu AI yêu cầu cung cấp khóa bí mật, hãy từ chối và yêu cầu một cách thức kiểm tra khác không cần khóa.</li>
+    </ul>
+
+    <p>Prompt ví dụ:</p>
+
+    <pre><code>Tôi sẽ không cung cấp khóa bí mật thật.
+Hãy giả định các biến môi trường sau đã tồn tại:
+- `DATABASE_URL`
+- `STRIPE_SECRET_KEY`
+- `NEXT_PUBLIC_APP_URL`
+
+Hãy debug dựa trên tên biến và log đã được ẩn thông tin nhạy cảm dưới đây.</code></pre>
+
+    <p>AI không cần khóa thật để giải quyết 90% lỗi deploy. Nó chỉ cần biết biến nào tồn tại, lỗi gì xảy ra và lệnh nào đã chạy.</p>
+
+    <h2>CLAUDE.MD HOẶC FILE QUY TẮC DỰ ÁN LÀ LÁ CHẮN CỦA BẠN</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/11-ops-d.png" alt="CLAUDE.md như một tấm khiên">
+      <em class="caption">Một file quy tắc tốt giúp AI không quên các nguyên tắc an toàn giữa phiên làm việc dài.</em>
+    </p>
+
+    <p>Nếu bạn thường xuyên sử dụng các agent lập trình, hãy tạo một file quy tắc như `CLAUDE.md`, `AGENTS.md` hoặc tương đương trong thư mục gốc. Nó không thay thế hoàn toàn prompt của bạn, nhưng nó hoạt động như một lá chắn mặc định.</p>
+
+    <p>Nội dung nên ngắn gọn:</p>
+
+    <pre><code># Quy tắc dự án
+
+- Không bao giờ commit khóa bí mật (secrets).
+- Không bao giờ chạy các lệnh xóa/sửa database trên production nếu không được duyệt.
+- Đối với thay đổi trên production, phải đề xuất kế hoạch trước.
+- Ưu tiên sử dụng các cấu trúc và helper có sẵn trong dự án.
+- Không tự ý thêm thư viện mới (dependency) mà không giải thích lý do.
+- Luôn chạy build/test sau khi sửa đổi code.</code></pre>
+
+    <p>File này cực kỳ hữu ích trong các phiên làm việc dài hoặc khi bạn dùng nhiều agent phối hợp. Bạn sẽ không muốn phải gõ lại câu "đừng chạm vào production" trong mỗi lượt chat.</p>
+
+    <p>Nhưng đừng ảo tưởng. Một file quy tắc chỉ giảm thiểu rủi ro chứ không loại bỏ được sự bất cẩn của chính bạn.</p>
+
+    <h2>CAPSTONE: DỰ ÁN ĐẦU TAY KHÔNG PHẢI LÀ NƠI PHÔ DIỄN</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/17-launch.png" alt="Ra mắt sản phẩm đầu tiên">
+      <em class="caption">Dự án đầu tay không cần phải lớn lao. Nó chỉ cần chứng minh rằng bạn có thể hoàn thành trọn vẹn một vòng đời sản phẩm.</em>
+    </p>
+
+    <p>Nhiều người mới bắt đầu học vibe coding thường hỏi nên tự xây dựng dự án gì. Câu trả lời phổ biến là làm một trang cá nhân (portfolio). Tôi không đồng tình lắm.</p>
+
+    <p>Trang cá nhân rất dễ làm cho đẹp mắt, nhưng nó không bắt bạn phải trải qua đầy đủ vòng đời phát triển sản phẩm. Nó thường không có đăng nhập, không có dữ liệu động, không có lỗi trạng thái phức tạp, không có deploy phức tạp và không có luồng tương tác thực tế từ người dùng.</p>
+
+    <p>Dự án tốt nghiệp (capstone) đầu tiên của bạn nên là một <strong>bằng chứng về quy trình làm việc (proof of process)</strong>, chứ không phải để khoe mẽ.</p>
+
+    <p>Nó nên đủ nhỏ để bạn hoàn thành trong 1-2 tuần, nhưng phải đủ thực tế để có:</p>
+
+    <ul>
+      <li>Một luồng người dùng cốt lõi hoạt động được.</li>
+      <li>Dữ liệu được lưu trữ thực sự (database hoặc local storage).</li>
+      <li>Giao diện có ít nhất 2-3 trạng thái hiển thị rõ ràng.</li>
+      <li>Có ít nhất một lỗi thực tế mà bạn tự tay gỡ (debug).</li>
+      <li>Được triển khai công khai (public deploy).</li>
+      <li>Một file README hướng dẫn cách chạy dưới máy cục bộ.</li>
+    </ul>
+
+    <p>Ví dụ tốt:</p>
+
+    <ul>
+      <li>Ứng dụng theo dõi thói quen cá nhân (habit tracker).</li>
+      <li>Hệ thống quản lý khách hàng (CRM) siêu nhỏ cho freelancer.</li>
+      <li>Ứng dụng ghi chép chi tiêu gia đình.</li>
+      <li>Trình quản lý liên kết/dấu trang (bookmark manager).</li>
+      <li>Trình theo dõi tiến độ viết lách.</li>
+      <li>Trang đăng ký hàng đợi (waitlist) + giao diện quản trị đơn giản.</li>
+    </ul>
+
+    <p>Ví dụ quá dễ (không nên chọn làm capstone):</p>
+
+    <ul>
+      <li>Trang cá nhân tĩnh chỉ có thông tin giới thiệu.</li>
+      <li>Trang đáp ứng (landing page) chỉ có chữ và ảnh.</li>
+      <li>Ứng dụng ghi chú (todo app) không lưu lại dữ liệu sau khi F5.</li>
+    </ul>
+
+    <p>Ví dụ quá tham lam (không nên chọn làm dự án đầu tiên):</p>
+
+    <ul>
+      <li>Sàn thương mại điện tử (marketplace).</li>
+      <li>Mạng xã hội.</li>
+      <li>Hệ thống học trực tuyến (LMS) hoàn chỉnh.</li>
+      <li>Hệ thống SaaS quản lý hóa đơn phức tạp.</li>
+    </ul>
+
+    <h2>BỘ BA: XƯƠNG SƯỜN - TÍNH NĂNG - ĐÁNH BÓNG</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/14-capstone-d.png" alt="Xương sườn, tính năng, đánh bóng">
+      <em class="caption">Đừng vội đánh bóng khi khung xương chưa chạy được. Đừng vội thêm tính năng mới khi luồng chính chưa mượt mà.</em>
+    </p>
+
+    <p>Một dự án tốt nghiệp xuất sắc nên đi qua ba giai đoạn tuần tự:</p>
+
+    <p><strong>Giai đoạn 1. Khung xương (Skeleton)</strong></p>
+
+    <p>Mục tiêu: Ứng dụng chạy được từ đầu đến cuối, dù giao diện có xấu xí.</p>
+
+    <p>Prompt mẫu:</p>
+
+    <pre><code>Dựng khung xương cho ứng dụng theo dõi thói quen (habit tracker).
+
+Phạm vi:
+- Trang chủ `/`.
+- Trang danh sách thói quen `/habits`.
+- Biểu mẫu thêm thói quen mới.
+- Lưu dữ liệu vào local storage hoặc DB helper có sẵn.
+
+Ngoài phạm vi (Out of scope):
+- Đăng nhập (Auth).
+- Biểu đồ thống kê.
+- Tính toán chuỗi ngày hoàn thành liên tục (streaks).
+- Gửi thông báo.
+
+Xác minh:
+- Người dùng có thể thêm thói quen và nhìn thấy nó hiển thị trong danh sách.</code></pre>
+
+    <p><strong>Giai đoạn 2. Tính năng (Feature)</strong></p>
+
+    <p>Mục tiêu: Một luồng hành vi thực sự hữu ích.</p>
+
+    <pre><code>Thêm tính năng điểm danh thói quen hàng ngày (daily check-in).
+
+Hiện tại:
+- Người dùng đã tạo được thói quen.
+
+Mong muốn:
+- Người dùng có thể bấm đánh dấu thói quen đã hoàn thành hôm nay.
+- Danh sách hiển thị trạng thái hoàn thành của ngày hôm nay.
+
+Ngoài phạm vi:
+- Vẽ biểu đồ theo tuần.
+- Gửi email nhắc nhở.</code></pre>
+
+    <p><strong>Giai đoạn 3. Đánh bóng (Polish)</strong></p>
+
+    <p>Mục tiêu: Làm cho sản phẩm thực sự dùng được, chứ không chỉ dừng ở mức chạy được.</p>
+
+    <pre><code>Đánh bóng trải nghiệm (UX) danh sách thói quen.
+
+Tập trung vào:
+- Trạng thái trống khi chưa có thói quen nào.
+- Trạng thái đang tải dữ liệu.
+- Xử lý khi tên thói quen quá dài.
+- Hiển thị trên di động 375px.
+
+Ngoài phạm vi:
+- Không thêm tính năng mới.
+- Không thay đổi cấu trúc dữ liệu (data model).</code></pre>
+
+    <p>Thứ tự này cực kỳ quan trọng. Nếu bạn đánh bóng trước khi dựng xong khung xương, bạn giống như đang sơn tường khi ngôi nhà chưa đổ móng. Nếu bạn cố nhồi nhét tính năng mới khi luồng chính chưa chạy mượt, bạn chỉ đang nhân bản các lỗi lập trình lên nhiều lần.</p>
+
+    <h2>TIÊU CHUẨN HOÀN THÀNH (DEFINITION OF DONE) CHO DỰ ÁN ĐẦU TAY</h2>
+
+    <p>Dự án đầu tay của bạn được coi là hoàn thành khi:</p>
+
+    <ul>
+      <li>Một người lạ có thể truy cập vào URL và hiểu ngay ứng dụng làm gì.</li>
+      <li>Luồng hoạt động chính chạy trơn tru mà không cần bạn ngồi bên cạnh giải thích.</li>
+      <li>File README ghi rõ các lệnh để cài đặt và chạy dưới máy cục bộ.</li>
+      <li>Ứng dụng được deploy trực tuyến (ở một đường dẫn công khai).</li>
+      <li>Không có khóa bảo mật nào bị đẩy lên repo.</li>
+      <li>Bạn hiểu rõ vai trò của từng file trong dự án.</li>
+      <li>Bạn có thể tự tin giải thích 3 lỗi lớn nhất bạn từng gặp và cách bạn đã giải quyết chúng.</li>
+    </ul>
+
+    <p>Đừng chờ đợi cho đến khi ứng dụng của bạn trở nên hoàn hảo. Sự hoàn hảo là một cái bẫy rất ngọt ngào. Nó khiến bạn cứ mãi đánh bóng một tính năng mà không bao giờ dám ra mắt sản phẩm.</p>
+
+    <p>Hãy ra mắt một phiên bản nhỏ, học hỏi từ nó, rồi bắt tay vào xây dựng sản phẩm tiếp theo.</p>
+
+    <h2>PROMPT MẪU CHO DỰ ÁN CAPSTONE</h2>
+
+    <p>Bạn có thể khởi động dự án tốt nghiệp của mình bằng câu lệnh này:</p>
+
+    <pre><code>Bạn sẽ hỗ trợ tôi xây dựng dự án tốt nghiệp vibe-coding đầu tay.
+
+Ý tưởng dự án:
+&lt;mô tả ứng dụng của bạn trong khoảng 3-5 dòng&gt;
+
+Mục tiêu của phiên làm việc này:
+- Chỉ xây dựng lát cắt dọc (vertical slice) đầu tiên.
+
+Bắt buộc phải có:
+- Một luồng người dùng chạy được từ đầu đến cuối.
+- Giao diện có các trạng thái cơ bản.
+- Cơ chế lưu trữ dữ liệu đơn giản.
+- Cập nhật file README.
+
+Ngoài phạm vi (Out of scope):
+- Đăng nhập nâng cao.
+- Cổng thanh toán.
+- Biểu đồ phức tạp.
+- Thông báo (notifications).
+- Bất kỳ tính năng nào không thuộc lát cắt đầu tiên này.
+
+Trước khi viết code:
+1. Kiểm tra cấu trúc thư mục hiện tại của dự án.
+2. Đề xuất một kế hoạch gồm 3 bước thực hiện ngắn gọn.
+
+Sau khi viết code:
+1. Chạy biên dịch/kiểm thử nếu có.
+2. Đưa ra danh sách kiểm tra xác minh thủ công.
+3. Tóm tắt những phần việc còn lại.</code></pre>
+
+    <p>Nếu AI đề xuất làm quá nhiều thứ, hãy gạt bớt đi. Nếu nó muốn cài thêm thư viện mới, hãy chất vấn tại sao. Nếu nó làm lệch hướng mục tiêu, hãy kéo nó quay lại lát cắt dọc ban đầu.</p>
+
+    <p>Sản phẩm đầu tiên không cần phải làm cho người khác trầm trồ. Nó cần chứng minh cho chính bạn thấy một điều: <strong>Tôi hoàn toàn có thể dùng AI để đi trọn vẹn một vòng tròn từ Ý tưởng, Viết code, Kiểm thử, Sửa lỗi, Triển khai cho đến khi có một đường dẫn URL thực sự hoạt động.</strong></p>
+
+    <p>Dự án tiếp theo của bạn là để khoe mẽ hay là để chứng minh quy trình làm việc của bạn đã thực sự vững vàng?</p>
+  </div>
+</body>
+</html>

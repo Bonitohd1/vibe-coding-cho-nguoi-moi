@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Chương 5 — Vòng lặp Build - Test - Fix</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 25mm 20mm 25mm 30mm; /* trên, phải, dưới, trái */
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f0f2f5;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    .page-a4 {
+      width: 794px;
+      min-height: 1123px;
+      margin: 20px auto;
+      padding: 40px 60px 40px 80px; /* tương ứng lề in */
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+      .page-a4 {
+        margin: 0;
+        box-shadow: none;
+        padding: 0;
+        width: 100%;
+        min-height: auto;
+      }
+    }
+
+    p {
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      text-align: justify;
+      margin-top: 6pt;
+      margin-bottom: 6pt;
+      text-indent: 1.27cm; /* Thụt lề đầu dòng chuẩn văn bản */
+    }
+
+    /* Paragraph containing images shouldn't have indent */
+    p.image-container {
+      text-indent: 0;
+      text-align: center;
+      margin-top: 12pt;
+      margin-bottom: 12pt;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 6pt auto;
+    }
+
+    em.caption {
+      font-size: 11pt;
+      font-style: italic;
+      color: #555555;
+      display: block;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 16pt;
+      font-weight: bold;
+      text-align: center;
+      margin: 24pt 0 12pt 0;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 14pt;
+      font-weight: bold;
+      color: #2f5597;
+      border-bottom: 2px solid #2f5597;
+      padding-bottom: 4px;
+      margin-top: 24pt;
+      margin-bottom: 12pt;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    ul, ol {
+      margin-top: 6pt;
+      margin-bottom: 6pt;
+      padding-left: 20px;
+    }
+
+    li {
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      text-align: justify;
+      margin-bottom: 4pt;
+    }
+
+    pre {
+      background-color: #f5f5f5;
+      border: 1px solid #cccccc;
+      padding: 10px;
+      margin: 12pt 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11pt;
+      background-color: #f5f5f5;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    pre code {
+      background-color: transparent;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    strong {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-a4">
+    <h1>CHƯƠNG 5 — VÒNG LẶP BUILD - TEST - FIX</h1>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/10-build-loop.png" alt="Vòng lặp build-test-fix">
+      <em class="caption">Vibe coding không phải là việc viết một câu lệnh rồi xong. Đó là một vòng lặp: dựng, thử, và sửa (build, test, fix).</em>
+    </p>
+
+    <p>Một trong những hiểu lầm lớn nhất của người mới bắt đầu là nghĩ rằng vibe coding diễn ra trong một câu lệnh duy nhất.</p>
+
+    <p>Bạn gõ. AI lập trình. Ứng dụng chạy. Xong.</p>
+
+    <p>Đôi khi điều đó là thật. Nhưng với các sản phẩm thực tế, quy trình thường khác biệt:</p>
+
+    <ol>
+      <li>Xây dựng một lát cắt nhỏ (Build).</li>
+      <li>Thử nghiệm dựa trên bằng chứng (Test).</li>
+      <li>Sửa lỗi dựa trên bằng chứng (Fix).</li>
+      <li>Xác minh lại bằng chính phương pháp tái hiện lỗi đó (Verify).</li>
+      <li>Lưu lại (Commit) hoặc làm sạch bối cảnh (Reset context).</li>
+    </ol>
+
+    <p>Vòng lặp này nghe có vẻ đơn giản, nhưng nó là ranh giới giữa việc sử dụng AI như một người đang xây dựng sản phẩm thực sự và việc sử dụng AI như một chiếc máy đánh bạc (chờ may rủi).</p>
+
+    <p>Nếu bạn chỉ xây dựng mà không thử nghiệm, bạn sẽ nhận được một bản demo mong manh dễ vỡ.</p>
+
+    <p>Nếu bạn chỉ thử nghiệm mà không biết cách sửa lỗi, bạn sẽ bị bế tắc.</p>
+
+    <p>Nếu bạn sửa lỗi dựa trên cảm xúc, bạn sẽ tạo ra những lỗi mới.</p>
+
+    <h2>XÂY DỰNG NHỎ HƠN BẠN NGHĨ</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/07-loop-b.png" alt="Ba chiếc hộp đại diện cho Build Test Fix nối nhau thành vòng tròn">
+      <em class="caption">Đừng cố gắng xây dựng toàn bộ sản phẩm trong một vòng lặp duy nhất. Mỗi vòng lặp nên có một lát cắt rõ ràng.</em>
+    </p>
+
+    <p>AI giúp chúng ta dễ dàng trở nên tham lam. Một câu lệnh duy nhất có thể tạo ra rất nhiều tệp tin, vì vậy bạn muốn nhồi nhét mọi thứ vào:</p>
+
+    <pre><code>Xây dựng một trang dashboard hoàn chỉnh với tính năng xác thực, phân tích số liệu, cài đặt, thanh toán, chế độ tối và cấu hình triển khai.</code></pre>
+
+    <p>Câu lệnh này có vẻ hiệu quả, nhưng nó chứa đựng quá nhiều rủi ro. Nếu có thứ gì đó bị hỏng, bạn sẽ không biết lỗi nằm ở phần xác thực, biểu đồ, API, CSS, biến môi trường hay cấu hình triển khai.</p>
+
+    <p>Một lượt xây dựng tốt nên nhỏ hơn thế:</p>
+
+    <pre><code>Xây dựng lát cắt dọc (vertical slice) đầu tiên cho trang dashboard.
+
+Phạm vi:
+- Chỉ làm tuyến đường (route) `/dashboard`.
+- Hiển thị tên người dùng hiện tại từ phiên đăng nhập (session) có sẵn.
+- Hiển thị 3 thẻ số liệu (metric cards) giữ chỗ với dữ liệu tĩnh.
+
+Ngoài phạm vi (Out of scope):
+- Chưa vẽ biểu đồ.
+- Không có phần thanh toán.
+- Không có trang cài đặt.
+- Không cài thêm thư viện phụ thuộc mới.
+
+Xác minh:
+- Dự án biên dịch (build) thành công.
+- Đường dẫn `/dashboard` hiển thị đúng cho người dùng đã đăng nhập.</code></pre>
+
+    <p>Một lát cắt dọc (vertical slice) nghĩa là một lát cắt mỏng nhưng hoạt động được từ đầu đến cuối (end-to-end). Nó chưa hoàn chỉnh, nhưng nó là thật. Bạn có một đường dẫn, một chút dữ liệu thật hoặc giả, giao diện cơ bản và một cách thức xác minh.</p>
+
+    <p>Vibe coding hiệu quả không phải là "AI tạo ra thật nhiều mã". Vibe coding hiệu quả là "Tôi luôn biết vòng lặp hiện tại đang chứng minh điều gì".</p>
+
+    <h2>THỬ NGHIỆM KHÔNG CHỈ LÀ VIẾT UNIT TEST</h2>
+
+    <p>Nhiều người nghe đến từ "kiểm thử" hay "test" liền nghĩ ngay đến việc phải viết một bộ unit test bài bản. Nếu dự án có sẵn test suite thì quá tốt. Nhưng nếu bạn đang tự xây dựng sản phẩm đầu tay, việc thử nghiệm hoàn toàn có thể bắt đầu bằng một danh sách kiểm tra thủ công (manual checklist).</p>
+
+    <p>Ví dụ, với tính năng đăng nhập:</p>
+
+    <pre><code>Xác minh thủ công:
+1. Mở `/login`.
+2. Nhập tài khoản hợp lệ.
+3. Nhấn gửi.
+4. Mong đợi chuyển hướng đến `/dashboard`.
+5. Tải lại trang `/dashboard`.
+6. Mong đợi phiên đăng nhập (session) vẫn hợp lệ.</code></pre>
+
+    <p>Câu lệnh gửi AI:</p>
+
+    <pre><code>Sau khi vá lỗi, hãy xác minh dựa trên chính xác danh sách kiểm tra này.
+Nếu không thể tự chạy trình duyệt, hãy cho tôi biết tôi cần chạy thủ công những bước nào.</code></pre>
+
+    <p>Điểm quan trọng ở đây là sự "chính xác". Đừng để AI xác minh bằng những câu nói mơ hồ kiểu:</p>
+
+    <pre><code>Trông ổn rồi.</code></pre>
+
+    <p>"Trông ổn rồi" không phải là bằng chứng.</p>
+
+    <p>Bằng chứng phải là:</p>
+
+    <ul>
+      <li>Câu lệnh đã được chạy.</li>
+      <li>Kết quả đầu ra (output) hiển thị trên màn hình.</li>
+      <li>Bài kiểm thử nào đã đạt (pass) / trượt (fail).</li>
+      <li>Ảnh chụp màn hình ở kích thước hiển thị nào.</li>
+      <li>Cách thức tái hiện lỗi nào vừa được thử lại.</li>
+    </ul>
+
+    <p>Bằng chứng bạn cung cấp càng rõ ràng, AI sửa lỗi càng chính xác.</p>
+
+    <h2>KHI AI LÀM SAI</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/11-correction.png" alt="Cung cấp bằng chứng cho AI sửa lỗi">
+      <em class="caption">Một lượt sửa sai tốt không phải là mắng mỏ AI. Một lượt sửa sai tốt là cung cấp thêm bằng chứng mới.</em>
+    </p>
+
+    <p>Việc AI làm sai là chuyện hết sức bình thường. Vấn đề không nằm ở chỗ nó sai, mà nằm ở cách bạn sửa cho nó.</p>
+
+    <p>Sửa sai kiểu hời hợt:</p>
+
+    <pre><code>Chỗ đó chưa đúng đâu.</code></pre>
+
+    <p>AI sẽ hỏi lại hoặc tiếp tục đoán mò. Thông thường nó sẽ xin lỗi và sửa theo một hướng hoàn toàn khác, nhưng vẫn sai.</p>
+
+    <p>Sửa sai kiểu hiệu quả:</p>
+
+    <pre><code>Chỗ này vẫn chưa được sửa xong.
+
+Hiện tượng thực tế sau khi bạn vá lỗi:
+- Ở màn hình 375px, thanh bên (sidebar) vẫn mở sau khi nhấn vào "Cài đặt".
+- Cửa sổ console không có lỗi.
+- Đường dẫn đã chuyển sang `/settings`.
+
+Kết quả mong đợi:
+- Thanh bên tự đóng lại sau khi chuyển hướng đường dẫn.
+
+Vui lòng kiểm tra lý do tại sao hàm `onNavigate` không được gọi đối với các liên kết trên thiết bị di động.
+Không thiết kế lại toàn bộ thanh bên.</code></pre>
+
+    <p>Bạn không cần phải quá lịch sự, nhưng bạn phải cụ thể. Sửa sai không phải là nơi để giải tỏa sự ức chế. Đó là nơi để bổ sung thêm bằng chứng thực tế.</p>
+
+    <h2>MẪU CÂU LỆNH SỬA SAI</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/08-fix-b.png" alt="Hai khung prompt, một trống một đầy ắp bằng chứng">
+      <em class="caption">Càng nhiều bằng chứng trong câu lệnh sửa lỗi, AI càng ít phải đoán mò.</em>
+    </p>
+
+    <p>Mẫu câu lệnh tôi thường dùng:</p>
+
+    <pre><code>Bản vá trước đó vẫn chưa giải quyết được vấn đề.
+
+Hiện tượng thực tế:
+- &lt;hành vi thực tế xảy ra sau khi vá lỗi&gt;
+
+Kết quả mong đợi:
+- &lt;hành vi đúng mong muốn&gt;
+
+Bằng chứng:
+- &lt;nhật ký log, ảnh chụp màn hình, kết quả dòng lệnh terminal, cách thức tái hiện&gt;
+
+Thay đổi đã thực hiện:
+- &lt;nếu bạn biết bản vá trước đó đã thay đổi những gì&gt;
+
+Yêu cầu:
+1. Giải thích lý do tại sao bản vá trước chưa giải quyết được vấn đề.
+2. Đưa ra bản vá nhỏ nhất có thể.
+3. Chạy lại chính quy trình tái hiện lỗi đó.
+
+Ngoài phạm vi (Out of scope):
+- &lt;những phần tuyệt đối không được động vào&gt;</code></pre>
+
+    <p>Hai dòng mạnh mẽ nhất trong mẫu này là:</p>
+
+    <pre><code>Giải thích lý do tại sao bản vá trước chưa giải quyết được vấn đề.
+Chạy lại chính quy trình tái hiện lỗi đó.</code></pre>
+
+    <p>Dòng đầu tiên buộc AI phải học từ chính sai lầm của nó ngay trong phiên làm việc. Dòng thứ hai buộc nó không được thay đổi cách kiểm thử giữa chừng.</p>
+
+    <h2>DEBUG DỰA TRÊN BẰNG CHỨNG</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/12-detective.png" alt="Thám tử với kính lúp">
+      <em class="caption">Lỗi không phải là kẻ thù. Lỗi là thông tin.</em>
+    </p>
+
+    <p>Khi xuất hiện lỗi, người mới bắt đầu thường hỏi:</p>
+
+    <pre><code>tại sao nó không chạy?</code></pre>
+
+    <p>Một vibe coder lão luyện sẽ hỏi:</p>
+
+    <pre><code>tại sao nó lại hoạt động theo cách đó?</code></pre>
+
+    <p>Hai câu hỏi này khác nhau về thái độ. Câu thứ nhất mang tính cảm xúc. Câu thứ hai mang tính điều tra.</p>
+
+    <p>Debug theo cảm xúc thường tạo ra những câu lệnh như:</p>
+
+    <pre><code>Sửa lỗi này nhanh lên.</code></pre>
+
+    <p>Debug dựa trên bằng chứng sẽ tạo ra những câu lệnh như:</p>
+
+    <pre><code>Debug lỗi tạo phiên thanh toán (checkout session) bị thất bại.
+
+Cách tái hiện:
+1. Thêm một sản phẩm vào giỏ hàng.
+2. Nhấn "Thanh toán".
+3. Quan sát thấy phản hồi lỗi 500 từ đường dẫn `/api/checkout`.
+
+Hiện tượng thực tế:
+&lt;dán chính xác log của máy chủ tại đây&gt;
+
+Kết quả mong đợi:
+- API trả về đường dẫn thanh toán.
+
+Yêu cầu:
+1. Hãy kiểm tra route handler và file hỗ trợ Stripe (Stripe helper) trước khi sửa.
+2. Giải thích nguyên nhân gốc rễ trong khoảng 5-10 dòng.
+3. Đưa ra bản vá nhỏ nhất có thể.
+4. Chạy lại chính quy trình tái hiện lỗi đó.</code></pre>
+
+    <p>Một lỗi lập trình không phải là sự xúc phạm đối với bạn. Nó là kết quả đầu ra của hệ thống. Bạn càng tôn trọng kết quả thực tế này, AI càng có nhiều cơ hội sửa nó đúng cách.</p>
+
+    <h2>BỐN NGĂN CỦA MỘT CÂU LỆNH DEBUG</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/09-debug-b.png" alt="Bốn góc cấu thành câu lệnh debug">
+      <em class="caption">Tái hiện, Hiện tượng thực tế, Kết quả mong đợi, Ràng buộc — thiếu một ngăn, AI sẽ phải tự đoán mò.</em>
+    </p>
+
+    <p>Một câu lệnh debug mạnh mẽ cần có bốn ngăn rõ ràng:</p>
+
+    <p><strong>1. Quy trình tái hiện (Reproduction)</strong></p>
+
+    <p>Các bước cụ thể để tạo ra lỗi. Nếu không có quy trình tái hiện, AI sẽ không biết phải kiểm tra dựa trên cơ sở nào.</p>
+
+    <pre><code>Tái hiện:
+1. Mở trang `/settings/billing`.
+2. Nhấp vào "Cập nhật thẻ".
+3. Gửi biểu mẫu trống.</code></pre>
+
+    <p><strong>2. Hiện tượng thực tế (Observed)</strong></p>
+
+    <p>Những gì thực sự xảy ra. Có thể là log, stack trace (dấu vết ngăn xếp), ảnh chụp màn hình, phản hồi từ mạng. Đừng tự diễn đạt lại quá nhiều theo ý mình.</p>
+
+    <pre><code>Hiện tượng:
+- Hộp thoại (modal) tự đóng lại.
+- Không hiển thị thông báo lỗi xác thực biểu mẫu.
+- Console báo lỗi: `Cannot read properties of undefined (reading 'id')`</code></pre>
+
+    <p><strong>3. Kết quả mong đợi (Expected)</strong></p>
+
+    <p>Những gì đáng lẽ phải xảy ra.</p>
+
+    <pre><code>Kết quả mong đợi:
+- Hộp thoại vẫn mở.
+- Thông báo lỗi hiển thị ngay dưới ô nhập số thẻ.
+- Không có yêu cầu mạng nào được gửi đi.</code></pre>
+
+    <p><strong>4. Các ràng buộc (Constraints)</strong></p>
+
+    <p>Giới hạn cho bản vá lỗi.</p>
+
+    <pre><code>Ràng buộc:
+- Không thay đổi file cấu hình Stripe helper.
+- Không thiết kế lại hộp thoại.
+- Giữ nguyên thư viện quản lý biểu mẫu hiện tại.</code></pre>
+
+    <p>Nếu bạn chỉ dán một đống stack trace, AI có thể chỉ sửa phần ngọn (triệu chứng). Nếu bạn thêm vào kết quả mong đợi và các ràng buộc, nó sẽ có cơ hội giải quyết tận gốc nguyên nhân trong phạm vi cho phép.</p>
+
+    <h2>ĐỪNG THAY ĐỔI CÁCH KIỂM THỬ GIỮA CHỪNG</h2>
+
+    <p>Một lỗi mà tôi từng mắc phải rất nhiều lần: mỗi khi AI sửa xong một thứ, tôi lại đi kiểm tra theo một cách hoàn toàn khác. Lúc đầu, lỗi nằm ở menu trên thiết bị di động. Sau khi AI vá xong, tôi lại nhấp vào menu thả xuống của phiên bản máy tính. Thấy một lỗi khác, tôi bảo AI sửa tiếp trong cùng một luồng trò chuyện đó. Chỉ sau vài lượt chat, phiên làm việc không còn giữ được mục tiêu ban đầu nữa.</p>
+
+    <p>Quy tắc:</p>
+
+    <p><strong>Mỗi vòng lặp sửa lỗi phải chạy lại chính xác quy trình tái hiện lỗi ban đầu trước.</strong></p>
+
+    <p>Nếu quy trình tái hiện cũ đã hoạt động trơn tru (pass), bạn mới được phép bắt đầu sửa một lỗi mới. Đừng bao giờ trộn lẫn lỗi mới vào vòng lặp cũ.</p>
+
+    <p>Câu lệnh gửi AI:</p>
+
+    <pre><code>Trước khi làm bất kỳ việc gì khác, hãy chạy lại quy trình tái hiện lỗi ban đầu:
+1. ...
+2. ...
+3. ...
+
+Cho tôi biết kết quả đạt hay trượt.
+Chưa điều tra các vấn đề mới phát sinh khác.</code></pre>
+
+    <p>Đây là cách bạn giữ cho một phiên làm việc luôn sạch sẽ.</p>
+
+    <h2>KHI NÀO NÊN BẢO AI LẬP KẾ HOẠCH TRƯỚC?</h2>
+
+    <p>Không phải nhiệm vụ nào cũng cần lập kế hoạch trước. Nhưng nếu công việc liên quan đến nhiều tệp tin, di chuyển dữ liệu (migration), xác thực (auth), thanh toán, triển khai hoặc tái cấu trúc lớn (refactor), hãy yêu cầu AI lên kế hoạch trước:</p>
+
+    <pre><code>Chưa tiến hành vá lỗi ngay.
+Trước tiên hãy kiểm tra các tệp liên quan và trả về:
+1. Giả thuyết về nguyên nhân gốc rễ.
+2. Các tệp cần thay đổi.
+3. Rủi ro tiềm ẩn.
+4. Kế hoạch xác minh.</code></pre>
+
+    <p>Lập kế hoạch trước giúp bạn phát hiện ra sai sót trước khi mã nguồn bị thay đổi. Nếu kế hoạch ban đầu đã sai, bản vá chắc chắn sẽ hỏng.</p>
+
+    <p>Đối với các tác vụ nhỏ, việc vá lỗi trực tiếp là hoàn toàn bình thường:</p>
+
+    <pre><code>Sửa lỗi chính tả trong SignupButton.tsx. Không cần lập kế hoạch.</code></pre>
+
+    <p>Điểm mấu chốt là <strong>bạn</strong> là người lựa chọn chế độ làm việc, chứ không phải AI.</p>
+
+    <h2>MỖI LẦN COMMIT LÀ MỘT ĐIỂM DỪNG NGHỈ</h2>
+
+    <p>Một vòng lặp build-test-fix sạch sẽ nên kết thúc tại một điểm dừng nghỉ:</p>
+
+    <ul>
+      <li>Phần thay đổi (diff) nằm đúng trong phạm vi.</li>
+      <li>Kiểm thử hoặc xác minh thủ công đã thành công.</li>
+      <li>Không có tệp thừa thãi hoặc đi lạc hướng.</li>
+      <li>Bạn hiểu rõ những gì đã thay đổi.</li>
+      <li>Sẵn sàng để lưu lại (commit).</li>
+    </ul>
+
+    <p>Nếu chưa đạt được trạng thái đó, đừng vội vàng mở một nhiệm vụ mới. Việc đè thêm nhiệm vụ mới lên một phần mã nguồn chưa hoàn thiện (dirty diff) là cách nhanh nhất khiến phiên làm việc của bạn đi vào ngõ cụt.</p>
+
+    <p>Câu lệnh kết thúc vòng lặp:</p>
+
+    <pre><code>Tóm tắt thay đổi này để chuẩn bị commit:
+- Mục tiêu
+- Các tệp đã thay đổi
+- Hành vi đã thay đổi
+- Xác minh đã chạy
+- Rủi ro còn tồn tại nếu có</code></pre>
+
+    <p>Bản tóm tắt này vừa giúp bạn viết thông điệp commit chất lượng hơn, vừa làm tài liệu bàn giao tuyệt vời nếu bạn cần mở một phiên làm việc mới tinh.</p>
+
+    <h2>MỘT VÒNG LẶP MẪU TRONG THỰC TẾ</h2>
+
+    <p>Một vòng lặp làm việc thực tế sẽ diễn ra như thế này:</p>
+
+    <pre><code>Xây dựng lát cắt đầu tiên cho phần cài đặt hồ sơ (profile settings).
+
+Phạm vi:
+- Tuyến đường `/settings/profile`.
+- Các trường nhập: tên hiển thị, URL ảnh đại diện.
+- Lưu dữ liệu thông qua API hồ sơ người dùng hiện có.
+
+Ngoài phạm vi:
+- Đổi mật khẩu.
+- Xác thực email.
+- Cài đặt thanh toán.
+
+Trước khi vá lỗi:
+- Kiểm tra các tuyến cài đặt hiện có và API hồ sơ.
+- Trả về một kế hoạch ngắn gọn.
+
+Sau khi vá lỗi:
+- Chạy biên dịch/kiểm thử nếu có.
+- Cung cấp danh sách kiểm tra xác minh thủ công.</code></pre>
+
+    <p>Sau khi AI vá lỗi:</p>
+
+    <pre><code>Biên dịch thành công, nhưng kiểm thử thủ công bị trượt.
+
+Hiện tượng thực tế:
+- Lưu tên hiển thị trả về mã 200.
+- Giao diện người dùng vẫn hiển thị tên cũ cho đến khi tải lại trang.
+
+Kết quả mong đợi:
+- Giao diện người dùng cập nhật ngay lập tức sau khi nhấn lưu.
+
+Vui lòng đưa ra bản vá nhỏ nhất có thể và chạy lại chính quy trình xác minh này.</code></pre>
+
+    <p>Sau khi kiểm thử thành công:</p>
+
+    <pre><code>Dừng tại đây. Hãy tóm tắt để commit bao gồm các tệp đã thay đổi và kết quả xác minh.</code></pre>
+
+    <p>Đó chính là vibe coding thực sự: không hào nhoáng, không phép thuật, nhưng vô cùng hiệu quả.</p>
+
+    <p>Toàn bộ chương này có thể tóm gọn trong một câu: <strong>Đừng để AI chỉ biết cắm đầu viết code; hãy bắt nó phải cùng bạn chứng minh tính đúng đắn của nó.</strong></p>
+
+    <p>Trong nhiệm vụ gần đây nhất của bạn, quy trình tái hiện lỗi là gì? Nếu bạn chưa trả lời được câu hỏi đó, có lẽ bạn vẫn chưa sẵn sàng để bảo AI sửa nó đâu.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Chương 2 — Tư duy lập trình cùng AI</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 25mm 20mm 25mm 30mm; /* trên, phải, dưới, trái */
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f0f2f5;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    .page-a4 {
+      width: 794px;
+      min-height: 1123px;
+      margin: 20px auto;
+      padding: 40px 60px 40px 80px; /* tương ứng lề in */
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+      .page-a4 {
+        margin: 0;
+        box-shadow: none;
+        padding: 0;
+        width: 100%;
+        min-height: auto;
+      }
+    }
+
+    p {
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      text-align: justify;
+      margin-top: 6pt;
+      margin-bottom: 6pt;
+      text-indent: 1.27cm; /* Thụt lề đầu dòng chuẩn văn bản */
+    }
+
+    /* Paragraph containing images shouldn't have indent */
+    p.image-container {
+      text-indent: 0;
+      text-align: center;
+      margin-top: 12pt;
+      margin-bottom: 12pt;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 6pt auto;
+    }
+
+    em.caption {
+      font-size: 11pt;
+      font-style: italic;
+      color: #555555;
+      display: block;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 16pt;
+      font-weight: bold;
+      text-align: center;
+      margin: 24pt 0 12pt 0;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 14pt;
+      font-weight: bold;
+      color: #2f5597;
+      border-bottom: 2px solid #2f5597;
+      padding-bottom: 4px;
+      margin-top: 24pt;
+      margin-bottom: 12pt;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    ul, ol {
+      margin-top: 6pt;
+      margin-bottom: 6pt;
+      padding-left: 20px;
+    }
+
+    li {
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      text-align: justify;
+      margin-bottom: 4pt;
+    }
+
+    pre {
+      background-color: #f5f5f5;
+      border: 1px solid #cccccc;
+      padding: 10px;
+      margin: 12pt 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11pt;
+      background-color: #f5f5f5;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    pre code {
+      background-color: transparent;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    strong {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-a4">
+    <h1>CHƯƠNG 2 — TƯ DUY LẬP TRÌNH CÙNG AI</h1>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/05-mindset.png" alt="Trước và sau khi thay đổi tư duy">
+      <em class="caption">Cùng một AI, nhưng các tư duy khác nhau sẽ tạo ra hai kết quả hoàn toàn khác biệt.</em>
+    </p>
+
+    <p>Tư duy quan trọng không phải vì nghe nó hay ho. Nó quan trọng vì nó quyết định loại câu lệnh (prompt) bạn sẽ nhập vào lúc 1 giờ sáng khi ứng dụng bị lỗi.</p>
+
+    <p>Người mới bắt đầu thường sử dụng AI như một chiếc máy trả lời câu hỏi:</p>
+
+    <pre><code>Sửa lỗi này.</code></pre>
+
+    <p>Một vibe coder thành thạo sẽ sử dụng AI như một người cộng sự cần được tóm tắt thông tin nhiệm vụ (brief):</p>
+
+    <pre><code>Debug lỗi chuyển hướng khi đăng nhập.
+
+Hiện tượng:
+- Sau khi đăng nhập thành công, người dùng vẫn ở trang `/login`.
+- Yêu cầu mạng `/api/session` trả về mã 200.
+
+Kết quả mong đợi:
+- Người dùng được chuyển hướng đến `/dashboard`.
+
+Vui lòng kiểm tra luồng xác thực (auth flow) trước, giải thích nguyên nhân gốc rễ, sau đó đưa ra bản vá nhỏ nhất có thể.</code></pre>
+
+    <p>Cả hai câu lệnh đều muốn sửa lỗi. Nhưng câu lệnh thứ hai có một thứ mà câu lệnh thứ nhất không có: thái độ điều tra, tìm hiểu vấn đề.</p>
+
+    <p>Khi bạn làm việc với AI, tư duy tốt nhất không phải là "AI thông minh hơn tôi". Đó cũng không phải là "AI chỉ là một công cụ ngốc nghếch". Tư duy chính xác hơn là:</p>
+
+    <p style="text-indent: 0; font-weight: bold; padding-left: 20px; border-left: 3px solid #2f5597; margin: 12pt 0;">AI là một đồng nghiệp làm việc rất nhanh — đọc rộng, viết nhanh, nhưng không sống trong dự án của bạn.</p>
+
+    <p>Nó không biết lịch sử các quyết định của bạn. Nó không biết đoạn mã nào vừa bị người khác thay đổi. Nó không biết bạn đang ưu tiên tốc độ hay sự an toàn. Nó không biết rằng lỗi nhỏ này thực chất đang làm nghẽn buổi ra mắt vào ngày mai. Nếu bạn không nói cho nó biết, nó sẽ tự đoán.</p>
+
+    <p>Và AI đoán một cách cực kỳ tự tin.</p>
+
+    <h2>BẠN LÀ NGƯỜI GIỮ BỐI CẢNH</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/02-mindset-b.png" alt="Vòng lặp viết prompt - xác minh - viết prompt tiếp theo">
+      <em class="caption">Một câu lệnh tốt không kết thúc ở câu hỏi đầu tiên. Đó là một vòng lặp: giao nhiệm vụ, xác minh, điều chỉnh.</em>
+    </p>
+
+    <p>Điều đầu tiên tôi học được sau nhiều phiên làm việc tồi tệ là: tôi không thể giao phó bối cảnh (context) cho bên ngoài.</p>
+
+    <p>AI có một cửa sổ bối cảnh (context window). Nhưng cửa sổ bối cảnh không giống như trí nhớ thực tế. Nó giống như một chiếc bàn làm việc có không gian hạn chế. Càng đặt nhiều thứ lên bàn, bạn càng khó nhìn thấy những gì thực sự quan trọng.</p>
+
+    <p>Một phiên làm việc hiệu quả thường có nhịp điệu như sau:</p>
+
+    <ol>
+      <li>Bạn giao nhiệm vụ (brief) về mục tiêu và phạm vi.</li>
+      <li>AI đọc các tệp tin, lập kế hoạch hoặc đưa ra bản vá.</li>
+      <li>Bạn kiểm tra sự thay đổi (diff), chạy thử nghiệm hoặc cung cấp thêm bằng chứng mới.</li>
+      <li>AI tiếp tục điều chỉnh thêm.</li>
+      <li>Khi phiên làm việc bắt đầu kéo dài và trở nên mơ hồ, bạn thiết lập lại bằng một tài liệu bàn giao bối cảnh (handoff).</li>
+    </ol>
+
+    <p>Một phiên làm việc tồi tệ thường có nhịp điệu ngược lại:</p>
+
+    <ol>
+      <li>Bạn nhập một yêu cầu mơ hồ.</li>
+      <li>AI vá mã nguồn một cách ngẫu nhiên.</li>
+      <li>Bạn thấy nó sai và gõ "không phải thế".</li>
+      <li>AI lại đoán tiếp.</li>
+      <li>Bạn thêm một yêu cầu mới hoàn toàn không liên quan.</li>
+      <li>Bối cảnh trở thành một nồi lẩu thập cẩm.</li>
+    </ol>
+
+    <p>Tôi đã rơi vào mô hình thứ hai này nhiều lần. Lỗi không phải ở AI kém cỏi. Lỗi là tôi đã để AI đóng những vai trò mà nó không nên đảm nhận: vừa là chủ sở hữu sản phẩm (product owner), kiến trúc sư hệ thống (architect), kiểm thử viên (QA) lẫn người ghi chép lịch sử dự án cùng một lúc.</p>
+
+    <p>Bạn phải tự mình nắm giữ bối cảnh. Không phải bằng cách viết các câu lệnh dài như một bài luận, mà bằng cách cung cấp cho AI chính xác những gì nó cần để bắt đầu:</p>
+
+    <ul>
+      <li>Mục tiêu của nhiệm vụ.</li>
+      <li>Các tệp tin/đường dẫn liên quan.</li>
+      <li>Hành vi hiện tại của hệ thống.</li>
+      <li>Hành vi mong muốn của hệ thống.</li>
+      <li>Các ràng buộc.</li>
+      <li>Cách để xác minh kết quả.</li>
+    </ul>
+
+    <p>Thiếu bất kỳ một trong sáu yếu tố này, AI vẫn có thể hoạt động. Nhưng nó sẽ hoạt động bằng cách đoán mò.</p>
+
+    <h2>HIỂU VỀ BỘ NÃO CỦA AI</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/06-ai-brain.png" alt="Bộ não AI từ bên ngoài: cửa sổ bối cảnh">
+      <em class="caption">AI không có bộ nhớ dự án theo cách bạn nghĩ. Nó hoạt động trong một cửa sổ bối cảnh hữu hạn.</em>
+    </p>
+
+    <p>Tôi không cần bạn phải nghiên cứu sâu về học sâu (deep learning) để sử dụng AI. Nhưng có một vài sự thật thực tế mà bạn nên ghi nhớ.</p>
+
+    <p><strong>Một: AI không tự đọc toàn bộ mã nguồn trừ khi bạn yêu cầu nó đọc.</strong></p>
+
+    <p>Nếu bạn hỏi:</p>
+
+    <pre><code>tại sao tính năng thanh toán (checkout) bị lỗi?</code></pre>
+
+    <p>AI có thể đưa ra một câu trả lời nghe rất hợp lý, nhưng nếu nó chưa đọc qua các tệp <code>checkout.ts</code>, <code>payment.ts</code>, trình xử lý định tuyến (route handler), cấu hình biến môi trường (env config) và nhật ký lỗi (error logs), thì câu trả lời đó chỉ là một giả thuyết. Các giả thuyết có thể hữu ích, nhưng đừng nhầm lẫn chúng với bằng chứng thực tế.</p>
+
+    <p>Các câu lệnh tốt thường bắt đầu bằng:</p>
+
+    <pre><code>Trước khi đề xuất giải pháp, hãy kiểm tra kỹ các tệp sau:
+- `src/checkout/page.tsx`
+- `src/api/checkout/route.ts`
+- `lib/stripe.ts`</code></pre>
+
+    <p><strong>Hai: AI có xu hướng hoàn thành yêu cầu ngay cả khi yêu cầu đó chưa đầy đủ thông tin.</strong></p>
+
+    <p>Con người có thể yêu cầu làm rõ khi thiếu thông tin. AI cũng có thể hỏi lại, nhưng thông thường nó sẽ chọn cách "có vẻ hữu ích" hơn: tự điền vào các chỗ trống. Đây chính là nguồn gốc của rất nhiều lỗi lập trình.</p>
+
+    <p>Bạn nói:</p>
+
+    <pre><code>thêm tính năng xuất dữ liệu (export)</code></pre>
+
+    <p>Nó có thể tự động thêm tính năng xuất tệp CSV. Hoặc PDF. Hoặc đặt nút tải xuống ở sai trang. Hoặc cài đặt thêm một thư viện mới. Hoặc thay đổi mô hình dữ liệu. Không phải vì nó có ý xấu, mà vì bạn chưa định nghĩa rõ chữ "xuất dữ liệu" nghĩa là gì.</p>
+
+    <p><strong>Ba: AI học từ câu lệnh hiện tại nhiều hơn là từ ý định trong đầu bạn.</strong></p>
+
+    <p>Bạn có thể đang nghĩ trong đầu: "đừng thay đổi giao diện người dùng (UI)". Nhưng nếu câu lệnh không nói ra điều đó, AI sẽ không hiểu. Bạn có thể biết rằng "người khác đang chỉnh sửa tệp này". Nhưng nếu câu lệnh không ghi rõ, AI sẽ không thể biết.</p>
+
+    <p>Một dòng ngắn gọn này có thể cứu nguy cho bạn rất nhiều:</p>
+
+    <pre><code>Phạm vi loại trừ (Out of scope):
+- Không thay đổi bố cục giao diện người dùng (UI).
+- Không chạm vào logic thanh toán.
+- Không sửa đổi các tệp bên ngoài thư mục `src/auth`.</code></pre>
+
+    <h2>ĐỪNG ĐỂ AI HỖ TRỢ BẰNG CÁC THƯ VIỆN ẢO</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/03-brain-c.png" alt="Một gói npm không tồn tại">
+      <em class="caption">AI biết rất nhiều gói thư viện, nhưng nó cũng có thể tự phát minh ra các gói nghe cực kỳ giống thật.</em>
+    </p>
+
+    <p>Một trong những lỗi buồn cười nhất mà tôi từng gặp phải là việc AI gợi ý một gói thư viện nghe cực kỳ hợp lý nhưng thực chất không hề tồn tại. Tên của gói đó tuân theo đúng quy ước của npm, tài liệu README trông như thật và các API có vẻ rất rõ ràng. Tôi chỉ phát hiện ra điều này khi lệnh cài đặt bị lỗi.</p>
+
+    <p>Kể từ đó, tôi rút ra một quy tắc duy nhất:</p>
+
+    <p style="text-indent: 0; font-weight: bold; padding-left: 20px; border-left: 3px solid #2f5597; margin: 12pt 0;">Bất cứ thứ gì do AI tạo ra có tương tác với thế giới bên ngoài — gói thư viện, API, cờ lệnh (CLI flags), giá cả, luật lệ, tài liệu mới — đều phải được xác minh lại.</p>
+
+    <p>Trong lập trình, việc xác minh có thể thực hiện qua:</p>
+
+    <ul>
+      <li>Lệnh <code>npm view &lt;package&gt;</code></li>
+      <li>Đọc tài liệu hướng dẫn chính thức (docs)</li>
+      <li>Chạy các bài kiểm thử (tests)</li>
+      <li>Chạy biên dịch dự án (build)</li>
+      <li>Kiểm tra sự thay đổi mã nguồn (diff)</li>
+      <li>Mở và chạy ứng dụng trên máy cục bộ (localhost)</li>
+      <li>Xem nhật ký hoạt động thực tế (logs)</li>
+    </ul>
+
+    <p>Đừng coi AI là nguồn chân lý duy nhất. AI là một trình tạo giả thuyết và bản nháp vô cùng mạnh mẽ. Nhưng chân lý vẫn nằm ở mã nguồn thực tế, các bài kiểm thử, cửa sổ dòng lệnh (terminal), tài liệu hướng dẫn và sản phẩm đang vận hành.</p>
+
+    <h2>BA VAI TRÒ CỦA BẠN</h2>
+
+    <p>Khi lập trình theo phương pháp vibe coding, tôi thấy mình phải đảm nhận ba vai trò.</p>
+
+    <p><strong>1. Người giao việc (The briefer).</strong></p>
+
+    <p>Bạn là người cung cấp mục tiêu, phạm vi, các ràng buộc và các tài nguyên liên quan. Câu lệnh đầu tiên giống như bản tóm tắt công việc (brief) cho một đồng nghiệp mới bắt đầu tham gia vào dự án.</p>
+
+    <p>Tóm tắt tồi (Bad brief):</p>
+
+    <pre><code>sửa lỗi auth</code></pre>
+
+    <p>Tóm tắt tốt (Good brief):</p>
+
+    <pre><code>Sửa lỗi chuyển hướng auth sau khi đăng nhập.
+
+Hiện tại:
+- Đăng nhập thành công.
+- Người dùng vẫn ở trang `/login`.
+
+Kết quả mong đợi:
+- Chuyển hướng đến `/dashboard`.
+
+Đọc các tệp:
+- `src/app/login/page.tsx`
+- `src/lib/auth.ts`
+- `src/middleware.ts`
+
+Phạm vi loại trừ:
+- Không thay đổi trang đăng ký (signup).
+- Không thay đổi cấu trúc cơ sở dữ liệu (database schema).
+
+Xác minh bằng các bài kiểm thử auth hiện có hoặc tái hiện thủ công.</code></pre>
+
+    <p><strong>2. Người đánh giá (The reviewer).</strong></p>
+
+    <p>AI viết rất nhanh, vì thế bạn cần đọc chậm lại một chút. Bạn không cần phải đọc từng dòng giống như một trình biên dịch (compiler), nhưng bạn cần nắm được:</p>
+
+    <ul>
+      <li>Những tệp nào đã bị thay đổi?</li>
+      <li>Có bất kỳ thứ gì thay đổi ngoài phạm vi yêu cầu không?</li>
+      <li>Có thư viện phụ thuộc (dependencies) mới nào được thêm vào không?</li>
+      <li>Logic cũ nào đã bị xóa bỏ?</li>
+      <li>Đã có bài kiểm thử hoặc xác minh nào được thực hiện chưa?</li>
+    </ul>
+
+    <p>Nếu bạn không đọc kỹ phần thay đổi (diff), bạn đang ký duyệt cho những dòng mã mà chính bạn cũng không hiểu rõ.</p>
+
+    <p><strong>3. Người quyết định điểm dừng.</strong></p>
+
+    <p>AI có khả năng tiếp tục rất tốt. Nó có thể sửa lỗi mãi mãi. Nhưng nhiều phiên làm việc càng kéo dài thì càng đi lệch xa khỏi mục tiêu ban đầu. Khi một tác vụ đã qua 60 đến 80 lượt trao đổi mà vẫn chưa hoàn thành sạch sẽ, vấn đề thường không nằm ở chỗ "cần thêm một câu lệnh nữa". Vấn đề nằm ở chỗ bối cảnh đã bị ô nhiễm (dirty context).</p>
+
+    <p>Một điểm dừng hợp lý sẽ là:</p>
+
+    <pre><code>Dừng ở đây. Hãy tóm tắt:
+- Mục tiêu
+- Các tệp đã thay đổi
+- Trạng thái hiện tại
+- Các lỗi còn tồn tại
+- Câu lệnh chính xác tiếp theo cho một phiên làm việc mới tinh</code></pre>
+
+    <p>Thiết lập lại (reset) không phải là thất bại. Thiết lập lại là việc vệ sinh bối cảnh (context hygiene) sạch sẽ.</p>
+
+    <h2>MỘT TƯ DUY THỰC TẾ</h2>
+
+    <p>Tôi không tin vào cả hai thái cực: "AI sẽ thay thế toàn bộ lập trình viên" hay "AI chỉ là tính năng tự động điền từ (autocomplete)". Cả hai cách nghĩ đó đều quá lười biếng.</p>
+
+    <p>AI thực sự đã thay đổi cách tôi làm việc. Nó giúp tôi xây dựng nhanh hơn, thử nghiệm nhiều hơn và học hỏi nhanh chóng hơn. Nhưng nó cũng khuếch đại những thói quen xấu: sự mơ hồ, xác minh cẩu thả, ưu tiên các giải pháp vá lỗi nhanh chóng hơn là sự hiểu biết đúng đắn.</p>
+
+    <p>Một tư duy thực tế sẽ là:</p>
+
+    <ul>
+      <li>Sử dụng AI để tăng tốc, chứ không phải để trốn tránh việc suy nghĩ.</li>
+      <li>Yêu cầu AI đọc bằng chứng thực tế, thay vì chỉ tự đoán mò.</li>
+      <li>Đưa ra phạm vi công việc rõ ràng, không hỗn độn.</li>
+      <li>Xác minh kết quả bằng cửa sổ dòng lệnh (terminal), bài kiểm thử, trình duyệt và bản diff.</li>
+      <li>Thiết lập lại (reset) khi bối cảnh tích tụ quá dài.</li>
+    </ul>
+
+    <p>Nếu bạn giữ vững tư duy này, vibe coding không làm bạn yếu đi. Nó mang lại cho bạn thêm một tầng đòn bẩy mới.</p>
+
+    <p>Câu hỏi đặt ra trước khi bước sang chương tiếp theo: trong các phiên làm việc gần đây của bạn, bạn đang đóng vai trò là người giao việc, người đánh giá, người quyết định điểm dừng — hay bạn đang phó mặc cho AI nắm giữ cả ba vai trò đó?</p>
+  </div>
+</body>
+</html>

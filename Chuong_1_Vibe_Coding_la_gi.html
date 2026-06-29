@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Chương 1 — Vibe Coding là gì?</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 25mm 20mm 25mm 30mm; /* trên, phải, dưới, trái */
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f0f2f5;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    .page-a4 {
+      width: 794px;
+      min-height: 1123px;
+      margin: 20px auto;
+      padding: 40px 60px 40px 80px; /* tương ứng lề in */
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff;
+      }
+      .page-a4 {
+        margin: 0;
+        box-shadow: none;
+        padding: 0;
+        width: 100%;
+        min-height: auto;
+      }
+    }
+
+    p {
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      text-align: justify;
+      margin-top: 6pt;
+      margin-bottom: 6pt;
+      text-indent: 1.27cm; /* Thụt lề đầu dòng chuẩn văn bản */
+    }
+
+    /* Paragraph containing images shouldn't have indent */
+    p.image-container {
+      text-indent: 0;
+      text-align: center;
+      margin-top: 12pt;
+      margin-bottom: 12pt;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 6pt auto;
+    }
+
+    em.caption {
+      font-size: 11pt;
+      font-style: italic;
+      color: #555555;
+      display: block;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 16pt;
+      font-weight: bold;
+      text-align: center;
+      margin: 24pt 0 12pt 0;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 14pt;
+      font-weight: bold;
+      color: #2f5597;
+      border-bottom: 2px solid #2f5597;
+      padding-bottom: 4px;
+      margin-top: 24pt;
+      margin-bottom: 12pt;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    ul, ol {
+      margin-top: 6pt;
+      margin-bottom: 6pt;
+      padding-left: 20px;
+    }
+
+    li {
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      text-align: justify;
+      margin-bottom: 4pt;
+    }
+
+    pre {
+      background-color: #f5f5f5;
+      border: 1px solid #cccccc;
+      padding: 10px;
+      margin: 12pt 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11pt;
+      background-color: #f5f5f5;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    pre code {
+      background-color: transparent;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    strong {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-a4">
+    <h1>CHƯƠNG 1 — VIBE CODING LÀ GÌ?</h1>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/00-intro-open.png" alt="Không gian trống đầu tiên: một cộng sự đã sẵn sàng làm việc — nhưng bạn không biết cách hỏi.">
+      <em class="caption">Không gian trống đầu tiên: một cộng sự đã sẵn sàng làm việc — nhưng bạn không biết cách hỏi.</em>
+    </p>
+
+    <p>Khi lần đầu tiên tôi chuyển sang sử dụng AI để lập trình, tôi đã ngồi nhìn chằm chằm vào màn hình terminal trong một thời gian dài mà không gõ bất cứ thứ gì. Không phải vì tôi không biết sử dụng máy tính. Không phải vì tôi chưa từng lập trình trước đây. Mà là vì lần đầu tiên trong đời, tôi có một thứ gì đó ngồi cạnh mình biết nhiều framework hơn tôi, gõ nhanh hơn tôi và sẵn sàng làm hầu hết mọi thứ tôi bảo nó làm.</p>
+
+    <p>Vấn đề là: Tôi không biết phải bảo nó làm gì.</p>
+
+    <p>Tôi đã mở một dự án, dán một lỗi ngẫu nhiên nào đó vào AI và gõ:</p>
+
+    <pre><code>sửa lỗi này</code></pre>
+
+    <p>AI đã sửa nó. Ứng dụng đã chạy. Tôi cảm thấy thật tuyệt vời.</p>
+
+    <p>Ngày hôm sau, một thứ khác lại hỏng. AI cũng đã sửa lỗi đó. Sau đó giao diện người dùng bị lệch. Rồi việc triển khai thất bại. Tiếp theo, tôi mở một phiên làm việc kéo dài tới 100 lượt chat, và tôi càng sửa thì mọi thứ càng trở nên rối rắm, cho đến khi tôi thậm chí không còn nhớ lỗi ban đầu là gì. Cảm giác đó rất quen thuộc với nhiều người mới làm quen với AI: vừa thấy mạnh mẽ lại vừa thấy bất lực cùng một lúc.</p>
+
+    <p>Cuốn sách này ra đời từ chính khoảng cách đó. Khoảng cách giữa "AI có thể làm được rất nhiều thứ" và "Tôi biết cách làm việc với AI để bàn giao các sản phẩm thực tế."</p>
+
+    <p>Trong hai năm qua, tôi đã lưu lại hầu hết mọi prompt mà mình từng gõ khi lập trình, sửa lỗi, triển khai, viết lách và phân tích. Khi nhìn lại, tôi có một bộ dữ liệu khá đau đớn: 8.452 prompt từ 52 dự án thực tế. Một số prompt đã giúp tôi bàn giao sản phẩm. Một số đẩy tôi vào những vòng lặp <code>sửa lại đi, sửa lại đi</code>. Có những prompt mà bây giờ đọc lại, tôi thậm chí không thể hiểu nổi mình đang cố gắng làm gì.</p>
+
+    <p>Phần đau đớn nhất chính là các con số:</p>
+
+    <ul>
+      <li>Chỉ có <strong>8,0%</strong> số prompt của tôi là mạnh mẽ.</li>
+      <li><strong>58,6%</strong> số prompt của tôi là sơ sài — thiếu ngữ cảnh, thiếu yêu cầu kiểm chứng.</li>
+      <li>Chỉ có <strong>15,1%</strong> số prompt của tôi yêu cầu AI tự kiểm tra lại kết quả của nó.</li>
+      <li>Các mục tiêu về tệp/đường dẫn xuất hiện khá thường xuyên, nhưng chỉ riêng mục tiêu thì không cứu vãn được kết quả đầu ra.</li>
+    </ul>
+
+    <p>Nói tóm lại: Tôi không thiếu công cụ. Tôi thiếu một phương pháp làm việc.</p>
+
+    <h2>VIBE CODING KHÔNG PHẢI LÀ "AI LÀM TẤT CẢ MỌI THỨ CHO BẠN"</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/03-vibe-coding-is.png" alt="Vibe coder và AI làm việc cùng nhau">
+      <em class="caption">Vibe coding tốt giống như lập trình cặp (pair programming): bạn giữ hướng đi, AI tăng tốc độ.</em>
+    </p>
+
+    <p>Rất nhiều người khi nghe đến cụm từ "vibe coding" đã hiểu lầm. Họ nghĩ rằng điều đó có nghĩa là chỉ cần ngồi thư giãn với một tách cà phê, gõ một câu mơ hồ, và AI sẽ tự mình xây dựng một sản phẩm hoàn chỉnh. Đôi khi nó thực sự thực hiện được những màn ảo thuật như vậy. Nhưng nếu bạn coi đó là phương pháp chính của mình, sớm muộn gì bạn cũng sẽ đi chệch hướng.</p>
+
+    <p>Vibe coding, theo cách tôi sử dụng trong cuốn sách này, là:</p>
+
+    <p style="text-indent: 0; font-weight: bold; padding-left: 20px; border-left: 3px solid #2f5597; margin: 12pt 0;">Sử dụng AI như một cộng sự kỹ thuật để đi từ ý tưởng đến một sản phẩm đang chạy, trong khi bạn vẫn giữ quyền quyết định đối với các mục tiêu, phạm vi, chất lượng và việc kiểm chứng.</p>
+
+    <p>Bạn không cần phải ghi nhớ mọi API. Bạn không cần phải nhớ cú pháp của mọi framework. Nhưng bạn cần biết mình đang xây dựng cái gì, tại sao nó lại đúng và làm thế nào để biết khi nào nó hoạt động ổn định.</p>
+
+    <p>AI có thể viết mã rất nhanh. Nhưng AI không tự biết được:</p>
+
+    <ul>
+      <li>Mục tiêu kinh doanh của bạn là gì.</li>
+      <li>Phần nào trong mã nguồn (codebase) là khu vực cấm xâm phạm.</li>
+      <li>Những lỗi nào quan trọng hơn.</li>
+      <li>Những sự đánh đổi nào bạn sẵn sàng chấp nhận.</li>
+      <li>Khi nào nên dừng phiên làm việc và thiết lập lại (reset).</li>
+    </ul>
+
+    <p>Đó là công việc của bạn.</p>
+
+    <p>Nếu bạn coi AI như một "cỗ máy làm bài tập về nhà", bạn sẽ ở thế bị động. Nếu bạn coi AI như "một người đồng nghiệp cực kỳ nhanh nhẹn nhưng hay đoán mò", bạn sẽ viết prompt theo một cách hoàn toàn khác.</p>
+
+    <p>Bạn sẽ không gõ:</p>
+
+    <pre><code>làm cho cái này tốt hơn</code></pre>
+
+    <p>Bạn sẽ gõ:</p>
+
+    <pre><code>Xem xét `src/components/CheckoutSummary.tsx`.
+
+Vấn đề hiện tại:
+- Bố cục trên thiết bị di động bị tràn ở kích thước 375px.
+- Bố cục trên máy tính để bàn đã ổn và không được thay đổi.
+
+Mục tiêu:
+- Chỉ sửa lỗi tràn trên di động.
+- Giữ nguyên logic tính giá và các cuộc gọi API hiện tại.
+
+Kiểm chứng:
+- Chạy các bài kiểm thử liên quan nếu có.
+- Cho tôi biết chính xác những gì đã thay đổi và những gì bạn không được chạm vào.</code></pre>
+
+    <p>Hai prompt này khác nhau không phải vì prompt thứ hai "lịch sự" hơn. Chúng khác nhau vì prompt thứ hai xác định rõ sân chơi, các quy tắc và cách tính điểm cho AI.</p>
+
+    <h2>VIBE CODING CŨNG KHÔNG PHẢI LÀ MỘT TRÒ CHƠI MAY RỦI</h2>
+
+    <p class="image-container">
+      <img src="https://howvibecode.com/books/book-1/images/04-vibe-not.png" alt="Khi vibe coding biến thành một máy đánh bạc">
+      <em class="caption">Các prompt mơ hồ biến AI thành một máy đánh bạc: đôi khi bạn thắng, nhưng bạn không thực sự kiểm soát được.</em>
+    </p>
+
+    <p>Có một cách sử dụng AI rất dễ gây nghiện: gõ một cái gì đó ngẫu nhiên, rồi chờ đợi phép màu.</p>
+
+    <p>Lần đầu tiên nó thành công, bạn thấy vui. Lần thứ hai thành công, bạn tin tưởng nó. Nhưng đến lần thứ mười khi nó làm hỏng một tệp quan trọng, bạn nhận ra mình không thực sự kiểm soát được quy trình này. Tôi gọi đây là "lập trình kiểu máy đánh bạc" (slot-machine coding).</p>
+
+    <p>Lập trình kiểu máy đánh bạc có một vài dấu hiệu dễ nhận biết:</p>
+
+    <ul>
+      <li>Bạn dán một lỗi nhưng không cung cấp cách thức tái hiện lỗi.</li>
+      <li>Bạn bảo AI "sửa đi" nhưng không nói rõ hành vi mong đợi là gì.</li>
+      <li>Bạn để AI chỉnh sửa nhiều tệp mà không đặt ra phạm vi.</li>
+      <li>Bạn không đọc phần khác biệt mã nguồn (diff).</li>
+      <li>Bạn không chạy các bài kiểm thử.</li>
+      <li>Bạn tiếp tục kéo dài một phiên làm việc đã quá dài vì bạn không muốn lãng phí ngữ cảnh trước đó.</li>
+    </ul>
+
+    <p>Nó giống như đánh bạc vì phần thưởng ban đầu rất lớn. Một prompt dài 20 từ có thể tạo ra 200 dòng code chạy được. Nhưng cái giá phải trả sẽ đến muộn: kiến trúc hệ thống bị biến dạng, các lỗi ẩn xuất hiện, các thư viện phụ thuộc kỳ lạ bị thêm vào, cấu hình bị thay đổi, và cuối cùng bạn không còn hiểu nổi dự án của chính mình nữa.</p>
+
+    <p>Cuốn sách này không phản đối vibe coding. Tôi vẫn sử dụng AI mỗi ngày. Nhưng tôi phản đối việc sử dụng AI theo cách khiến bản thân trở nên kém cỏi đi.</p>
+
+    <p>Một quá trình vibe coding tốt sẽ giúp bạn hiểu rõ vấn đề hơn, chứ không phải hoang mang hơn. Sau một phiên làm việc hiệu quả, bạn sẽ hiểu dự án hơn trước: lỗi nằm ở đâu, mã nguồn nào đã thay đổi, bài kiểm thử nào đã chạy, và rủi ro nào còn sót lại. Nếu sau một phiên làm việc, tất cả những gì bạn có chỉ là một đống tệp bị thay đổi mà không biết tại sao, thì đó chính là nợ kỹ thuật ẩn mình.</p>
+
+    <h2>NGƯỜI MỚI BẮT ĐẦU NÊN HỌC CÁI GÌ TRƯỚC?</h2>
+
+    <p>Nếu bạn chưa biết lập trình, tôi nghĩ bạn không nên nhảy ngay vào việc yêu cầu AI xây dựng một phần mềm dịch vụ (SaaS) có xác thực người dùng, thanh toán, trang quản trị, triển khai, cơ sở dữ liệu và các tác vụ chạy ngầm. Bạn có thể tạo ra được một bản demo. Nhưng việc hiểu cách vận hành nó? Tôi không chắc chắn về điều đó.</p>
+
+    <p>Bạn không cần phải trở thành một kỹ sư cấp cao mới có thể sử dụng AI. Nhưng bạn cần có một vài nền tảng cơ bản:</p>
+
+    <ul>
+      <li>Biết các tệp và thư mục trong một dự án dùng để làm gì.</li>
+      <li>Biết cách đọc các lỗi cơ bản trong terminal.</li>
+      <li>Biết sự khác biệt giữa frontend, backend, cơ sở dữ liệu và máy chủ.</li>
+      <li>Biết cách chạy ứng dụng trên máy cục bộ.</li>
+      <li>Biết cách commit code và quay lại phiên bản trước khi cần.</li>
+      <li>Biết một chút về kiểm thử, ngay cả khi đó chỉ là kiểm thử thủ công với một danh sách kiểm tra.</li>
+    </ul>
+
+    <p>AI giúp bạn đi nhanh hơn, nhưng nó không làm cho sự mơ hồ trở nên vô hại. Nếu nền móng của bạn trống rỗng, AI sẽ xây dựng rất nhanh trên nền móng trống rỗng đó.</p>
+
+    <p>Đây không phải là một lời hù dọa. Đó là cách giúp bạn tiết kiệm thời gian. Một người mới bắt đầu biết cách đặt câu hỏi đúng, biết cách kiểm chứng và biết cách giữ vững phạm vi có thể tiến rất xa với AI. Ngược lại, một người chỉ biết dán lỗi và cầu nguyện sẽ đi rất nhanh trong 3 ngày đầu tiên, rồi sau đó bị mắc kẹt trong đống hỗn độn của chính mình.</p>
+
+    <h2>CÁCH ĐỌC CUỐN SÁCH NÀY</h2>
+
+    <p>Tôi viết cuốn sách này như một cẩm nang thực chiến, chứ không phải sách giáo khoa lập trình nhập môn. Bạn có thể đọc từ đầu đến cuối, nhưng cách tiếp cận tốt hơn là vừa đọc vừa đối chiếu lại các prompt cũ của chính mình.</p>
+
+    <p>Mỗi chương sẽ cố gắng trả lời một câu hỏi:</p>
+
+    <ul>
+      <li>Vibe coding là gì, và tôi nên đóng vai trò gì?</li>
+      <li>AI thực sự "suy nghĩ" như thế nào?</li>
+      <li>Các thành phần của một prompt mạnh mẽ là gì?</li>
+      <li>Dữ liệu từ 8.452 prompt thực tế cho chúng ta biết điều gì?</li>
+      <li>Khi AI làm sai, làm thế nào để tôi sửa nó?</li>
+      <li>Các prompt khác nhau thế nào khi xây dựng UI, triển khai dự án hoặc bắt đầu dự án đầu tiên?</li>
+      <li>Khi một phiên làm việc kéo dài và ngữ cảnh bị đầy, tôi nên reset như thế nào?</li>
+      <li>Những mẫu prompt nào đáng để sao chép, và công thức nào tôi nên tránh?</li>
+    </ul>
+
+    <p>Bạn không cần phải ghi nhớ tất cả những điều đó. Mục tiêu không phải là ghi nhớ 50 mẫu prompt. Mục tiêu là sau khi đọc xong cuốn sách này, trước khi bạn nhấn Enter gửi prompt đi, một vài câu hỏi sẽ tự động xuất hiện trong đầu bạn:</p>
+
+    <ul>
+      <li>Mình đã nêu rõ mục tiêu chưa?</li>
+      <li>AI có biết cần đọc những tệp nào không?</li>
+      <li>Mình đã chỉ rõ những gì không được chạm vào chưa?</li>
+      <li>Mình đã yêu cầu kiểm chứng chưa?</li>
+      <li>Nếu phiên làm việc này kéo dài, mình có biết điểm dừng ở đâu không?</li>
+    </ul>
+
+    <p>Chỉ cần những câu hỏi đó xuất hiện là các prompt của bạn đã bắt đầu khác biệt rồi.</p>
+
+    <h2>NGUYÊN TẮC CỐT LÕI</h2>
+
+    <p>Nếu phải cô đọng toàn bộ cuốn sách này vào một câu duy nhất, tôi sẽ nói:</p>
+
+    <p style="text-indent: 0; font-weight: bold; padding-left: 20px; border-left: 3px solid #2f5597; margin: 12pt 0;">AI càng mạnh, prompt càng cần phải rõ ràng.</p>
+
+    <p>Nghe có vẻ trái ngược với lẽ thường. Nhiều người nghĩ rằng mô hình càng thông minh thì họ càng có thể diễn đạt mơ hồ. Điều đó đúng một phần. Mô hình thông minh hơn có thể đoán tốt hơn. Nhưng khi bạn đang xây dựng các sản phẩm thực tế, một phán đoán tốt vẫn chỉ là một phán đoán. Và một phán đoán sai trong một cơ sở dữ liệu mã nguồn thực tế có thể làm bạn mất hàng giờ đồng hồ.</p>
+
+    <p>Prompt rõ ràng không phải để làm hài lòng AI. Prompt rõ ràng là để bảo vệ chính bạn trước tốc độ phản hồi nhanh chóng của AI.</p>
+
+    <p>Trước khi đi tiếp, hãy thử mở lại 10 prompt gần nhất bạn đã gửi cho AI. Có bao nhiêu trong số đó nêu rõ trạng thái hiện tại, trạng thái mong muốn, phạm vi và yêu cầu kiểm chứng?</p>
+  </div>
+</body>
+</html>
